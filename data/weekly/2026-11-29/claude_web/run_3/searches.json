@@ -1,0 +1,511 @@
+{
+  "queries": [
+    {
+      "tool_use_id": "srvtoolu_01N2DmBzwY5cVZ1PnKZ3PGZz",
+      "query": "Dow Jones close November 27 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01HvcbDbrsmy68qVmRCmNac8",
+      "query": "Salesforce earnings preview December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_013vDEdnXeQhCpWuUfho4fwG",
+      "query": "October 2026 CPI inflation report"
+    },
+    {
+      "tool_use_id": "srvtoolu_01XrCuQ1kkRRMAzFs4P3eVhT",
+      "query": "Federal Reserve December 2026 meeting rate expectations"
+    },
+    {
+      "tool_use_id": "srvtoolu_01QnVnTpKj16dsJe1XqDGjZT",
+      "query": "Nvidia stock selloff November 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01CxyG3EHzMptDJJJfygZrCb",
+      "query": "Goldman Sachs stock November 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01KGqd1pk2sjRNGpd49iWZUg",
+      "query": "Caterpillar stock drop November 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01GtjS7A2Ro4fmTAQJfTAmXh",
+      "query": "stock market week ahead December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_015Rf8geP2DZPW7QY53da29b",
+      "query": "Salesforce stock plunge AI agents disruption November 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01V47fvDZ7izALNdEuQCY517",
+      "query": "Jensen Huang returns Nvidia scandal SEC probe"
+    }
+  ],
+  "retrieved": [
+    {
+      "url": "https://financefeeds.com/dow-jones-50775-saturday-week-ahead-995-points-short-of-flat-november-bull-51770-bear-49595/",
+      "title": "Dow Jones 50,775: 995 Points Short of a Flat November",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-nov-27-075400531.html",
+      "title": "Stock Market News for Nov 27, 2026",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://financefeeds.com/dow-jones-50775-sunday-week-ahead-salesforce-and-jobs-data-bull-51770-bear-49595/",
+      "title": "Dow Jones 50,775: Salesforce Results and Jobs Data This Week",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://x.com/marketsday/status/2126524114873794954",
+      "title": "Markets Today on X: \"United States Stock Market Closing Update",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://247wallst.com/investing/2026/11/28/the-dow-jones-just-had-its-best-week-since-october-2022/",
+      "title": "The Dow Jones Just Had Its Best Week Since October 2022 - 24/7 Wall St.",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dow_Jones_Utility_Average",
+      "title": "Dow Jones Utility Average",
+      "page_age": null
+    },
+    {
+      "url": "https://www.macrotrends.net/1319/dow-jones-100-year-historical-chart",
+      "title": "Dow Jones - 100 Year Historical Chart",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/dow-jones-closes-up-1-18-prozent-as-ai-shares-rebound/70563087",
+      "title": "Dow Jones Closes Up 1.18% as AI Shares Rebound",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://journalarta.com/en/2026/11/29/dow-jones-rebounds-weekly-loss-november/",
+      "title": "Dow Jones Rebounds 5.46% After Steep Weekly Loss — JournalArta Global",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://wisevoter.com/world/us/2026/11/28/dow-closes-50774-holiday-week-rally",
+      "title": "Dow Climbs 1.2% to 50,774.94 Ahead of Rate Hike",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.moomoo.com/community/feed/salesforce-crm-us-will-report-quarterly-results-on-december-02-117692931899398",
+      "title": "$Salesforce (CRM.US)$ will report quarterly results on December 02, 2026, Post-Mkt; this preview summarizes consensus expectations for revenue growth, margins, and adjusted EPS alongside recent segment trends and prevailing analyst sentiment. Market Forecast Consensus expects Salesforce.com to deliver revenue of 11.47 billion US dollars for the current quarter, up 11.61% year over year, with estimated EBIT of 3.94 billion US dollars, estimated adjusted EPS of 3.44, and year-over-year growth of...",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/earnings-preview-expect-salesforces-report-140316861.html",
+      "title": "Earnings Preview: What to Expect From Salesforce's Report",
+      "page_age": "30 days ago"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000056/crm-q4fy26xexhibit991.htm",
+      "title": "Salesforce, Inc. - Form 8-K - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.investing.com/analysis/salesforces-117x-earnings-valuation-tests-whether-ai-agents-are-a-threat-or-oppo-200691867",
+      "title": "Salesforce Stock Could Rebound if December Earnings Ease AI Disruption Fears",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://fourweekmba.com/ai-earnings-week-ahead-marvell-salesforce-snowflake/",
+      "title": "AI Earnings Week Ahead: Marvell, Salesforce, Snowflake - FourWeekMBA",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.tipranks.com/stocks/crm/earnings",
+      "title": "Salesforce (CRM) Earnings Dates, Call Summary & Reports - TipRanks.com",
+      "page_age": "95 days ago"
+    },
+    {
+      "url": "https://www.tipranks.com/news/salesforce-earnings-preview-options-traders-brace-for-an-11-6-move-in-crm-stock",
+      "title": "Salesforce Earnings Preview: Options Traders Brace for an 11.6% Move in CRM Stock - TipRanks.com",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://news.alphastreet.com/what-to-expect-when-salesforce-reports-q3-fy27-earnings/",
+      "title": "What to Expect When Salesforce Reports Q3 FY27 Earnings - Alphastreet",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://wisevoter.com/world/us/2026/11/29/salesforce-adobe-earnings-december-2026-preview",
+      "title": "Salesforce, Adobe to Report Earnings Next Week",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://www.ey.com/en_us/insights/strategy/macroeconomics/cpi-report",
+      "title": "Consumer Price Index October 2026",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://tradingeconomics.com/united-states/inflation-cpi",
+      "title": "United States Inflation Rate",
+      "page_age": "729 days ago"
+    },
+    {
+      "url": "https://economics.td.com/us-cpi",
+      "title": "TD Economics - U.S. Consumer Price Index (October 2026)",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://www.foxbusiness.com/economy/cpi-inflation-october-2026",
+      "title": "October CPI: Inflation trended higher as energy prices hit consumers",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/11/09/october-cpi-report-2026-inflation.html",
+      "title": "A key report for where inflation stood in October comes out Tuesday. Here's what to expect",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://www.bls.gov/cpi/",
+      "title": "CPI Home : U.S. Bureau of Labor Statistics",
+      "page_age": "18 days ago"
+    },
+    {
+      "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+      "title": "Consumer Price Index News Release - 2026 M10 Results",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://www.stocktitan.net/articles/october-2026-cpi-inflation-report",
+      "title": "CPI Report Shows Core Prices Up 0.3% Again, Hitting Waller's Line for Weighing a Half Point Hike",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://upi.com/Top_News/US/2026/11/25/october-2026-personal-consumption-expenditures-inflation/4091795624220",
+      "title": "Core inflation rose to an annual 3.3% in October - UPI.com",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://kalshi.com/economics/fed-rate-odds",
+      "title": "Fed Rate Odds: 93% Chance of a 25bp Hike in December",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://aroundprague.cz/en/news/us/will-the-fed-raise-interest-rates-in-december-2026-what-to-know-before-the-dec",
+      "title": "Will the Fed Raise Interest Rates in December 2026? What to Know Before the Dec. 9 Decision",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://investedge360.com/blog/fed-meeting-december-2026-gold-silver-stock-market",
+      "title": "Fed Meeting December 2026: Impact on Gold, Silver and Stocks",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://rateprobability.com/fed",
+      "title": "Fed Rate Odds: FOMC Meeting Probabilities (Fed Funds Rate)",
+      "page_age": "31 days ago"
+    },
+    {
+      "url": "https://www.bitrue.com/blog/fed-rate-hike-december-2026",
+      "title": "Will the Fed Raise Interest Rates in December 2026? 99.8% Odds Explained",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://www.finbrosfinance.com/resources/us-fed-rate-december-2026",
+      "title": "US Fed Rate Today: December 2026 Hike Odds and India Impact",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://gov.house/forecast/expectations/",
+      "title": "Fed rate odds for the December 2026 meeting, CPI forecast for November 2026, unemployment and recession probability · GOV.HOUSE",
+      "page_age": null
+    },
+    {
+      "url": "https://tradingeconomics.com/united-states/interest-rate/news/508936",
+      "title": "Fed Lowers Rates for 3rd Time",
+      "page_age": null
+    },
+    {
+      "url": "https://tradingeconomics.com/united-states/interest-rate/news/508742",
+      "title": "Fed Expected to Cut Rates for 3rd Time",
+      "page_age": null
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-now-down-sharp-selloff-143929624.html",
+      "title": "Nvidia Is Now Down for the Year After a Sharp Selloff. You Can Buy NVDA Stock Gradually, but Don’t Rush In.",
+      "page_age": "21 days ago"
+    },
+    {
+      "url": "https://www.axios.com/2026/11/20/anthropic-ipo-nvidia-ai-tech-selloff",
+      "title": "Nvidia shares plunge as Anthropic can't stop the AI selloff",
+      "page_age": "8 days ago"
+    },
+    {
+      "url": "https://www.wgbh.org/news/local/2026-11-12/nvidia-spurs-selloff-in-technology-stocks-but-experts-warn-dont-panic-with-your-401k",
+      "title": "Nvidia spurs selloff in technology stocks, but experts warn 'don't panic' with your 401K",
+      "page_age": "16 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/amp/2026/11/25/nvidia-ai-stock-tech-selloff.html",
+      "title": "Nvidia leads tech sell-off as Huang comeback rally fizzles and AI concerns return",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://cryptobriefing.com/nvidia-stock-plunges-10-amid-potential-sec-probe-market-selloff/",
+      "title": "Nvidia stock plunges 10% amid potential SEC probe, market selloff",
+      "page_age": "8 days ago"
+    },
+    {
+      "url": "https://cryptobriefing.com/nvidia-slides-biggest-drop-since-april-2025/",
+      "title": "Nvidia slides 7.3%, its steepest drop since April 2025",
+      "page_age": "24 days ago"
+    },
+    {
+      "url": "https://8figures.com/blog/stocks/tech-stocks-selloff-november-2026",
+      "title": "Why Tech Stocks Are Falling: The November 2026 AI Selloff Explained",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://aistockwire.com/blog/ai-stock-selloff-timeline-nvidia-nvda-huang-midterms-november-2026",
+      "title": "November chip selloff timeline: Nvidia's $1.2 trillion drop",
+      "page_age": "13 days ago"
+    },
+    {
+      "url": "https://www.forbes.com/sites/zacharyfolk/2026/11/25/nvidia-down-8-as-tech-stocks-extend-selloff/?streamIndex=0",
+      "title": "AI Selloff Deepens: Nasdaq Down 4% As Nvidia Sharply Falls",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://www.heygotrade.com/en/us-stock/gs/",
+      "title": "Goldman Sachs (GS) Stock Price: Nov 5 Close $868.95",
+      "page_age": null
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-goldman-sachs-stock-falling-124409648.html",
+      "title": "Why Did Goldman Sachs Stock Fall?",
+      "page_age": "6 days ago"
+    },
+    {
+      "url": "https://stockanalysis.com/stocks/gs/history/",
+      "title": "The Goldman Sachs Group (GS) Stock Price History 1999-2026",
+      "page_age": null
+    },
+    {
+      "url": "https://robinhood.com/us/en/stocks/GS/",
+      "title": "Goldman Sachs (GS) — Buy and sell stocks commission-free on Robinhood",
+      "page_age": "45 days ago"
+    },
+    {
+      "url": "https://www.macrotrends.net/stocks/charts/GS/goldman-sachs/stock-price-history",
+      "title": "Goldman Sachs - 10 Year Stock Price History",
+      "page_age": "160 days ago"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312522052682/Financial_Report.xlsx",
+      "title": "GOLDMAN SACHS GROUP INC - Form 10-K - FY2021 (Annual Financial Statement Tables - full year 2021)",
+      "page_age": null
+    },
+    {
+      "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/goldman-sachs-stock-group-guarantees-usd-1-918-million-notes/70564440",
+      "title": "Goldman Sachs stock: Group guarantees USD 1.918 million notes",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://stockinvest.us/stock/GS",
+      "title": "Goldman Sachs Group (the) Stock Price Forecast. Should You Buy GS?",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.wallstreetzen.com/stocks/us/nyse/gs",
+      "title": "Goldman Sachs Stock Price Today (NYSE: GS) Quote, Market Cap, Chart",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/caterpillar-cat-falls-broad-pullback-191143887.html",
+      "title": "Caterpillar (CAT) Falls In Broad Pullback As Undervalued Narrative Stays In Focus",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://www.trefis.com/stock/cat/articles/627850/why-is-caterpillar-stock-falling/2026-11-23",
+      "title": "Why Did Caterpillar Stock Fall?",
+      "page_age": "6 days ago"
+    },
+    {
+      "url": "https://www.ebc.com/forex/caterpillar-stock-50-percent-drop-52-week-low",
+      "title": "Caterpillar Stock Plunges 50% From June Peak to 52-Week Low",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://www.marketbeat.com/instant-alerts/price-caterpillar-nyse-cat-shares-down-39-time-to-sell-2026-11-19/",
+      "title": "Caterpillar (NYSE:CAT) Shares Down 3.9% - Time to Sell?",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://tickeron.com/ticker/CAT/",
+      "title": "Why Caterpillar (CAT) Stock Is Down -21.7% in the Last 30 Days",
+      "page_age": "16 days ago"
+    },
+    {
+      "url": "https://www.marketbeat.com/instant-alerts/price-caterpillar-nyse-cat-shares-down-51-heres-why-2026-11-20/",
+      "title": "Caterpillar (NYSE:CAT) Shares Down 5.1% - Here's Why",
+      "page_age": "8 days ago"
+    },
+    {
+      "url": "https://tickeron.com/blogs/caterpillar-cat-shares-decline-21-5-in-30-days-as-ai-infrastructure-sentiment-shifts-47930/",
+      "title": "Caterpillar (CAT) Shares Decline -21.5% in 30 Days as AI Infrastructure Sentiment Shifts",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://www.tradingkey.com/news/market-movers/262307367-market-movers-cat-20261116",
+      "title": "Caterpillar Inc Stock (CAT) Moved Down by 3.37% on Nov 16: Facts Behind the Movement",
+      "page_age": "13 days ago"
+    },
+    {
+      "url": "https://www.tradingkey.com/news/market-movers/262320384-market-movers-cat-20261124",
+      "title": "Caterpillar Inc Stock (CAT) Moved Down by 3.17% on Nov 24: Key Drivers Unveiled",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://baseballnewssource.com/2026/11/26/caterpillar-nysecat-stock-falls-1-1-heres-what-happened/11363514.html",
+      "title": "Caterpillar (NYSE:CAT) Stock Falls 1.1%",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/investingclub/2026/11/29/4-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
+      "title": "4 big things we're watching in the stock market in the week ahead",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://www.kucoin.com/news/flash/two-december-events-could-shape-us-stock-market-recovery-in-2026",
+      "title": "Two December Events Could Shape US Stock Market Recovery in 2026",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://triadequityedge.substack.com/p/market-outlook-for-the-week-30th-3a7",
+      "title": "Market Outlook for the week 30th Nov 2026 to 4th Dec 2026 / CW48-2026",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://www.riotimesonline.com/key-market-events-for-the-week-of-november-30-december-4-2026/",
+      "title": "Key Market Events: Week of Nov 30 to Dec 4, 2026",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://stockmarkethours.org/market-moving-events",
+      "title": "Upcoming Stock Market Events 2026",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://www.blackrock.com/us/individual/insights/blackrock-investment-institute/weekly-commentary",
+      "title": "Weekly market commentary",
+      "page_age": "6 days ago"
+    },
+    {
+      "url": "https://upstract.com/x/9a42dbbe73b756f2",
+      "title": "4 big things we're watching in the stock market in the week ahead",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://www.schwab.com/learn/story/stock-market-update-open",
+      "title": "Stocks Set to Pop Early as Investors Hunt Deals",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262326656-week-ahead-jensen-huang-congress-nvidia-gtc-aws-us-nonfarm-tradingkey",
+      "title": "The Week Ahead: Jensen Huang Attends Congressional Hearing, Nvidia GTC Washington and AWS Kick Off, US November Nonfarm Payrolls Take Center Stage",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://coinpaper.com/39511/two-december-events-could-determine-whether-the-us-stock-market-ends-2026-in-recovery",
+      "title": "Two December Events Could Determine Whether the US Stock Market Ends 2026 in Recovery",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://www.tradingview.com/news/gurufocus:6903ff45a094b:0-salesforce-stocks-fall-9-45-in-worst-day-since-2024-as-ai-agents-rattle-software/",
+      "title": "Salesforce Stocks Fall 9.45% in Worst Day Since 2024 as AI Agents Rattle Software — TradingView News",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://theglobeandmail.com/investing/markets/stocks/NOW-N/pressreleases/9018191/salesforce-stock-crm-looks-mispriced-after-the-ai-sell-off",
+      "title": "Salesforce Stock (CRM) Looks Mispriced After the AI Sell-Off - The Globe and Mail",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://longbridge.com/en/topics/45142683",
+      "title": "AI is now crushing valuations! Salesforce plunged 9%—are the good days over for software companies?",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://invezz.com/sg/news/2026/11/03/why-is-salesforce-stock-falling-today/",
+      "title": "Why is Salesforce stock falling today?",
+      "page_age": "25 days ago"
+    },
+    {
+      "url": "https://swikblog.com/salesforce-crm-stock-ai-selloff-2026/",
+      "title": "Salesforce (CRM) Stock Plunges 9% as AI Agent Fears Spark Software Sell-Off",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://tickeron.com/blogs/salesforce-crm-shares-decline-24-over-the-last-30-days-amid-ai-agent-concerns-41707/",
+      "title": "Salesforce (CRM) Shares Decline -24% Over the Last 30 Days Amid AI Agent Concerns",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262310309-salesforce-worst-day-since-2024-ai-fears-software-selloff-189-50-support-november-18-2026-tradingkey",
+      "title": "Salesforce Suffers Its Worst Day Since 2024 as AI Fears Hit Software, With $189.50 Next",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://www.tradingkey.com/news/market-movers/262313882-market-movers-crm-20261119",
+      "title": "Salesforce Inc Stock (CRM) Moved Down by 3.48% on Nov 19: Key Drivers Unveiled",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://pomegra.io/news/salesforce-falls-9-as-ai-stocks-sell-off-in-software",
+      "title": "Salesforce Falls 9% as AI Stocks Sell Off in Software",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008861201",
+      "title": "Return Is a Return, Investigation Is an Investigation... Jensen Huang Faces Fivefold Probe",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://www.washingtontimes.com/news/2026/nov/24/timeline-nvidias-megaspeed-probe-jensen-huangs-reported-affair-return/",
+      "title": "Timeline: Nvidia’s Megaspeed probe, Jensen Huang’s reported affair, his return",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://www.outlookindia.com/international/jensen-huang-returns-inside-the-multiple-probes-surrounding-nvidia-and-its-ceo",
+      "title": "Jensen Huang Returns: Inside The Multiple Probes Surrounding Nvidia And Its CEO",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://www.investing.com/news/stock-market-news/nvidia-board-forms-committee-for-national-security-and-export-control-oversight-5032154",
+      "title": "Huang pitches Nvidia comeback, WSJ reports SEC probing the chipmaker By Reuters",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://fortune.com/2026/11/23/nvidia-stock-jensen-huang-return-ceo-investigations-china-spy-scandal-fbi/",
+      "title": "Nvidia stock soars 30% on Jensen Huang’s return as CEO, but now he must grapple with a wave of investigations amid the still unfolding spy scandal",
+      "page_age": "6 days ago"
+    },
+    {
+      "url": "https://www.koreajoongangdaily.com/business/huang-pitches-nvidia-comeback-wsj-reports-sec-probing-the-chipmaker/12978169",
+      "title": "Jensen Huang seeks Nvidia CEO return as report says SEC is probing chipmaker",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://www.cbc.ca/news/business/livestory/nvidia-jensen-huang-reinstated-spy-scandal-9.7432391",
+      "title": "Nvidia shares close at highest level since Jensen Huang's resignation",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.forbes.com/sites/alisondurkee/2026/11/25/jensen-huang-returns-timeline-of-the-nvidia-scandal-as-trump-isnt-ruling-out-pardon/",
+      "title": "Jensen Huang Returns: Timeline Of The Nvidia Scandal—As Trump Isn’t Ruling Out Pardon",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2024-09-04/nvidia-ceo-jensen-huang-wealth-drops-by-10-billion-in-biggest-one-day-wipeout",
+      "title": "Nvidia’s Huang Loses $10 Billion in His Biggest Wealth Wipeout",
+      "page_age": null
+    }
+  ]
+}

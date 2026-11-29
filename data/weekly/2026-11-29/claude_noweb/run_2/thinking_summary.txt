@@ -1,0 +1,22 @@
+I'm working without a web search tool, so I'll rely only on the data in the package. Next I'm checking the universe for data issues: GOOGL replaced VZ on 2026-06-29, which looks fine, but the list still has Dow names like AMZN, NVDA, and SHW, so I'll count the stocks to confirm the membership.
+
+I'm counting the remaining names toward 30 and confirming the Dow membership, which holds since NVDA replaced INTC. Next I'm checking the market caps against share counts: NVDA, GOOGL, AAPL, MSFT, NKE, CAT, and GS all look plausible. Merck's P/E of 142.75 looks off, possibly from an acquisition charge, so I'll flag it along with JNJ's elevated P/E.
+
+I'm checking the remaining macro dates and the DIA price against its index level, and noting that NVDA's one-month drop and low P/E need explaining. I'm also weighing whether the Honeywell spin-off date matching the GOOGL replacement is a real conflict or just a coincidence.
+
+I'm reading the macro picture now: the 10-year sits at 4.85 and the 2-year at 4.61, so the curve slopes upward, and CPI at 4.1% runs above the Fed funds upper bound of 4.0, which makes the real policy rate negative. Over the past month the Dow fell 3.3% before bouncing 3.4% last week, with money rotating out of AI and tech names like NVDA and CAT and into staples such as WMT, PG, KO, and MCD.
+
+I'm weighing a short-term reversal at the one-week horizon: last week's strongest names like IBM, NKE, CRM, AMGN, and HD might give back some gains, while GS, AMZN, and MSFT could bounce. The one-month losers NVDA, CAT, CRM, and GOOGL might also rebound once they're oversold, though the rotation out of tech could keep running.
+
+I'm weighing a handful of oversold names with low valuations, like GOOGL, NVDA, and GS, against the risk that the AI selloff keeps going, and I'm leaning toward a modest score.
+
+I'm settling on GOOGL, GS, NVDA, and AMZN as the picks, since their recent declines and lower valuations make them the oversold names I'd want to hold. For the bottom of the ranking, I'm looking at last week's biggest gainers with stretched valuations, like WMT, IBM, and MRK.
+
+I'm assigning scores to the shortlist on a scale centered at zero: GOOGL gets +4, NVDA, GS, and AMZN get +3, MSFT and JPM get +2, and CAT gets +2 as well since it's oversold but has rebounded. CRM sits at +1 because its earnings date adds event risk despite the low P/E and last week's gain.
+
+I'm assigning the middle and lower scores now: CSCO, AXP, CVX, and TRV get +1, BA, CRM, UNH, JNJ, KO, AAPL, and HON sit at zero, and MCD, AMGN, and DIS drop to -1. The most stretched names, MMM, V, SHW, HD, NKE, and MRK, go to -2, with IBM and WMT at the bottom at -3.
+
+Now I'm making the scores sum to zero: dropping TRV and CVX to 0 brings the positives and negatives into balance. Then I'm listing the full ranking from GOOGL at +4 down through the zero-scored names.
+
+I'm going through the rest of the ranking, placing the zero-scored names and the lower tier, with McDonald's, Amgen, and Disney at -1 and Mastercard, Visa, and the most stretched names at -2, and IBM and Walmart at the bottom.
+

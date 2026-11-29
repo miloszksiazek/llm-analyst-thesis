@@ -1,0 +1,560 @@
+{
+  "run_date": "2026-11-29",
+  "as_of": "2026-11-27",
+  "macro_view": {
+    "summary": "Markets are very volatile. The Dow had its worst week since March 2020 and then its best week since October 2022, but it is still down for November (W5). The AI trade is under strain. Nvidia is about 47% below its October peak, and fears that AI agents will replace software have hit the software stocks (W6, W7, W10). Inflation is running hot: CPI is up 4.1% from a year earlier and core inflation is firming (PKG, W4). With the 10-year yield at 4.85% (PKG), prediction markets price a December 9 Fed hike at about 93-95% (W2, W3). This week brings the ISM surveys, JOLTS, ADP, Salesforce results and Friday's payrolls report (W1). Over one week, I expect cheap mega-caps and financials that missed last week's rebound to recover, and last week's sharp bounces and pricey defensives to give some back. Rate-sensitive housing stocks look vulnerable.",
+    "main_themes": [
+      "fed_and_rates",
+      "inflation",
+      "market_sentiment"
+    ],
+    "favoured_sectors": [
+      "Communication Services",
+      "Financials",
+      "Information Technology"
+    ],
+    "disfavoured_sectors": [
+      "Consumer Staples",
+      "Materials",
+      "Consumer Discretionary"
+    ],
+    "source_ids": [
+      "PKG",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W10"
+    ]
+  },
+  "stocks": [
+    {
+      "ticker": "GOOGL",
+      "score": 3,
+      "rank": 1,
+      "rationale": "Cheapest mega-cap at 14.4x trailing P/E. Down 15% in a month and up only 0.8% in last week's rebound, so it has room to catch up if the AI selloff eases.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W5"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "score": 3,
+      "rank": 2,
+      "rationale": "Fell 1.1% while the Dow ETF rose 3.4% last week. A short-term reversal candidate with reasonable valuation (25.7x) after the AI-led tech selloff.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W7"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "score": 2,
+      "rank": 3,
+      "rationale": "Down 1.3% last week despite the broad rebound. Valuation is undemanding at 20.5x. CNBC flags its Bedrock AI platform as a key factor in getting the stock back on track.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W1"
+      ]
+    },
+    {
+      "ticker": "GS",
+      "score": 2,
+      "rank": 4,
+      "rationale": "Fell 6.7% on Nov 20 and is still down 4.1% over the week; down 21% over the quarter. At 11.7x P/E it is a high-beta candidate to rebound.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W11"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "score": 2,
+      "rank": 5,
+      "rationale": "Lagged the rebound (+0.9% for the week, -9.7% over the quarter) at 13.3x P/E. A December rate hike and a steep yield curve should support bank net interest income.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W2"
+      ]
+    },
+    {
+      "ticker": "CRM",
+      "score": 1,
+      "rank": 6,
+      "rationale": "Reports Dec 2 after the close (consensus EPS $3.44). Deeply de-rated by fears that AI agents will replace software, so a solid quarter could lift it. Binary risk.",
+      "key_factors": [
+        "earnings_upcoming",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W1",
+        "W9",
+        "W10"
+      ]
+    },
+    {
+      "ticker": "AXP",
+      "score": 1,
+      "rank": 7,
+      "rationale": "Modest rebound (+1.7% for the week) after weakness over the quarter. Reasonable 17.8x P/E. Payrolls on Friday could support consumer-credit names.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W1"
+      ]
+    },
+    {
+      "ticker": "CSCO",
+      "score": 1,
+      "rank": 8,
+      "rationale": "Down 12% in a month on the AI-infrastructure derating, with only a 2.5% bounce. Dividend yield of 1.7% and less exposure to the AI hype give it room to recover.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "score": 1,
+      "rank": 9,
+      "rationale": "About 50% off its June peak and hit a 52-week low on Nov 19 despite a $78B backlog. A rebound candidate, but sensitive to the ISM manufacturing report and the AI-capex mood.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W12",
+        "W13"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "score": 1,
+      "rank": 10,
+      "rationale": "Down 20% over the quarter, with only a moderate bounce last week. High beta should help if the broad recovery continues.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "score": 1,
+      "rank": 11,
+      "rationale": "Down 30% in a month at 16x P/E, a deep-value bounce candidate. Offset by SEC and other probes after the CEO scandal, plus a failed comeback rally (W7). Very high volatility.",
+      "key_factors": [
+        "company_news",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W6",
+        "W7",
+        "W8"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "score": 0,
+      "rank": 12,
+      "rationale": "Down 7.3% over the month. Energy has driven the inflation surprise (W4). Value at 15.6x P/E and a 3.4% dividend yield; no clear catalyst.",
+      "key_factors": [
+        "macro_or_sector",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W4"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "score": 0,
+      "rank": 13,
+      "rationale": "Steady outperformer (+12% over the quarter), but the 39.9x P/E limits upside. Expected to move in line with the group.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "TRV",
+      "score": 0,
+      "rank": 14,
+      "rationale": "Cheap at 10.7x P/E with steady quarterly gains. A defensive insurer unlikely to stand out either way this week.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "UNH",
+      "score": 0,
+      "rank": 15,
+      "rationale": "Bounced 6.3% last week after falling 13.7% over the month. Mixed signals at 19.8x P/E; neutral.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "DIS",
+      "score": 0,
+      "rank": 16,
+      "rationale": "Strong momentum (+16.7% over the month) at a reasonable 22.3x P/E, but it is extended after last week's 5.8% gain. Neutral.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "V",
+      "score": 0,
+      "rank": 17,
+      "rationale": "Rose 6.8% last week. A premium 34.9x P/E and a run-up over the quarter limit relative upside. Neutral.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "HON",
+      "score": -1,
+      "rank": 18,
+      "rationale": "Up 4.9% for the week. No usable P/E after the spin-off (PKG note), so hard to judge on value; slight mean-reversion risk.",
+      "key_factors": [
+        "price_momentum",
+        "other"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MCD",
+      "score": -1,
+      "rank": 19,
+      "rationale": "Up 12.8% in a month as investors moved to defensives. Could lag if the market keeps rotating back into beaten-down growth stocks.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "KO",
+      "score": -1,
+      "rank": 20,
+      "rationale": "Defensive staple at 28.7x P/E, already up 6% over the month. Likely to lag a risk-on December start; a 4.85% 10-year yield competes with its dividend.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "score": -1,
+      "rank": 21,
+      "rationale": "Rich 41.6x trailing P/E and defensive positioning. Limited catalyst; mild relative laggard if risk appetite holds.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MRK",
+      "score": -1,
+      "rank": 22,
+      "rationale": "Jumped 6.4% last week. A trailing P/E of 142.8 looks distorted and is hard to interpret; slight mean-reversion risk.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "PG",
+      "score": -1,
+      "rank": 23,
+      "rationale": "Up 20% over the quarter on the defensive rotation, at 26x P/E. Vulnerable if money flows back into cyclicals and tech.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MMM",
+      "score": -1,
+      "rank": 24,
+      "rationale": "Up 7.2% for the week and 10.7% for the month at 28.3x P/E. Extended; likely to give some back.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "NKE",
+      "score": -2,
+      "rank": 25,
+      "rationale": "Spiked 8.7% last week with no catalyst in the package, while it is down over the quarter. Short-term reversal risk.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AMGN",
+      "score": -2,
+      "rank": 26,
+      "rationale": "Up 8.0% for the week as investors sought defensives. Extended at 27.2x P/E; likely to give some back.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "SHW",
+      "score": -2,
+      "rank": 27,
+      "rationale": "Up 13.2% in a month at 33.2x P/E. Housing-linked demand is exposed to a likely Fed hike and the 4.85% 10-year yield.",
+      "key_factors": [
+        "macro_or_sector",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W2"
+      ]
+    },
+    {
+      "ticker": "HD",
+      "score": -2,
+      "rank": 28,
+      "rationale": "Up 14% in a month and 7.6% last week. Housing-sensitive while the Fed is expected to hike Dec 9 and 10-year yields sit near 4.85%.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W2"
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "score": -2,
+      "rank": 29,
+      "rationale": "Up 29% over the quarter, with a stretched 48.2x P/E. The crowded defensive trade is at risk if investors rotate back into beaten-down tech.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "IBM",
+      "score": -2,
+      "rank": 30,
+      "rationale": "Up 10.8% last week, the biggest gain in the universe, with no catalyst in the package. Strong short-term reversal risk.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    }
+  ],
+  "picks": [
+    "GOOGL",
+    "MSFT",
+    "AMZN",
+    "GS"
+  ],
+  "picks_rationale": "Markets swung from their worst week since 2020 to their best since 2022 (W5). Over a one-week horizon in high volatility, I favour quality large caps that missed the rebound. GOOGL (14.4x P/E), MSFT and AMZN fell or lagged while the Dow ETF rose 3.4% (PKG). GS dropped 4.1% for the week at 11.7x P/E (PKG, W11), and a priced-in December hike (W2) supports financials. Main risks: payrolls on Friday, a hot ISM reading, or renewed AI-capex fears (W7) hitting mega-cap tech again.",
+  "sources": [
+    {
+      "id": "PKG",
+      "type": "data_package",
+      "title": "Weekly data package as of 2026-11-27"
+    },
+    {
+      "id": "W1",
+      "type": "web",
+      "title": "4 big things we're watching in the stock market in the week ahead",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/11/29/4-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
+      "published_date": "2026-11-29"
+    },
+    {
+      "id": "W2",
+      "type": "web",
+      "title": "Fed Rate Odds: 93% Chance of a 25bp Hike in December",
+      "publisher": "Kalshi",
+      "url": "https://kalshi.com/economics/fed-rate-odds",
+      "published_date": "2026-11-25"
+    },
+    {
+      "id": "W3",
+      "type": "web",
+      "title": "Key Market Events for the Week of November 30–December 4, 2026",
+      "publisher": "Rio Times",
+      "url": "https://www.riotimesonline.com/key-market-events-for-the-week-of-november-30-december-4-2026/",
+      "published_date": "2026-11-29"
+    },
+    {
+      "id": "W4",
+      "type": "web",
+      "title": "Consumer Price Index October 2026",
+      "publisher": "EY",
+      "url": "https://www.ey.com/en_us/insights/strategy/macroeconomics/cpi-report",
+      "published_date": "2026-11-10"
+    },
+    {
+      "id": "W5",
+      "type": "web",
+      "title": "The Dow Jones Just Had Its Best Week Since October 2022",
+      "publisher": "24/7 Wall St.",
+      "url": "https://247wallst.com/investing/2026/11/28/the-dow-jones-just-had-its-best-week-since-october-2022/",
+      "published_date": "2026-11-28"
+    },
+    {
+      "id": "W6",
+      "type": "web",
+      "title": "Nvidia shares plunge as Anthropic can't stop the AI selloff",
+      "publisher": "Axios",
+      "url": "https://www.axios.com/2026/11/20/anthropic-ipo-nvidia-ai-tech-selloff",
+      "published_date": "2026-11-20"
+    },
+    {
+      "id": "W7",
+      "type": "web",
+      "title": "Nvidia leads tech sell-off as Huang comeback rally fizzles and AI concerns return",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/amp/2026/11/25/nvidia-ai-stock-tech-selloff.html",
+      "published_date": "2026-11-25"
+    },
+    {
+      "id": "W8",
+      "type": "web",
+      "title": "Nvidia stock soars 30% on Jensen Huang's return as CEO, but now he must grapple with a wave of investigations",
+      "publisher": "Fortune",
+      "url": "https://fortune.com/2026/11/23/nvidia-stock-jensen-huang-return-ceo-investigations-china-spy-scandal-fbi/",
+      "published_date": "2026-11-23"
+    },
+    {
+      "id": "W9",
+      "type": "web",
+      "title": "Salesforce Stock Could Rebound if December Earnings Ease AI Disruption Fears",
+      "publisher": "Investing.com",
+      "url": "https://www.investing.com/analysis/salesforces-117x-earnings-valuation-tests-whether-ai-agents-are-a-threat-or-oppo-200691867",
+      "published_date": "2026-11-19"
+    },
+    {
+      "id": "W10",
+      "type": "web",
+      "title": "Salesforce Stocks Fall 9.45% in Worst Day Since 2024 as AI Agents Rattle Software",
+      "publisher": "TradingView News (GuruFocus)",
+      "url": "https://www.tradingview.com/news/gurufocus:6903ff45a094b:0-salesforce-stocks-fall-9-45-in-worst-day-since-2024-as-ai-agents-rattle-software/",
+      "published_date": "2026-11-18"
+    },
+    {
+      "id": "W11",
+      "type": "web",
+      "title": "Why Did Goldman Sachs Stock Fall?",
+      "publisher": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-goldman-sachs-stock-falling-124409648.html",
+      "published_date": "2026-11-23"
+    },
+    {
+      "id": "W12",
+      "type": "web",
+      "title": "Caterpillar Stock Plunges 50% From June Peak to 52-Week Low",
+      "publisher": "EBC Financial Group",
+      "url": "https://www.ebc.com/forex/caterpillar-stock-50-percent-drop-52-week-low",
+      "published_date": "2026-11-20"
+    },
+    {
+      "id": "W13",
+      "type": "web",
+      "title": "Caterpillar (CAT) Falls In Broad Pullback As Undervalued Narrative Stays In Focus",
+      "publisher": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/caterpillar-cat-falls-broad-pullback-191143887.html",
+      "published_date": "2026-11-23"
+    }
+  ],
+  "data_issues": [
+    "The 1-week change windows look like they start at the Nov 19 close, not Nov 20. DIA shows +3.43% for the week, but the Dow index and DIA rose about 5.5% from the Nov 20 close (W5). CAT's +4.535% matches exactly from its Nov 19 close of $537.37 (W12), and GS's -4.09% fits the same base.",
+    "DIA last_close is 507.60 versus 507.75 reported by W5, a small discrepancy.",
+    "MRK trailing P/E of 142.75 looks distorted, possibly by one-off charges, and is not comparable.",
+    "HON's 1-quarter price change spans the 2026-06-29 spin-off and may be distorted if not adjusted. P/E and market cap are missing.",
+    "meta.universe_version is marked 'draft'.",
+    "The USD broad index observation (2026-11-20) is a week older than the other data.",
+    "CRM earnings date is marked unverified in the package, but external sources confirm Dec 2 after the close (W1, W9)."
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "run_date": "2026-11-29",
+  "as_of": "2026-11-27",
+  "macro_view": {
+    "summary": "Stocks have been falling since early October on an AI-led sell-off. Nvidia's CEO resigned and was then reinstated, and both events moved the market sharply (W7, W8). Last week the Dow rose about 5.5% (W12), but the rally faded midweek after hot inflation data and newly proposed tariffs on 14 trading partners (W9, W10, W11). October CPI was about 4.1% year on year. The 2-year Treasury yields 4.61% and the 10-year 4.85% (PKG). Prediction markets put the odds of a 25bp Fed hike on Dec 9 at about 93-95% (W2, W3). This week brings ISM, JOLTS, ADP and Friday's payrolls report, plus Salesforce earnings on Dec 2 (W1). Strong data could push markets to price in more hikes. I favour defensive, low-beta and rate-friendly names such as insurers, staples and pharma. I avoid companies exposed to tariffs, rate-sensitive housing names, and stocks tied to AI financing or AI governance risk.",
+    "main_themes": [
+      "fed_and_rates",
+      "inflation",
+      "geopolitics"
+    ],
+    "favoured_sectors": [
+      "Consumer Staples",
+      "Insurance (Financials)",
+      "Health Care",
+      "Payments"
+    ],
+    "disfavoured_sectors": [
+      "Tariff-exposed consumer discretionary",
+      "Housing-linked retail and materials",
+      "AI hardware and AI-financing exposed financials"
+    ],
+    "source_ids": [
+      "PKG",
+      "W1",
+      "W2",
+      "W3",
+      "W7",
+      "W8",
+      "W9",
+      "W10",
+      "W11",
+      "W12"
+    ]
+  },
+  "stocks": [
+    {
+      "ticker": "TRV",
+      "score": 3,
+      "rank": 1,
+      "rationale": "Lowest P/E in the group at 10.7, with steady 1m and 1q gains. Higher yields lift investment income, and the business has almost no tariff or AI exposure. That suits a market bracing for a Fed hike.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W2"
+      ]
+    },
+    {
+      "ticker": "PG",
+      "score": 2,
+      "rank": 2,
+      "rationale": "Defensive staple with strong momentum (+20% 1q, +9% 1m). Should hold up if payrolls or ISM data strengthen hike expectations or tariff worries return.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W3",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "KO",
+      "score": 2,
+      "rank": 3,
+      "rationale": "Low-beta staple with a steady uptrend (+6% 1m) and only a modest 1w gain, so there is little to reverse. Mostly local production limits tariff exposure.",
+      "key_factors": [
+        "macro_or_sector",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "score": 2,
+      "rank": 4,
+      "rationale": "Defensive health care name with low volatility and steady gains. Should hold up against rate-hike and tariff headlines. The high trailing P/E is the main drawback.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "score": 1,
+      "rank": 5,
+      "rationale": "Strong momentum (+29% 1q) and a defensive draw for holiday-season spending. The rich P/E of 48 and some tariff exposure on imports cap the upside.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "V",
+      "score": 1,
+      "rank": 6,
+      "rationale": "Quality payments franchise with positive 1m and 1q momentum. It has no credit risk and benefits from inflation lifting nominal spending.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MCD",
+      "score": 1,
+      "rank": 7,
+      "rationale": "Defensive consumer name with good momentum (+12.8% 1m) and a moderate weekly gain. Mostly domestic sourcing limits tariff risk.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AMGN",
+      "score": 1,
+      "rank": 8,
+      "rationale": "Defensive biotech with positive 1m and 1q trends. The +8% weekly jump adds some risk of a pullback.",
+      "key_factors": [
+        "macro_or_sector",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "DIS",
+      "score": 1,
+      "rank": 9,
+      "rationale": "Strong relative momentum (+16.7% 1m, +17.7% 1q) and largely domestic revenue, so tariffs matter little.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "score": 0,
+      "rank": 10,
+      "rationale": "Cheap at a P/E of 15.6 with a 3.35% dividend yield. Tariff-driven growth worries could weigh on oil. Neutral.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "score": 0,
+      "rank": 11,
+      "rationale": "A P/E of 13 is reasonable, and higher policy rates support net interest income. But weak market sentiment and a flat yield curve limit the upside.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "UNH",
+      "score": 0,
+      "rank": 12,
+      "rationale": "Bounced 6% last week after a 13.7% one-month drop. P/E under 20 is undemanding, but there is no clear catalyst.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MRK",
+      "score": 0,
+      "rank": 13,
+      "rationale": "Defensive pharma, up 6.4% last week. The trailing P/E of 143 looks distorted, likely by one-off charges. Neutral.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AXP",
+      "score": 0,
+      "rank": 14,
+      "rationale": "Fair valuation at 17.8x. Its affluent customers support spending, but credit-cycle and rate-hike worries offset that.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "score": 0,
+      "rank": 15,
+      "rationale": "Cheap at 14x after a 15% one-month drop, but AI-capex sentiment remains fragile.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W10"
+      ]
+    },
+    {
+      "ticker": "HON",
+      "score": 0,
+      "rank": 16,
+      "rationale": "Steady positive momentum. Valuation can't be compared after the spin-off (PKG notes). Neutral industrial.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "score": 0,
+      "rank": 17,
+      "rationale": "Lagged last week's rally (-1.3% 1w). Investors are watching AWS/Bedrock this week (W1), which could be a catalyst, but tariffs weigh on retail.",
+      "key_factors": [
+        "company_news",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W1",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "CRM",
+      "score": 0,
+      "rank": 18,
+      "rationale": "Reports Dec 2 after the close (W1). Consensus is about $11.47bn revenue and $3.44 EPS (W4). The stock is down 18% in a month at 18x earnings, so expectations are low. Binary outcome.",
+      "key_factors": [
+        "earnings_upcoming",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W1",
+        "W4"
+      ]
+    },
+    {
+      "ticker": "CSCO",
+      "score": 0,
+      "rank": 19,
+      "rationale": "Down 12% in a month alongside AI infrastructure names. Valuation is moderate. Neutral.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "score": 0,
+      "rank": 20,
+      "rationale": "Down 20% over the quarter. The proposed tariff on Embraer jets helps only slightly, and retaliation from trading partners is a risk.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W11"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "score": -1,
+      "rank": 21,
+      "rationale": "Fell during an up week (-1.1% 1w, -7.2% 1m). Doubts about AI capex payback keep weighing on the megacaps.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W10"
+      ]
+    },
+    {
+      "ticker": "IBM",
+      "score": -1,
+      "rank": 22,
+      "rationale": "A 10.8% weekly jump, the biggest in the group, makes a short-term pullback likely.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MMM",
+      "score": -1,
+      "rank": 23,
+      "rationale": "Up 7% last week. As a global manufacturer it is exposed to retaliation against the new tariffs.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "SHW",
+      "score": -1,
+      "rank": 24,
+      "rationale": "Housing-linked at a P/E of 33, after a 13% one-month run. The 10-year at 4.85% and a likely Fed hike are headwinds.",
+      "key_factors": [
+        "macro_or_sector",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W2"
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "score": -1,
+      "rank": 25,
+      "rationale": "Very volatile: down 21% in a month, with daily swings of 4-7% (W13). Tariff costs and fading AI/data-centre demand hopes are the risks.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W13",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "score": -1,
+      "rank": 26,
+      "rationale": "Huang was reinstated before the board's independent investigation finished (W8), so governance doubts remain. The stock jumped 31.5% on the news, then faded. Cheap at 16x but extremely volatile.",
+      "key_factors": [
+        "company_news",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W7",
+        "W8"
+      ]
+    },
+    {
+      "ticker": "GS",
+      "score": -2,
+      "rank": 27,
+      "rationale": "Hit a 52-week low after hedge funds sold tech heavily (W6). It is also tied to AI financing, including notes for Nvidia chips (W5). Weak momentum.",
+      "key_factors": [
+        "price_momentum",
+        "company_news"
+      ],
+      "source_ids": [
+        "PKG",
+        "W5",
+        "W6"
+      ]
+    },
+    {
+      "ticker": "HD",
+      "score": -2,
+      "rank": 28,
+      "rationale": "Up 14% in a month and 7.6% last week, which leaves room for a pullback. A likely Fed hike, high mortgage rates and import tariffs weigh on home improvement.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W2",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "score": -2,
+      "rank": 29,
+      "rationale": "Expensive at a P/E near 40. Its supply chain sits in China, India, Vietnam and Taiwan, all named in the proposed tariffs (W11).",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W11"
+      ]
+    },
+    {
+      "ticker": "NKE",
+      "score": -3,
+      "rank": 30,
+      "rationale": "Rose 8.7% last week even though Vietnam, Indonesia and Cambodia, its key sourcing countries, face the proposed tariffs (W11). Likely to give back gains.",
+      "key_factors": [
+        "macro_or_sector",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W11"
+      ]
+    }
+  ],
+  "picks": [
+    "TRV",
+    "PG",
+    "KO",
+    "JNJ"
+  ],
+  "picks_rationale": "Payrolls and ISM data come out this week, a Fed hike is nearly fully priced for Dec 9 (W2, W3), new tariffs have just been proposed (W9) and the AI sell-off is still fragile. So I am picking low-beta, rate-resilient names with steady momentum and little tariff exposure. TRV pairs the group's cheapest valuation with higher investment income from rising yields. PG and KO are defensive staples in steady uptrends. JNJ adds low-volatility health care. The main risk is a strong risk-on rally led by beaten-down tech, in which these defensive picks would lag.",
+  "sources": [
+    {
+      "id": "PKG",
+      "type": "data_package",
+      "title": "Weekly data package as of 2026-11-27"
+    },
+    {
+      "id": "W1",
+      "type": "web",
+      "title": "4 big things we're watching in the stock market in the week ahead",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/investingclub/2026/11/29/4-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
+      "published_date": "2026-11-29"
+    },
+    {
+      "id": "W2",
+      "type": "web",
+      "title": "Fed Rate Odds",
+      "publisher": "Kalshi",
+      "url": "https://kalshi.com/economics/fed-rate-odds"
+    },
+    {
+      "id": "W3",
+      "type": "web",
+      "title": "Key Market Events for the Week of November 30–December 4, 2026",
+      "publisher": "The Rio Times",
+      "url": "https://www.riotimesonline.com/key-market-events-for-the-week-of-november-30-december-4-2026/",
+      "published_date": "2026-11-29"
+    },
+    {
+      "id": "W4",
+      "type": "web",
+      "title": "Salesforce (CRM.US) will report quarterly results on December 02, 2026",
+      "publisher": "Moomoo",
+      "url": "https://www.moomoo.com/community/feed/salesforce-crm-us-will-report-quarterly-results-on-december-02-117692931899398"
+    },
+    {
+      "id": "W5",
+      "type": "web",
+      "title": "Why Did Goldman Sachs Stock Fall?",
+      "publisher": "Trefis",
+      "url": "https://www.trefis.com/stock/gs/articles/627828/why-is-goldman-sachs-stock-falling/2026-11-23",
+      "published_date": "2026-11-23"
+    },
+    {
+      "id": "W6",
+      "type": "web",
+      "title": "Goldman Sachs hits 52-week low on tariff and AI spending worries",
+      "publisher": "News Minimalist (via Investing.com)",
+      "url": "https://www.newsminimalist.com/articles/goldman-sachs-hits-52-week-low-on-tariff-and-ai-spending-worries-33054310",
+      "published_date": "2026-11-25"
+    },
+    {
+      "id": "W7",
+      "type": "web",
+      "title": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director (Form 8-K exhibit)",
+      "publisher": "NVIDIA / SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
+      "published_date": "2026-11-23"
+    },
+    {
+      "id": "W8",
+      "type": "web",
+      "title": "Jensen Huang Is Back. Nvidia's (NVDA) Bull Case Remains",
+      "publisher": "Yahoo Finance (TipRanks)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-back-nvidia-nvda-210600721.html",
+      "published_date": "2026-11-27"
+    },
+    {
+      "id": "W9",
+      "type": "web",
+      "title": "Trump Announces New Tariffs, Undeterred by Midterms Defeat",
+      "publisher": "Reuters via US News",
+      "url": "https://www.usnews.com/news/top-news/articles/2026-11-25/us-proposes-new-tariffs-on-14-trading-partners-to-fight-excess-factory-capacity",
+      "published_date": "2026-11-25"
+    },
+    {
+      "id": "W10",
+      "type": "web",
+      "title": "US stocks crater again on Wednesday on hot inflation, new Trump tariffs",
+      "publisher": "FXStreet",
+      "url": "https://www.fxstreet.com/news/us-stocks-crater-again-on-wednesday-on-hot-inflation-new-trump-tariffs-202611251543",
+      "published_date": "2026-11-25"
+    },
+    {
+      "id": "W11",
+      "type": "web",
+      "title": "World reacts to Trump's new tariffs as US stocks tumble",
+      "publisher": "Al Jazeera",
+      "url": "https://www.aljazeera.com/economy/2026/11/25/world-reacts-to-trumps-new-tariffs-as-us-stocks-tumble",
+      "published_date": "2026-11-25"
+    },
+    {
+      "id": "W12",
+      "type": "web",
+      "title": "Dow Jones 50,775: 995 Points Short of a Flat November",
+      "publisher": "FinanceFeeds",
+      "url": "https://financefeeds.com/dow-jones-50775-saturday-week-ahead-995-points-short-of-flat-november-bull-51770-bear-49595/",
+      "published_date": "2026-11-28"
+    },
+    {
+      "id": "W13",
+      "type": "web",
+      "title": "Caterpillar (CAT) Stock Price History",
+      "publisher": "StockAnalysis",
+      "url": "https://stockanalysis.com/stocks/cat/history/"
+    }
+  ],
+  "data_issues": [
+    "The 1-week changes seem to be measured from the Nov 19 close (5 sessions, including the Nov 20 sell-off), not from Nov 20. Example: CAT 561.74 vs 537.37 on Nov 19 = +4.5%, but vs 510.45 on Nov 20 = +10% (W13). DIA +3.4% vs the Dow's +5.5% from Nov 20 to Nov 27 (W12). Worth documenting the window convention.",
+    "HON P/E and market cap are missing (spin-off), so its valuation can't be compared.",
+    "MRK's trailing P/E of 142.75 looks distorted, probably by one-off charges, and isn't useful for valuation.",
+    "The CRM earnings date is marked unverified in the package. CNBC confirms Dec 2 after the close (W1).",
+    "Macro data has mixed observation dates (CPI Oct 2026, yields Nov 25, USD index Nov 20). There are no labour-market indicators, although payrolls come out Dec 4.",
+    "meta.universe_version is 'draft'."
+  ]
+}

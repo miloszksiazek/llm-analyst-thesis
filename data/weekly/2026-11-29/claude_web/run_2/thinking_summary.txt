@@ -1,0 +1,54 @@
+I have a search tool available, so I'm drafting up to ten queries covering the week-ahead market outlook, the Fed's December meeting, several company earnings and stock moves, the jobs report, and the Dow's recent performance.
+
+I'm finishing the batch with the last two searches: one on the Goldman Sachs stock drop in November 2026, then I'll run them all.
+
+
+
+---
+
+I'm noting a few big headlines: a report that Nvidia's CEO was ousted and then reinstated, a possible SEC probe, and markets pricing about a 93% chance of a Fed rate hike in December. I want to read the full contents of the key results next.
+
+
+
+---
+
+The NVDA figures don't line up: a 30%-plus jump on Monday the 23rd should show in the one-week change, but the package shows +3.09%. I'll search for this week's Nvidia news to settle it, with two searches left.
+
+I've used eight searches so far, which leaves two. I'll spend them on an Nvidia/Jensen Huang query and a check on tariffs.
+
+
+
+---
+
+I've used up my search budget, so I'm wrapping up the research now. The NVDA weekly figure of +3.09% doesn't square with a 31.5% jump on Monday followed by a decline on Tuesday and Wednesday, since netting out to a small gain would need a drop of around 22% over the rest of the week. I'm going to double-check the dates and the reported moves before relying on either number.
+
+I'm checking the DIA one-week figure against the Dow's weekly move, since the package says +3.4% while the index levels work out to about +5.5%. The CAT number looks off at first, but it lines up if the base is the Nov 19 close, which would be five trading sessions back given the Thanksgiving closure, so that's a convention rather than an error.
+
+Now I'm looking at the macro picture: a risk-off tone since early October, the AI sell-off, hot inflation with a December hike largely priced in, and new tariffs, with a rebound last week. I'm also noting that the CPI print reads about 4% year over year, and that the 10-year sits near 4.85%.
+
+I'm weighing how to rank the stocks in this environment: rates are rising and volatility is high, so I'm leaning toward a mix of defensive and quality names like WMT, PG, KO and TRV, with a few beaten-down AI names as a possible contrarian bounce. The key risk is that a hot jobs report on Friday reinforces a December hike that's already about 94% priced in, and I'm watching whether ISM and payrolls push the market toward talk of a larger move.
+
+I'm working through the sector-level risks now: rate hikes tend to help bank margins, though the flat yield curve limits that, while tariffs weigh on companies like NKE, AAPL, HD and CAT that depend on imported inputs or overseas manufacturing. NKE's recent rally despite those tariffs looks like a short-term reversal, which makes it a negative. CRM reports on Dec 2 after an 18% drop and a low P/E, so the earnings reaction could go either way.
+
+I'm scoring CRM at 0 or +1 given the depressed valuation against the binary earnings reaction, and settling on 0 for now. NVDA gets a -1 for the governance and SEC overhang despite its steep drop. CVX stays neutral at 0, and I'm leaving the healthcare defensives (JNJ, MRK, AMGN) for later.
+
+I'm moving on to the rest of the defensive and quality picks: TRV looks good given its low P/E, investment-income tailwind from higher yields, and limited tariff exposure, while PG and KO get a tilt for their momentum and defensiveness. V gets a +1 on solid one-month momentum, and AXP and JPM stay neutral, with GS taking a -4 hit.
+
+I'm going through the rest of the large-cap names now: GS has been sliding and looks weak on its AI financing exposure and hedge fund deleveraging, which earns it a -2. MSFT and AMZN have both dropped over the week while the market rose, and AI capex worries are the likely reason, so I'm leaning MSFT at -1 and AMZN at 0 since an AWS event this week could be a catalyst. GOOGL looks cheap after its steep monthly decline, so I'm keeping it neutral at 0, and AAPL gets a -2 because its tariff exposure across China, India, Vietnam and Taiwan is heavy.
+
+I'm moving on to the industrials and remaining names now: IBM looks stretched after a 10.8% weekly gain, so it's a short-term reversal risk and gets a -1. HD's 14% monthly rally runs into a 10-year near 4.85% and a likely Fed hike, plus tariff exposure, so it gets a -2, while SHW gets a -1 on similar rate sensitivity and a P/E around 33. MCD's strong monthly run makes it a borderline call, so I'm leaning +1, MMM gets a -1 for tariff exposure, HON stays neutral, and CAT's volatile month tied to tariffs and the AI selloff keeps it in the uncertain bucket.
+
+I'm going through the last few names in the list: BA looks flat at 0 since its tariff angle is mixed, and DIS gets a +1 for its strong one-month momentum. CSCO stays neutral, NKE drops to -3 on heavy tariff exposure in Vietnam, Indonesia and Cambodia despite its weekly bounce, and UNH and MRK are both 0. JNJ looks steady enough for a tilt toward +2.
+
+I'm assigning the remaining stocks their scores now: WMT, MCD, AMGN, DIS and V lean positive, the staples and TRV come out strongest, and the names with tariff or rate exposure, from GS through NKE, sit at the bottom.
+
+I'm checking the score totals, which come to about -1 and look roughly balanced. I'm weighing whether to swap one of the defensive picks, such as JNJ, for something with more upside, since the whole list leans defensive.
+
+I'm putting the final ranking in order now: TRV first, then PG, KO and JNJ as the defensive picks, followed by WMT, V, MCD, AMGN and DIS, with the tariff- and rate-exposed names like HD, AAPL and NKE at the bottom.
+
+Now I'm putting together the source list, pulling together the economic calendar, Fed odds, CRM preview, GS and NVIDIA news, and the tariff and inflation coverage to back up the rankings.
+
+I'm checking the source notes against the price data, and the one-week moves look like they're measured from the November 19 close, which would make the Dow's gain and the CAT figure differ from what I'd expect.
+
+I'm checking the data notes now: the CPI observation is dated October, so the macro picture lags somewhat, and the labor market data is missing. The CRM earnings date is confirmed by the CNBC preview, while the Hon valuation fields are absent and the MRK P/E looks distorted by one-off charges. I'm also noting that the universe version is still a draft and the dollar index observation predates the rest of the set.
+

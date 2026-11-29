@@ -1,0 +1,70 @@
+I have the web search tool available, so I'm planning a batch of up to 10 searches. The list starts with the week-ahead market outlook, the Fed's December meeting and rate expectations, Salesforce's December 2 earnings, and individual stock checks on Nvidia and Caterpillar, with the November jobs report and the Dow near November 28 still being lined up.
+
+I'm wrapping up the search list with a final query on the October CPI report, and then I'll run the whole set as one batch.
+
+
+
+---
+
+The Fed funds data puts the upper bound at 4.0, while Kalshi gives a 93% chance of a hike in December, which stands out. I'll pull more detail from the key results next.
+
+
+
+---
+
+I'm going to read several more of the sources: the financefeeds week-ahead piece, 247wallst, the CNBC Nvidia article from November 25, Axios, the Goldman Sachs fall piece, and the Fed article. Once I've opened them, I'll pull the content from the ones I've selected.
+
+
+
+---
+
+The market looks very volatile right now: the worst week since March 2020, an elevated VIX, and a Fed hike expected on December 9 with CPI at 4.1%. I've already run eight searches and have two left, so I'm weighing which ones matter most, like the Jensen Huang story or the Salesforce AI-disruption angle, or something on the Fed hike and jobs data.
+
+I'll check the Salesforce investing.com content in the existing results before deciding on my last couple of searches.
+
+
+
+---
+
+I'm checking a CAT figure against the article, which looks roughly consistent once the timing is accounted for. I have two searches left, and I'm leaning toward one on Nvidia and its leadership situation, since that seems central to the question.
+
+I'm weighing whether Walmart's and Home Depot's earnings or a broad sector rebound would be useful, but those seem less relevant than Nvidia. I'm settling on Nvidia's scandal and Salesforce's drop as the two remaining searches.
+
+
+
+---
+
+I'm now forming a view on the market. Volatility is high, with the VIX possibly above 30, after the worst week since March 2020 was followed by the best week since 2022. A December 9 Fed hike is already priced in, with CPI at 4.1% and the 10-year at 4.85%, and the AI trade is under stress. I'm also noting the week ahead: ISM, JOLTS, ADP, NFP on Friday, and CRM earnings on December 2.
+
+I'm checking the market figures against each other now. The DIA weekly change of 3.4% doesn't match the roughly 5.5% Dow gain I'd expect for that week, so I'll flag that and look at the base date. The share counts implied by the market caps look consistent for most names, and MRK's P/E of about 143 looks like a one-time charge distorting the number.
+
+I'm checking the CAT figures against the article: a 1-week gain of about 4.5% only matches if the base is the November 19 close of 537.37 rather than the November 20 close, so the window may be measured differently than I assumed.
+
+I'm comparing the one-week window for CAT and GS against the article: their figures only line up if the base is the November 19 close, not November 20, so the window may be measured differently than I assumed. I'll flag that as a possible inconsistency, along with the GOOGL universe change.
+
+I'm going through the remaining checks: the Nvidia and Apple share counts line up, the Dow ETF figure is the one I already flagged, and the Salesforce share count is close enough. I'm also noting that the Honeywell spin-off falls on the same date as the index change, so its quarterly return may be distorted if it isn't adjusted. The October CPI reading matches the 4.1% figure, and the dollar index data is about a week stale, which I'll treat as minor.
+
+I'm weighing how the stocks that rallied hardest last week might give back some of those gains, since short-term reversals tend to be stronger in a high-volatility market. The heavily sold AI names, though, make the momentum picture harder to read.
+
+I'm leaning toward a modest tilt into high-quality, beaten-down large caps that lagged last week's rebound, like GOOGL, MSFT, and AMZN, since short-term reversals tend to be stronger in a volatile market. I'm still weighing the risk that rising yields hurt long-duration names and that NVDA carries its own scandal risk.
+
+I'm looking at which names to favor, and the laggards from last week's rebound stand out: GOOGL at about 14x earnings, MSFT, and AMZN, with GS and JPM also down over the week. CRM's earnings on December 2 are a binary event with an implied move near 8%, and the stock has already bounced about 8% last week, so I'm only giving it a moderate weight.
+
+I'm considering the other side of the trade now: the names that rallied hardest last week, like WMT at a P/E near 48 after a 29% gain this quarter, IBM up about 10.8% on the week, and AMGN up 8%, look stretched. I'm also weighing the rate-sensitive housing names, HD and SHW, which have run up roughly 13–14% over the past month despite a 10-year yield near 4.85% and a Fed hike expected December 9. I'm still weighing NVDA as a middle-of-the-range name given its drop and its scandal and probe risk.
+
+I'm ranking the names: GOOGL and MSFT at the top, then AMZN, GS and JPM, since they lagged last week's rebound. CRM, AXP and CSCO sit just behind, while NVDA and AAPL get a neutral score because of its scandal risk and AAPL's richer valuation.
+
+I'm giving the remaining names their scores: the ones I'd lean against, like the defensives and the run-up names, sit slightly negative, with MMM the weakest, while the neutral group covers CVX, BA, TRV, DIS, V and UNH.
+
+I'm ranking the names in a 30-slot list, giving the top spots to GOOGL and MSFT, then AMZN, GS and JPM, and I'm still deciding whether NVDA should get a small positive score.
+
+I'm assigning the remaining scores in a 30-slot list, with the zero-scored names sitting in the middle, mild negatives for the defensives and run-up names, and IBM at the bottom.
+
+I'm settling the scoring by nudging a few names so the total lands close to zero, which I'll call roughly balanced.
+
+I'm finishing the scoring list now, filling the middle ranks and settling the remaining names into their slots.
+
+I'm checking the sources I'd cite: a CNBC week-ahead piece, Kalshi's Fed odds, and Polymarket via Rio Times for the Fed outlook, with the Fed's own data being the primary reference. I'll also cite the EY CPI write-up, a 24/7 Wall St note on the Dow's best week, and the Axios and CNBC coverage of Nvidia from November 20 and 25.
+
+I'm listing the sources I'd cite, including the Investing.com Salesforce preview, the TradingView and Yahoo pieces on the fall in Salesforce and Goldman Sachs, and the CAT 52-week low coverage. I'll also add the macro summary and keep each rationale short.
+

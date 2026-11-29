@@ -1,0 +1,16 @@
+I'm noting that there's no web search tool here, so I'll have to rely only on the package. Next I'm checking the data: the universe notes say Alphabet replaced Verizon on 2026-06-29, and I see no VZ in the list, so that part is consistent. I'm also counting the stocks in the list.
+
+I'm going through the rest of the stock list and the data issues: the spin-off note on HON, the "draft" universe version, and the earnings dates I can't verify. I'm also checking the market caps against share counts, which look consistent, and flagging the MRK P/E as odd and the 2-year yield sitting above the Fed funds range.
+
+I'm weighing a mix of quality defensives with some momentum, since rates and inflation have kept staples and healthcare ahead while beaten-down tech has rebounded broadly. CRM's December 2 earnings make it a high-uncertainty name, so I'm scoring it near neutral, and I'm leaning toward WMT for its momentum and defensive profile.
+
+I'm settling on TRV, WMT, V and PG as the picks, with JNJ as an alternative. Next I'm checking GS and MSFT for relative weakness against the market.
+
+I'm assigning provisional scores to the remaining names, with TRV, WMT, and V at the top and a few others at +2 or +1, and I'm checking whether the mix balances out.
+
+I'm going through the tail of the score list, which is mostly negatives: NKE, BA and CRM at -1, CSCO and CAT at -2, AMZN and NVDA at -2, and MSFT and GS at -3. The running total comes out at +4, so I'm trimming HON and SHW to zero and adjusting MRK to get the balance closer to neutral.
+
+I'm working through the score balance now: the positives are mostly settled, and I'm shifting a few names to zero and -1 to bring the net total down. Then I'm ordering the full list by score, from the top picks through the neutral group to the weakest names at the bottom, with GS and MSFT last.
+
+I'm checking the score arithmetic: the positives total 20 and the negatives total -20, so the net comes out to zero, which is the balance I wanted. Next I'm setting the rationale and macro summary length limits.
+

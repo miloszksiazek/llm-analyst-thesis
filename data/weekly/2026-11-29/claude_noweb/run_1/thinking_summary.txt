@@ -1,0 +1,26 @@
+The web search tool doesn't seem to be available, so I'll rely only on the data package. Next I'm checking the universe: per the notes, GOOGL replaced VZ on 2026-06-29, and the count should be 30 tickers, so I'm going through the list to confirm it.
+
+I'm checking the market cap figures against share prices to see whether the implied share counts look plausible. Most come out close to the companies' known share counts, with only small gaps for names like GS, SHW, and TRV.
+
+I'm going through the share-count math for the rest of the list: DIS, KO, CVX, IBM, CSCO, AXP, and UNH all come out close to their known share counts. CRM is a bit lower than expected, which I'll put down to buybacks. The MRK P/E of about 143 stands out as anomalous, possibly from a large one-time charge, so I'll flag it.
+
+Checking the remaining market caps against share prices: JPM and Visa line up with their expected share counts, and JNJ's high P/E may reflect talc-related charges. Boeing's positive P/E is plausible if a one-time gain offset its losses.
+
+I'm checking the dates and lags next: the yields are as of 11-25 against a 11-27 as-of date, the USD index is a week stale at 11-20, and the CPI figure is the October reading. The fed funds upper bound of 4.0 against 4.1% CPI looks fine, and I'm confirming that 11-29 is a Sunday, so Nov 27 is the Friday after Thanksgiving.
+
+I'm checking the remaining date and holiday details, confirming that Thanksgiving falls on November 26 and the market half-day on the 27th. I'm also noting that the HON spin-off timing lines up with the GOOGL replacement date, and that the macro backdrop has high rates, sticky inflation, and a sharp tech-led selloff over the past month.
+
+I'm weighing the short-term reversal effect over a one-week horizon: last week's biggest losers in the large caps, like NVDA, GOOGL, and CAT, may bounce, while the rebound has already begun.
+
+I'm weighing MSFT and AMZN as alternatives to the riskier picks, since both fell last week while the market rallied, and CRM's earnings on December 2 make it a binary bet.
+
+Picking the short-term reversal names now: the weekly losers like GS and AMZN are a poor fit, so I'm weighing GOOGL, NVDA, MSFT, and CAT, which have lagged the rebound or bounced least. IBM's 10.8% jump last week after a down month looks like a reversal risk, so I'll note it as a name to avoid.
+
+I'm ranking the remaining names, with the stocks that have the strongest case for a reversal at the top: NVDA and GOOGL get the highest scores, followed by MSFT and CAT, then AMZN, GS, and CRM, which I'm leaving near neutral because of its binary earnings date.
+
+I'm going through the rest of the scores, giving the cheap, beaten-down names a slight positive and the stretched winners like IBM, NKE, and WMT the most negative marks.
+
+I'm adjusting the scores to balance the totals, nudging NKE and AMGN down a point and CRM up, and then reordering the ranks.
+
+I'm rechecking the ranking list: NVDA and GOOGL at the top, then MSFT, CAT, and AMZN, down through the expensive winners like IBM at the bottom, and the totals come to zero.
+

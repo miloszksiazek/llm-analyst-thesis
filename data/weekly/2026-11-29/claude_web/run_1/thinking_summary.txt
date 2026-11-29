@@ -1,0 +1,54 @@
+I'm setting a budget of ten searches and planning to batch a few at the start. The first round will cover the macro news for the week of November 27, the December Fed meeting, Salesforce's December 2 earnings, the November Nvidia drop, the December jobs report, and Caterpillar's November stock moves.
+
+
+
+---
+
+The 93% chance of a Fed hike in December stands out. The mention of Jensen Huang returning to Nvidia suggests something notable happened there, so I'll read further into these results.
+
+
+
+---
+
+I'm noticing a mismatch: the headline says Nvidia's stock rose 31% on Monday, but the data package lists a one-week change of only +3%, which doesn't square with that unless the stock dropped again afterward. The Dow figures from the web also differ from the package's DIA numbers, so I need to verify which sources to trust.
+
+I'm checking the Dow figures against the package, since the web sources disagree with each other and with the DIA number. The package's numbers look like the reliable baseline here. I'm also planning a few more searches on Nvidia, Goldman Sachs, the Fed, and Salesforce.
+
+
+
+---
+
+I'm noticing a big conflict: NVDA seems to have jumped over 30% on Monday, yet the package lists only about +3% for the week and -30% for the month. That would imply a drop of roughly 21% from Tuesday through Friday. I'm wondering whether the Nov 25 sell-off could account for that, though Yahoo's Friday note about AI stocks rebounding seems to cut the other way.
+
+The package's NVDA one-month figure of -30% doesn't square with the recent price history I'm recalling, which points to roughly $180 before and after the sell-off. The $150.49 close only makes sense if the stock fell back about 17% on Tuesday and Wednesday, and I can't confirm that without another search. I'm going to treat the package as authoritative and flag this as a possible data inconsistency. The market cap also checks out at about 24 billion shares, which matches NVDA's share count.
+
+I'm now weighing the near-term outlook: a hot jobs report could push yields higher and hurt rate-sensitive names, and CRM's December 2 earnings are a wildcard given its sharp monthly drop and modest valuation. NVDA looks attractive on a low P/E after its slide, but its high beta makes it a short-term reversal candidate that I still need to weigh.
+
+I'm weighing the remaining stocks now: GOOGL looks like a reversal candidate at a P/E near 14 after a 15% monthly drop, and GS sits at a 52-week low with a similar case but carries AI financing exposure. MSFT, AMZN, and JPM look like modest positives at roughly +1 each.
+
+I'm settling on the rest of the picks now: GOOGL, NVDA, and GS look like reversal candidates, with AMZN a possible fourth after its Bedrock announcement, though I can't confirm the re:Invent timing. CAT also stands out after its 21% monthly drop, and I'm weighing whether its AI power exposure makes it a sound bounce candidate despite the tariff risk.
+
+I'm settling on the final four: GOOGL, NVDA, GS, and AMZN, with GOOGL as the cheapest of the group and the one that has lagged the rebound. I'm weighing MSFT against AMZN for that last spot, and I'm leaning toward AMZN, though the NVDA price data still needs a flag.
+
+Now I'm putting together a scored list of the stocks, with GOOGL, NVDA, and GS at the top at +3 each, followed by AMZN, MSFT, and CAT at +2, and a cluster of names at +1 or 0.
+
+I'm scoring the remaining stocks now, with the weaker names like PG, HD, SHW, MMM, IBM, and WMT at -2 and the others between -1 and 0. The tally comes out to about -1 overall, which is close enough to zero that I'm treating it as balanced, with DIS set to 0 to make it exact.
+
+Now I'm writing out the final ranking, with GOOGL, NVDA, and GS on top at +3, then AMZN, MSFT, and CAT at +2, and a middle tier of names at +1 or 0.
+
+I'm now listing the remaining names from the bottom of the ranking, with PG, IBM, and WMT at -2, and noting that HD and SHW have rallied about 14% and 13% this month despite the high yields and a likely Fed hike. I'm also pulling together the sources I'll cite: the CNBC week-ahead piece, Kalshi's Fed odds, the Yahoo market wrap, the CNN report on Huang's reinstatement, the Goldman 52-week-low coverage, the Trefis piece on its decline, the Salesforce earnings preview, and the CNBC article on consumers and rate hikes.
+
+I'm now going through the source list, which covers a Reuters poll from November 10, a Salesforce Q2 report from August 26, and a November 16 note about October jobs data with unemployment at 4.1%. I'm leaving out the Pension Pulse blog and the newsminimalist tariff piece because they're less reliable.
+
+I'm noting a few data issues to flag: NVDA's +3% weekly and -30% monthly figures are hard to square with the reported Nov 23 surge, and I couldn't verify the Nov 27 price. The DIA weekly gain also differs from what some outlets reported for the Dow. Macro inputs are a bit stale too, with CPI only through October and some rates and the dollar from around Nov 20–25.
+
+I'm going over the data notes now: MRK's P/E looks distorted, probably by a one-off charge, so I won't compare it directly, and the market caps for AAPL and GOOGL imply share counts that seem reasonable.
+
+I'm checking the Goldman Sachs numbers against each other: the package shows a weekly drop of about 4%, but the Nov 20 close from Trefis implies a gain closer to 3%. The same mismatch shows up for CAT, where the weekly change looks closer to 10% than the 4.5% in the package, so I'll flag both.
+
+I'm checking the 1-week figures against the closing prices and see the package measures them from Nov 19 rather than Nov 20, since Thanksgiving closed the market on the 26th. That makes the five-trading-day base the right one, and it reconciles the Goldman and Caterpillar weekly changes I had flagged.
+
+Since Thanksgiving closed the market on the 26th, the package's one-week figures run five sessions back to the Nov 19 close, so they span the Nov 20 selloff too. That means the NVDA and other weekly numbers aren't calendar-week changes, and I'll describe them as five-session moves from here on.
+
+Now I'm settling the date details: Thanksgiving fell on Thursday the 26th, so the market was closed then, and I'm also noting that the "S&P down 2.85%" claim from Newsminimalist doesn't square with the 24/7 report of a 3.94% weekly gain, so I'll leave that discrepancy aside. Next I'm drafting the JSON, keeping each rationale under 40 words and 320 characters.
+
