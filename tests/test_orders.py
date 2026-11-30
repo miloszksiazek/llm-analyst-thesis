@@ -298,3 +298,165 @@ def test_run_logs_dryrun_banner_when_cli_override(tmp_path, monkeypatch, caplog)
     with caplog.at_level("INFO", logger="broker.orders"):
         orders_module.run(run_date=None, dry_run=True)
     assert "DRY-RUN" in caplog.records[0].getMessage()
+
+
+# ── Non-zero exit when a strategy raises in the submission loop ─────────────
+
+def test_run_returns_nonzero_when_any_strategy_raises(tmp_path, monkeypatch):
+    """A green workflow with no ledgers is exactly the bug we saw on 2026-11-30:
+    all three strategies raised inside the submission loop, the broad except
+    swallowed the traceback, and `run()` still returned 0. After the fix,
+    run() must return a non-zero exit code so Actions turns the job red."""
+    monkeypatch.setattr(orders_module, "_WEEKLY", tmp_path)
+    monkeypatch.setattr(orders_module, "_ROOT", tmp_path)
+    monkeypatch.setattr(orders_module, "_load_settings",
+                        lambda: {"broker_live": True})
+    # Fresh weekly dir with picks for every strategy and no live ledgers.
+    run_dir = _mk_weekly(tmp_path, "2026-11-29",
+                        {"claude_web": False, "claude_noweb": False, "xgb": False})
+    # Give each strategy actual picks so process_strategy enters the submit path.
+    import json
+    summary = {
+        "strategies": {
+            "claude_web":   {"status": "ok", "picks": ["AAPL", "MSFT", "JPM", "GOOGL"]},
+            "claude_noweb": {"status": "ok", "picks": ["AAPL", "MSFT", "JPM", "GOOGL"]},
+            "xgb":          {"status": "ok", "picks": ["AAPL", "MSFT", "JPM", "GOOGL"]},
+        }
+    }
+    (run_dir / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+
+    # Market-open gate must pass; make it look open and avoid real Alpaca.
+    monkeypatch.setattr(orders_module, "_make_client", lambda strategy: object())
+    monkeypatch.setattr(orders_module, "_market_is_open", lambda client: True)
+
+    # Every strategy raises inside process_strategy – simulates the Nov 30 incident.
+    def _boom(*args, **kwargs):
+        raise RuntimeError("simulated Alpaca failure")
+    monkeypatch.setattr(orders_module, "process_strategy", _boom)
+
+    rc = orders_module.run(run_date=None, dry_run=False)
+    assert rc != 0, "run() must exit non-zero when every strategy raised"
+    # And no live ledgers should have been written.
+    for s in orders_module.STRATEGIES:
+        assert not _live_ledger_path(run_dir, s).exists()
+
+
+def test_run_returns_nonzero_when_some_strategy_raises(tmp_path, monkeypatch):
+    """A partial-failure run (one strategy down) must also be red – we never
+    want a silent 'only 2 of 3 strategies traded this week' scenario."""
+    monkeypatch.setattr(orders_module, "_WEEKLY", tmp_path)
+    monkeypatch.setattr(orders_module, "_ROOT", tmp_path)
+    monkeypatch.setattr(orders_module, "_load_settings",
+                        lambda: {"broker_live": True})
+    run_dir = _mk_weekly(tmp_path, "2026-11-29",
+                        {"claude_web": False, "claude_noweb": False, "xgb": False})
+    import json
+    summary = {
+        "strategies": {
+            "claude_web":   {"status": "ok", "picks": ["AAPL", "MSFT", "JPM", "GOOGL"]},
+            "claude_noweb": {"status": "ok", "picks": ["AAPL", "MSFT", "JPM", "GOOGL"]},
+            "xgb":          {"status": "ok", "picks": ["AAPL", "MSFT", "JPM", "GOOGL"]},
+        }
+    }
+    (run_dir / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
+    monkeypatch.setattr(orders_module, "_make_client", lambda strategy: object())
+    monkeypatch.setattr(orders_module, "_market_is_open", lambda client: True)
+
+    def _flaky(strategy, picks, status, run_dir, live):
+        if strategy == "xgb":
+            raise RuntimeError("simulated submit failure for xgb")
+        # Simulate the two healthy strategies writing their live ledgers.
+        p = _live_ledger_path(run_dir, strategy)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"strategy": strategy, "live": True, "picks": picks}),
+                     encoding="utf-8")
+        return {"strategy": strategy, "live": True}
+    monkeypatch.setattr(orders_module, "process_strategy", _flaky)
+
+    rc = orders_module.run(run_date=None, dry_run=False)
+    assert rc != 0, "run() must exit non-zero if any strategy raised"
+    # The two healthy strategies still committed their ledgers.
+    for s in ("claude_web", "claude_noweb"):
+        assert _has_live_ledger(run_dir, s)
+    # The failed one did not.
+    assert not _has_live_ledger(run_dir, "xgb")
+
+
+# ── Liquidation uses close_position, not notional sell ─────────────────────
+
+class _FakeOrder:
+    def __init__(self, oid="o1", status="accepted"):
+        self.id = oid
+        self.status = status
+
+
+class _FakeClient:
+    """Records calls so we can assert close_position is used for liquidate
+    and submit_order for everything else."""
+    def __init__(self):
+        self.close_calls: list[str] = []
+        self.submit_calls: list = []
+
+    def close_position(self, symbol):
+        self.close_calls.append(symbol)
+        return _FakeOrder(oid=f"close-{symbol}")
+
+    def submit_order(self, req):
+        self.submit_calls.append(req)
+        return _FakeOrder(oid=f"submit-{req.symbol}")
+
+
+def test_submit_liquidate_uses_close_position():
+    """The 2026-11-30 rejection was 'insufficient qty available' because
+    _submit converted a liquidation to a notional sell which Alpaca then
+    re-divided by the live mark. close_position avoids that drift."""
+    from broker.orders import _submit, PlannedOrder
+    c = _FakeClient()
+    order = PlannedOrder(symbol="GS", side="sell", notional=26705.02,
+                         reason="liquidate")
+    rec = _submit(c, order)
+    assert c.close_calls == ["GS"]
+    assert c.submit_calls == []
+    assert rec["id"] == "close-GS"
+
+
+def test_submit_trim_still_uses_notional_order():
+    from broker.orders import _submit, PlannedOrder
+    c = _FakeClient()
+    order = PlannedOrder(symbol="GOOGL", side="sell", notional=1099.83,
+                         reason="trim")
+    rec = _submit(c, order)
+    assert c.close_calls == []
+    assert len(c.submit_calls) == 1
+    req = c.submit_calls[0]
+    assert req.symbol == "GOOGL"
+    assert float(req.notional) == 1099.83
+    assert rec["id"] == "submit-GOOGL"
+
+
+def test_submit_buy_uses_notional_order():
+    from broker.orders import _submit, PlannedOrder
+    c = _FakeClient()
+    order = PlannedOrder(symbol="AMZN", side="buy", notional=26526.46,
+                         reason="new")
+    rec = _submit(c, order)
+    assert c.close_calls == []
+    assert len(c.submit_calls) == 1
+    assert c.submit_calls[0].symbol == "AMZN"
+    assert rec["id"] == "submit-AMZN"
+
+
+def test_run_returns_zero_on_market_closed(tmp_path, monkeypatch):
+    """Market-closed is still a legitimate no-op (saves the retry for later).
+    Not a failure; must stay green so cron doesn't spam us with alerts."""
+    monkeypatch.setattr(orders_module, "_WEEKLY", tmp_path)
+    monkeypatch.setattr(orders_module, "_ROOT", tmp_path)
+    monkeypatch.setattr(orders_module, "_load_settings",
+                        lambda: {"broker_live": True})
+    _mk_weekly(tmp_path, "2026-11-29",
+               {"claude_web": False, "claude_noweb": False, "xgb": False})
+    monkeypatch.setattr(orders_module, "_make_client", lambda strategy: object())
+    monkeypatch.setattr(orders_module, "_market_is_open", lambda client: False)
+
+    rc = orders_module.run(run_date=None, dry_run=False)
+    assert rc == 0, "market-closed path must stay green"

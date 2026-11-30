@@ -170,8 +170,18 @@ def _snapshot_account(client) -> tuple[float, dict[str, float]]:
 
 
 def _submit(client, order: PlannedOrder) -> dict:
+    # Full liquidations go through close_position so Alpaca settles the
+    # exact outstanding fractional qty server-side. A notional sell would
+    # be converted back to qty at the live mark, and even a 0.05 % uptick
+    # between our snapshot and the order landing can push the implied qty
+    # above the held qty, yielding the 2026-11-30 40310000 "insufficient
+    # qty available" rejection. Trim / top_up / new are not at risk
+    # (trim sells strictly less than the holding; buys have no qty cap).
     from alpaca.trading.requests import MarketOrderRequest
     from alpaca.trading.enums import OrderSide, TimeInForce
+    if order.reason == "liquidate":
+        submitted = client.close_position(order.symbol)
+        return {"id": str(submitted.id), "status": str(submitted.status)}
     side = OrderSide.BUY if order.side == "buy" else OrderSide.SELL
     req = MarketOrderRequest(
         symbol=order.symbol,
@@ -404,6 +414,7 @@ def run(run_date: str | None, dry_run: bool) -> int:
         return 0
 
     results = []
+    failed: list[str] = []
     for name in STRATEGIES:
         strat = summary.get("strategies", {}).get(name)
         if strat is None:
@@ -423,6 +434,14 @@ def run(run_date: str | None, dry_run: bool) -> int:
         except Exception:
             logger.exception("Failed to process %s", name)
             results.append({"strategy": name, "error": True})
+            failed.append(name)
+    if failed:
+        logger.error(
+            "Broker exiting with non-zero status: %d strategy(ies) failed: %s. "
+            "No live ledger written for these – rerun or investigate.",
+            len(failed), failed,
+        )
+        return 1
     return 0
 
 
