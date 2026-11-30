@@ -1,0 +1,131 @@
+{
+  "strategy": "claude_noweb",
+  "run_dir": "2026-11-29",
+  "submitted_at": "2026-11-30T18:10:03+00:00",
+  "picks": [
+    "GOOGL",
+    "TRV",
+    "JPM",
+    "NVDA"
+  ],
+  "status": "ok",
+  "live": true,
+  "equity_before": 106028.42,
+  "positions_before": {
+    "GOOGL": 27713.035324,
+    "JPM": 26050.015259,
+    "MSFT": 25641.1194,
+    "NVDA": 26624.221274
+  },
+  "orders_planned": [
+    {
+      "symbol": "MSFT",
+      "side": "sell",
+      "notional": 25641.12,
+      "reason": "liquidate"
+    },
+    {
+      "symbol": "GOOGL",
+      "side": "sell",
+      "notional": 1205.93,
+      "reason": "trim"
+    },
+    {
+      "symbol": "TRV",
+      "side": "buy",
+      "notional": 26507.1,
+      "reason": "new"
+    },
+    {
+      "symbol": "JPM",
+      "side": "buy",
+      "notional": 457.09,
+      "reason": "top_up"
+    },
+    {
+      "symbol": "NVDA",
+      "side": "sell",
+      "notional": 117.12,
+      "reason": "trim"
+    }
+  ],
+  "orders_submitted": [
+    {
+      "symbol": "MSFT",
+      "side": "sell",
+      "notional": 25641.12,
+      "reason": "liquidate",
+      "id": "aac1da5a-e339-42aa-b90b-89f4876d7c91",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "GOOGL",
+      "side": "sell",
+      "notional": 1205.93,
+      "reason": "trim",
+      "id": "deb67e86-be7a-4131-bee9-b2f9ce5e3a68",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "TRV",
+      "side": "buy",
+      "notional": 26507.1,
+      "reason": "new",
+      "id": "febe8457-9be3-4d69-830c-37e0a1364bb0",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "JPM",
+      "side": "buy",
+      "notional": 457.09,
+      "reason": "top_up",
+      "id": "546c0a80-efee-45f3-b23b-6a2784ea18d1",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "NVDA",
+      "side": "sell",
+      "notional": 117.12,
+      "reason": "trim",
+      "id": "87d194be-49a3-4b7e-be59-a8b4554c48b4",
+      "status": "OrderStatus.PENDING_NEW"
+    }
+  ],
+  "fills": [
+    {
+      "id": "aac1da5a-e339-42aa-b90b-89f4876d7c91",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 52.221175536,
+      "filled_avg_price": 490.95,
+      "filled_at": "2026-11-30T18:10:05.094564+00:00"
+    },
+    {
+      "id": "deb67e86-be7a-4131-bee9-b2f9ce5e3a68",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 4.116683166,
+      "filled_avg_price": 292.934858,
+      "filled_at": "2026-11-30T18:10:06.238486+00:00"
+    },
+    {
+      "id": "febe8457-9be3-4d69-830c-37e0a1364bb0",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 65.601866059,
+      "filled_avg_price": 404.06,
+      "filled_at": "2026-11-30T18:10:07.753149+00:00"
+    },
+    {
+      "id": "546c0a80-efee-45f3-b23b-6a2784ea18d1",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 1.407959586,
+      "filled_avg_price": 324.64,
+      "filled_at": "2026-11-30T18:10:03.329503+00:00"
+    },
+    {
+      "id": "87d194be-49a3-4b7e-be59-a8b4554c48b4",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 0.771927974,
+      "filled_avg_price": 151.724,
+      "filled_at": "2026-11-30T18:10:03.377157+00:00"
+    }
+  ]
+}
