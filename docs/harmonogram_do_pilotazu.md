@@ -61,6 +61,10 @@ Kluczowe godziny: sesja w USA otwiera się o **15:30 czasu polskiego** (cały li
 - [ ] Alpaca: zlecenia działają albo świadomie odpuszczona (zanotowane).
 - [ ] Odpowiedź promotora na zmiany z planu v5 — jest albo wysłane przypomnienie.
 
+## Po zakończeniu testu (po 21.06.2027)
+
+- **Snapshot zamykający:** uruchomić `weekly_run` ręcznie z `run_date=2027-07-04` (albo upewnić się, że normalne niedzielne uruchomienie 2027-07-04 się odbyło). To jedyny moment, w którym do archiwum trafi cena otwarcia poniedziałku 2027-06-28 — wyjścia z ostatniego tygodnia testu. Szczegóły: `docs/operations.md`.
+
 ## Co robić, gdy coś się przesuwa
 
 Najpierw odpuszczasz Alpakę (badanie działa bez niej), potem przesuwasz pilotaż 2 na 6.12 i start na 13.12 (test kończy się wtedy 28.06.2027 — wciąż w porządku). Nie odpuszczasz walidacji, zapisu i testów IC: błąd w nich wychodzi dopiero przy analizie, kiedy jest już za późno na powtórkę.

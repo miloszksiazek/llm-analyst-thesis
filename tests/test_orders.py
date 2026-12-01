@@ -12,8 +12,10 @@ from pathlib import Path
 
 from broker.orders import (
     compute_rebalance, PlannedOrder, TARGET_WEIGHT,
-    _dryrun_ledger_path, _has_live_ledger, _needs_work, _live_ledger_path,
+    _dryrun_ledger_path, _has_live_ledger, _has_pending_ledger,
+    _needs_work, _live_ledger_path,
     _latest_incomplete_run_dir, _find_run_dir,
+    process_strategy, PendingLedgerError,
 )
 import broker.orders as orders_module
 
@@ -140,6 +142,219 @@ def test_live_ledger_blocks_rerun(tmp_path):
     live_path = _live_ledger_path(run_dir, "claude_web")
     _write(live_path, {"strategy": "claude_web", "live": True, "picks": []})
     assert _has_live_ledger(run_dir, "claude_web") is True
+
+
+class _FakeTradingClient:
+    """Fake Alpaca client for the pending-ledger tests."""
+
+    def __init__(self, orders_since_entry: list | None = None):
+        self._orders = orders_since_entry or []
+
+    def get_account(self):
+        class A: equity = "100000"
+        return A()
+
+    def get_all_positions(self):
+        return []
+
+    def get_orders(self, filter=None):  # noqa: A002 (match SDK kwarg)
+        return list(self._orders)
+
+
+def test_pending_with_submitted_ids_refuses(tmp_path, monkeypatch):
+    """If the pending ledger records at least one submitted order id, the
+    code MUST refuse — some orders may be live on Alpaca."""
+    run_dir = tmp_path / "2027-01-10"  # Sunday
+    live_path = _live_ledger_path(run_dir, "claude_web")
+    _write(live_path, {
+        "strategy": "claude_web", "live": True, "pending": True,
+        "picks": ["AAPL", "MSFT", "JPM", "V"],
+        "orders_submitted": [
+            {"symbol": "MSFT", "id": "oid-MSFT", "status": "filled"},
+        ],
+    })
+    monkeypatch.setattr(orders_module, "_make_client",
+                        lambda _s: _FakeTradingClient(orders_since_entry=[]))
+
+    try:
+        process_strategy(
+            strategy="claude_web",
+            picks=["AAPL", "MSFT", "JPM", "V"],
+            status="ok",
+            run_dir=run_dir,
+            live=True,
+        )
+    except PendingLedgerError as exc:
+        assert "manual reconciliation" in str(exc).lower()
+    else:
+        raise AssertionError("expected PendingLedgerError")
+
+
+def test_pending_no_ids_and_alpaca_empty_auto_retries(tmp_path, monkeypatch, caplog):
+    """Pending ledger has no submitted ids AND Alpaca shows no orders since
+    the entry session → auto-retry (log it) and run as if fresh."""
+    run_dir = tmp_path / "2027-01-10"  # Sunday; entry = Mon 2027-01-11
+    live_path = _live_ledger_path(run_dir, "claude_web")
+    _write(live_path, {
+        "strategy": "claude_web", "live": True, "pending": True,
+        "picks": ["AAPL", "MSFT", "JPM", "V"],
+        "orders_submitted": [],
+        "note": "pending: before first submit (crashed)",
+    })
+
+    submits: list[str] = []
+    def fake_submit(_c, order):
+        submits.append(order.symbol)
+        return {"id": f"oid-{order.symbol}", "status": "filled"}
+    def fake_poll(_c, _id, timeout_s=30):
+        return {"id": _id, "status": "filled", "filled_qty": 1,
+                "filled_avg_price": 100.0, "filled_at": "x"}
+
+    monkeypatch.setattr(orders_module, "_make_client",
+                        lambda _s: _FakeTradingClient(orders_since_entry=[]))
+    monkeypatch.setattr(orders_module, "_submit", fake_submit)
+    monkeypatch.setattr(orders_module, "_poll_fill", fake_poll)
+
+    caplog.set_level("INFO")
+    rec = process_strategy(
+        strategy="claude_web",
+        picks=["AAPL", "MSFT", "JPM", "V"],
+        status="ok",
+        run_dir=run_dir,
+        live=True,
+    )
+    final = json.loads(live_path.read_text())
+    assert final["live"] is True and final["pending"] is False
+    assert len(submits) == 4
+    assert "auto-retr" in caplog.text.lower()
+
+
+def test_pending_no_ids_but_alpaca_has_orders_refuses(tmp_path, monkeypatch):
+    """Safety net: ledger has no ids but Alpaca shows some orders on this
+    account since the entry session → refuse."""
+    run_dir = tmp_path / "2027-01-10"
+    live_path = _live_ledger_path(run_dir, "claude_web")
+    _write(live_path, {
+        "strategy": "claude_web", "live": True, "pending": True,
+        "picks": ["AAPL", "MSFT", "JPM", "V"],
+        "orders_submitted": [],
+    })
+    monkeypatch.setattr(
+        orders_module, "_make_client",
+        lambda _s: _FakeTradingClient(orders_since_entry=[{"id": "x", "symbol": "MSFT"}]),
+    )
+
+    try:
+        process_strategy(
+            strategy="claude_web", picks=["AAPL", "MSFT", "JPM", "V"],
+            status="ok", run_dir=run_dir, live=True,
+        )
+    except PendingLedgerError:
+        pass
+    else:
+        raise AssertionError("expected PendingLedgerError")
+
+
+def test_reconciled_annotation_complete_skips(tmp_path, monkeypatch):
+    """Operator annotation resolution=complete marks the pending ledger as
+    done; no re-submit."""
+    run_dir = tmp_path / "2027-01-10"
+    live_path = _live_ledger_path(run_dir, "claude_web")
+    _write(live_path, {"strategy": "claude_web", "live": True, "pending": True,
+                        "orders_submitted": [{"id": "oid-X", "symbol": "MSFT"}]})
+    ann_path = run_dir / "orders" / "claude_web.reconciled.json"
+    _write(ann_path, {"resolution": "complete",
+                       "operator": "miloksi",
+                       "notes": "verified Alpaca holdings match target"})
+
+    monkeypatch.setattr(orders_module, "_make_client", lambda _s: _FakeTradingClient())
+    rec = process_strategy(
+        strategy="claude_web", picks=["AAPL", "MSFT", "JPM", "V"],
+        status="ok", run_dir=run_dir, live=True,
+    )
+    assert "skipped" in rec
+    assert "complete" in rec["skipped"].lower()
+
+
+def test_reconciled_annotation_retry_proceeds(tmp_path, monkeypatch):
+    """Annotation resolution=retry overrides the "submitted ids" refusal."""
+    run_dir = tmp_path / "2027-01-10"
+    live_path = _live_ledger_path(run_dir, "claude_web")
+    _write(live_path, {"strategy": "claude_web", "live": True, "pending": True,
+                        "orders_submitted": [{"id": "oid-X", "symbol": "MSFT"}]})
+    ann_path = run_dir / "orders" / "claude_web.reconciled.json"
+    _write(ann_path, {"resolution": "retry",
+                       "operator": "miloksi",
+                       "notes": "manually cancelled oid-X on Alpaca"})
+
+    submits: list[str] = []
+    def fake_submit(_c, order):
+        submits.append(order.symbol)
+        return {"id": f"oid-{order.symbol}", "status": "filled"}
+    monkeypatch.setattr(orders_module, "_make_client", lambda _s: _FakeTradingClient())
+    monkeypatch.setattr(orders_module, "_submit", fake_submit)
+    monkeypatch.setattr(orders_module, "_poll_fill",
+                        lambda c, i, timeout_s=30: {"id": i, "status": "filled",
+                                                     "filled_qty": 1,
+                                                     "filled_avg_price": 100.0,
+                                                     "filled_at": "x"})
+
+    rec = process_strategy(
+        strategy="claude_web", picks=["AAPL", "MSFT", "JPM", "V"],
+        status="ok", run_dir=run_dir, live=True,
+    )
+    assert rec["live"] is True
+    assert rec["pending"] is False
+    assert len(submits) == 4
+
+
+def test_pending_ledger_write_precedes_submit(tmp_path, monkeypatch):
+    """The first _submit must happen only after a pending ledger is on disk,
+    so a crash mid-submit leaves evidence that blocks a retry.
+    """
+    run_dir = tmp_path / "2026-11-22"
+
+    write_log: list[Path] = []
+    submit_log: list[str] = []
+
+    class FakeClient:
+        def get_account(self):
+            class A: equity = "100000"
+            return A()
+        def get_all_positions(self): return []
+
+    def fake_make_client(_s): return FakeClient()
+
+    def fake_submit(_c, order):
+        # Assert pending ledger exists on disk at this point
+        pend = _live_ledger_path(run_dir, "claude_web")
+        assert pend.exists(), "pending ledger must be written BEFORE first _submit"
+        rec = json.loads(pend.read_text())
+        assert rec.get("pending") is True
+        submit_log.append(order.symbol)
+        return {"id": "oid-" + order.symbol, "status": "filled"}
+
+    def fake_poll(_c, _id, timeout_s=30):
+        return {"id": _id, "status": "filled", "filled_qty": 1,
+                "filled_avg_price": 100.0, "filled_at": "x"}
+
+    monkeypatch.setattr(orders_module, "_make_client", fake_make_client)
+    monkeypatch.setattr(orders_module, "_submit", fake_submit)
+    monkeypatch.setattr(orders_module, "_poll_fill", fake_poll)
+
+    rec = process_strategy(
+        strategy="claude_web",
+        picks=["AAPL", "MSFT", "JPM", "V"],
+        status="ok",
+        run_dir=run_dir,
+        live=True,
+    )
+    # After completion the ledger must have pending=False.
+    final = json.loads(_live_ledger_path(run_dir, "claude_web").read_text())
+    assert final.get("live") is True
+    assert final.get("pending") is False
+    # Four submits made (all picks, flat account)
+    assert len(submit_log) == 4
 
 
 def test_dryrun_file_in_weekly_does_not_block_rerun(tmp_path):

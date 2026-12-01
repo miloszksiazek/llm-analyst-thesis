@@ -59,6 +59,7 @@ sys.path.insert(0, str(_ROOT / "src"))
 from agent.run         import run_variant, VARIANTS
 from data.calendar     import is_past_next_open
 from data.package      import build_package, verify_package
+from data.snapshot     import write_snapshot
 from portfolio         import load_test_start
 from xgb.features      import load_bundle
 from xgb.fetch_history import fetch as fetch_history
@@ -137,6 +138,17 @@ def _already_complete(run_date: date, root: Path) -> bool:
     return all(st.get("status") == "ok" for st in strategies.values())
 
 
+def _existing_summary(run_date: date, root: Path) -> dict | None:
+    """Read `data/weekly/<run_date>/summary.json`, or None if missing/bad."""
+    final = root / "data" / "weekly" / str(run_date) / "summary.json"
+    if not final.exists():
+        return None
+    try:
+        return json.loads(final.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+
+
 # ── Steps ────────────────────────────────────────────────────────────────────
 
 def _step_package(run_date: date, pkg_root: Path) -> tuple[Path, list[str], str | None, str | None]:
@@ -199,15 +211,44 @@ def run_week(
     allow_late: bool = False,
     root: Path = _ROOT,
     now_utc: datetime | None = None,
+    snapshot_only: bool = False,
 ) -> int:
-    """Run the pipeline. Returns an exit code (0 ok, 1 step failed, 2 refused)."""
+    """Run the pipeline. Returns an exit code (0 ok, 1 step failed, 2 refused).
+
+    snapshot_only=True: build `prices_snapshot.csv` for `run_date` only.
+        Skips the package build, both agents, and the XGBoost step —
+        i.e. no Anthropic call, no Alpaca-order side effect. Used for
+        the 2027-07-04 closeout pass whose only purpose is to archive
+        the exit open of the final test week (2027-06-28). See
+        `docs/operations.md`.
+    """
     if mode not in ("production", "test"):
         raise ValueError(f"mode must be 'production' or 'test', got {mode!r}")
 
     # Already-done shortcut (production only)
-    if mode == "production" and _already_complete(run_date, root):
-        logger.info("data/weekly/%s already complete – nothing to do", run_date)
-        return 0
+    if mode == "production":
+        existing = _existing_summary(run_date, root)
+        if existing is not None:
+            strategies = existing.get("strategies", {}) or {}
+            statuses = {k: v.get("status") for k, v in strategies.items()}
+            if strategies and all(st == "ok" for st in statuses.values()):
+                logger.info(
+                    "data/weekly/%s already complete (%s) – nothing to do",
+                    run_date, statuses,
+                )
+                return 0
+            # F15: directory exists but is not fully ok. Refuse to rerun
+            # to avoid writing the fresh result to data/failed/<…>_duplicate/
+            # while the original partial dir stays in place (invisible to
+            # orders and watchdog).
+            logger.error(
+                "Refusing to run: data/weekly/%s already exists with "
+                "strategy statuses %s. The pipeline will not overwrite the "
+                "existing dir. Move it aside (e.g. mv data/weekly/%s "
+                "data/failed/%s_preempted) and rerun.",
+                run_date, statuses, run_date, run_date,
+            )
+            return 2
 
     # Look-ahead guard
     late = is_past_next_open(run_date, now_utc=now_utc)
@@ -227,23 +268,38 @@ def run_week(
     warnings: list[str]  = []
     stamp = _utc_stamp()
 
-    # 1) Package
+    # 1) Package  (skipped in snapshot-only mode)
     package_path: Path | None = None
     package_sha256: str | None = None
     package_source: str | None = None
-    try:
-        package_path, warnings, package_sha256, package_source = _step_package(run_date, tmp_root)
-        logger.info("Package built: sha=%s source=%s warnings=%d",
-                    package_sha256[:12] if package_sha256 else "?",
-                    package_source, len(warnings))
-    except Exception as exc:
-        logger.exception("Package step failed")
-        errors.append({"step": "package", "error": str(exc),
-                       "traceback": traceback.format_exc()})
+    if not snapshot_only:
+        try:
+            package_path, warnings, package_sha256, package_source = _step_package(run_date, tmp_root)
+            logger.info("Package built: sha=%s source=%s warnings=%d",
+                        package_sha256[:12] if package_sha256 else "?",
+                        package_source, len(warnings))
+        except Exception as exc:
+            logger.exception("Package step failed")
+            errors.append({"step": "package", "error": str(exc),
+                           "traceback": traceback.format_exc()})
+    else:
+        logger.info("snapshot-only mode: skipping package build")
 
-    # 2) Agents (parallel) – only if package succeeded
+    # 1b) OHLCV snapshot (last 15 sessions up to as_of + dividends + splits).
+    # Written on every run — reproducibility log for the July 2027 analysis.
+    # Failing the snapshot does NOT fail the pipeline: the agent/XGB can still
+    # make decisions off the package. We surface a warning.
+    try:
+        write_snapshot(run_date, tmp_root)
+    except Exception as exc:
+        logger.exception("Snapshot step failed")
+        warnings.append(f"prices_snapshot.csv not written: {exc}")
+
+    # 2) Agents (parallel) – only if package succeeded AND not snapshot_only
     agent_results: dict[str, dict | None] = {v: None for v in VARIANTS}
-    if package_path is not None:
+    if snapshot_only:
+        logger.info("snapshot-only mode: skipping agent variants")
+    elif package_path is not None:
         with cf.ThreadPoolExecutor(max_workers=len(VARIANTS)) as ex:
             futures = {
                 ex.submit(_step_agent, v, package_path, run_date, out_dir): v
@@ -258,9 +314,11 @@ def run_week(
                     errors.append({"step": f"agent/{v}", "error": str(exc),
                                    "traceback": traceback.format_exc()})
 
-    # 3) XGBoost – only if package succeeded
+    # 3) XGBoost – only if package succeeded AND not snapshot_only
     xgb_result: dict | None = None
-    if package_path is not None:
+    if snapshot_only:
+        logger.info("snapshot-only mode: skipping XGBoost prediction")
+    elif package_path is not None:
         try:
             xgb_result = _step_xgb(package_path, out_dir)
         except Exception as exc:
@@ -320,11 +378,31 @@ def run_week(
     else:
         summary["strategies"]["xgb"] = {"status": "failed", "picks": None}
 
+    if snapshot_only:
+        # Replace the strategies block with an explicit marker so the file
+        # cannot be mistaken for a real trading week by later readers.
+        summary["strategies"] = {}
+        summary["snapshot_only"] = True
     _write_json(out_dir / "summary.json", summary)
     if errors:
         _write_json(out_dir / "errors.json", errors)
 
     # 5) Decide final destination
+    if snapshot_only:
+        # Closeout / archive-only run. Lands in data/weekly/<run_date>/ as
+        # long as prices_snapshot.csv was produced; otherwise data/failed/.
+        snap_ok = (out_dir / "prices_snapshot.csv").exists() and not errors
+        if snap_ok:
+            dest = root / "data" / "weekly" / str(run_date)
+            if dest.exists():
+                dest = root / "data" / "failed" / f"{run_date}_{stamp}_duplicate"
+        else:
+            dest = root / "data" / "failed" / f"{run_date}_{stamp}"
+        _move_atomic(out_dir, dest)
+        shutil.rmtree(tmp_root, ignore_errors=True)
+        logger.info("[snapshot-only] outputs saved to %s", dest.relative_to(root))
+        return 0 if snap_ok else 1
+
     all_ok = (not errors) and all(
         st["status"] == "ok" for st in summary["strategies"].values()
     )
@@ -350,10 +428,16 @@ def run_week(
 
 # ── CLI ──────────────────────────────────────────────────────────────────────
 
-def _parse_run_date(raw: str | None) -> date:
+def _parse_run_date(raw: str | None, today: date | None = None) -> date:
+    """Parse --run-date. When absent, return the most-recent Sunday (UTC today
+    if today is Sunday), matching the resolve step in weekly_run.yml.
+    """
     if raw:
         return date.fromisoformat(raw)
-    return date.today()
+    t = today if today is not None else date.today()
+    # Python weekday(): Mon=0 … Sun=6. (wd + 1) % 7 maps Sun→0, Mon→1 … Sat→6.
+    from datetime import timedelta
+    return t - timedelta(days=(t.weekday() + 1) % 7)
 
 
 def main() -> int:
@@ -362,14 +446,20 @@ def main() -> int:
         format="%(asctime)s %(levelname)s %(name)s | %(message)s",
     )
     p = argparse.ArgumentParser()
-    p.add_argument("--run-date",  help="YYYY-MM-DD (defaults to today UTC)")
+    p.add_argument("--run-date",  help="YYYY-MM-DD (defaults to the most recent Sunday)")
     p.add_argument("--mode",      default="production", choices=("production", "test"))
     p.add_argument("--allow-late", action="store_true",
                    help="Run even if the first NYSE open after run_date has passed")
+    p.add_argument("--snapshot-only", action="store_true",
+                   help="Write only prices_snapshot.csv; skip package build, "
+                        "both agent variants, and XGBoost. Used for the "
+                        "2027-07-04 closeout run — see docs/operations.md.")
     args = p.parse_args()
     run_date = _parse_run_date(args.run_date)
-    logger.info("Starting weekly pipeline for %s (mode=%s)", run_date, args.mode)
-    rc = run_week(run_date, mode=args.mode, allow_late=args.allow_late)
+    logger.info("Starting weekly pipeline for %s (mode=%s, snapshot_only=%s)",
+                run_date, args.mode, args.snapshot_only)
+    rc = run_week(run_date, mode=args.mode, allow_late=args.allow_late,
+                  snapshot_only=args.snapshot_only)
     logger.info("Pipeline finished with exit code %d", rc)
     return rc
 

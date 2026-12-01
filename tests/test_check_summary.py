@@ -61,3 +61,35 @@ def test_empty_strategies_exits_nonzero(tmp_path: Path) -> None:
     path = tmp_path / "summary.json"
     path.write_text(json.dumps({"strategies": {}}))
     assert _run(path).returncode != 0
+
+
+def test_warnings_exit_nonzero(tmp_path: Path) -> None:
+    """A green summary with package warnings must still alert."""
+    path = tmp_path / "summary.json"
+    path.write_text(json.dumps({
+        "warnings": [
+            "Macro series fetch failed for: CPIAUCSL.",
+            "Fundamentals fetch failed for 2 ticker(s): AAPL, MSFT.",
+        ],
+        "strategies": {
+            "claude_web":   {"status": "ok", "picks": ["AAPL", "MSFT", "V", "JPM"]},
+            "claude_noweb": {"status": "ok", "picks": ["AAPL", "HD",   "V", "JPM"]},
+            "xgb":          {"status": "ok", "picks": ["GS",   "HD",   "BA", "CAT"]},
+        },
+    }))
+    result = _run(path)
+    assert result.returncode != 0
+    assert "Macro series" in (result.stderr + result.stdout)
+
+
+def test_no_warnings_field_ok(tmp_path: Path) -> None:
+    """Summaries without a warnings field (older runs) stay OK if strategies are ok."""
+    path = tmp_path / "summary.json"
+    path.write_text(json.dumps({
+        "strategies": {
+            "claude_web":   {"status": "ok", "picks": ["A","B","C","D"]},
+            "claude_noweb": {"status": "ok", "picks": ["E","F","G","H"]},
+            "xgb":          {"status": "ok", "picks": ["I","J","K","L"]},
+        },
+    }))
+    assert _run(path).returncode == 0

@@ -11,14 +11,18 @@ ticker with one row per universe stock and all features for that as_of.
 `latest_date_used(feature_row)` gives the latest trading date touched by
 any feature value — used for the leakage assertion.
 
-Features (all numeric unless noted):
+Features (all numeric):
     mom_1w, mom_4w, mom_12w, mom_26w     cleaned-index returns
     vol_20d                               std of daily cleaned returns, 20 sessions
     rel_volume_5_60                       mean vol last 5 / mean vol last 60
     range_20d                             mean of (High-Low)/Close over last 20 days
     dist_ma50, dist_ma200                 clean_idx/MA - 1
     ret_vs_dia_4w                         mom_4w(stock) - mom_4w(DIA)
-    sector                                categorical (str; dummified in dataset.py)
+
+NOTE: sector was dropped as a feature on 2026-11-10
+(docs/zmiany_do_planu.md). It is still carried on each row (via
+HistoryBundle.sectors) for grouped-analysis code paths (SHAP by sector,
+etc.) but is NOT in FEATURE_COLS and is NOT fed to XGBoost.
 """
 
 from __future__ import annotations

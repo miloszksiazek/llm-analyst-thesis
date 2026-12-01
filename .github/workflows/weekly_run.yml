@@ -30,6 +30,11 @@ on:
         required: false
         type: boolean
         default: false
+      snapshot_only:
+        description: "Snapshot-only pass (skip package / agents / XGBoost). Used for the 2027-07-04 closeout run — see docs/operations.md."
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -85,9 +90,12 @@ jobs:
           [ -z "$MODE" ] && MODE="production"
           LATE="${{ inputs.allow_late }}"
           [ "$LATE" = "true" ] && LATE_FLAG="--allow-late" || LATE_FLAG=""
+          SNAP="${{ inputs.snapshot_only }}"
+          [ "$SNAP" = "true" ] && SNAP_FLAG="--snapshot-only" || SNAP_FLAG=""
           echo "run_date=$RD"   >> "$GITHUB_OUTPUT"
           echo "mode=$MODE"     >> "$GITHUB_OUTPUT"
           echo "late=$LATE_FLAG" >> "$GITHUB_OUTPUT"
+          echo "snap=$SNAP_FLAG" >> "$GITHUB_OUTPUT"
 
       - name: Run weekly pipeline
         id: pipeline
@@ -96,7 +104,8 @@ jobs:
           python -m pipeline.weekly \
             --run-date "${{ steps.resolve.outputs.run_date }}" \
             --mode     "${{ steps.resolve.outputs.mode }}" \
-            ${{ steps.resolve.outputs.late }}
+            ${{ steps.resolve.outputs.late }} \
+            ${{ steps.resolve.outputs.snap }}
 
       - name: Commit and push outputs
         if: always()
@@ -141,9 +150,14 @@ jobs:
         env:
           RD:   ${{ steps.resolve.outputs.run_date }}
           MODE: ${{ steps.resolve.outputs.mode }}
+          SNAP: ${{ steps.resolve.outputs.snap }}
         run: |
           if [ "$MODE" = "test" ]; then
             echo "Test mode – skipping strategy check."
+            exit 0
+          fi
+          if [ -n "$SNAP" ]; then
+            echo "Snapshot-only mode – skipping strategy check (no strategies run)."
             exit 0
           fi
           python scripts/check_summary.py "data/weekly/$RD/summary.json"

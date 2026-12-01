@@ -281,14 +281,15 @@ def _one_attempt(client, req, attempt_idx, universe, run_date, as_of,
 # ── One complete run of a variant (writes all artifacts to run_dir) ───────────
 
 def _run_once(
-    variant:      str,
-    run_dir:      Path,
-    req:          dict,
-    settings:     dict,
-    client:       anthropic.Anthropic,
-    universe:     list[str],
-    run_date_str: str,
-    as_of:        str,
+    variant:        str,
+    run_dir:        Path,
+    req:            dict,
+    settings:       dict,
+    client:         anthropic.Anthropic,
+    universe:       list[str],
+    run_date_str:   str,
+    as_of:          str,
+    package_sha256: str,
 ) -> dict[str, Any]:
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "request.json").write_text(
@@ -354,6 +355,7 @@ def _run_once(
             "variant":          variant,
             "run_date":         run_date_str,
             "as_of":            as_of,
+            "package_sha256":   package_sha256,
             "model_id":         chosen.model_id,
             "attempts": [
                 {"attempt": a.attempt, "started_at": a.started_at,
@@ -610,7 +612,7 @@ def run_variant(
     # ── Single run path – keep existing layout and return shape ───────────
     if n_runs == 1:
         r = _run_once(variant, variant_dir, req, settings, client,
-                      universe, run_date_str, as_of)
+                      universe, run_date_str, as_of, pkg_sha256)
         return {
             "variant":        variant,
             "n_runs":         1,
@@ -627,7 +629,7 @@ def run_variant(
         run_id  = f"run_{i}"
         run_dir = variant_dir / run_id
         r = _run_once(variant, run_dir, req, settings, client,
-                      universe, run_date_str, as_of)
+                      universe, run_date_str, as_of, pkg_sha256)
         total_cost += r["total_cost_usd"]
         per_run.append({
             "run_id":   run_id,

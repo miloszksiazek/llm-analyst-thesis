@@ -237,16 +237,163 @@ def _dryrun_ledger_path(run_date: str, strategy: str) -> Path:
 def _has_live_ledger(run_dir: Path, strategy: str) -> bool:
     """True iff a LIVE ledger already exists for this strategy.
 
-    Only ledgers with `live=true` block a later submission. Dry-run ledgers
-    (if they ever end up here) and corrupt files are treated as absent.
+    Only ledgers with `live=true` AND `pending` either missing or False
+    block a later submission. Dry-run ledgers (if they ever end up here)
+    and corrupt files are treated as absent.
     """
     p = _live_ledger_path(run_dir, strategy)
     if not p.exists():
         return False
     try:
-        return bool(json.loads(p.read_text(encoding="utf-8")).get("live", False))
+        rec = json.loads(p.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         return False
+    return bool(rec.get("live", False)) and not bool(rec.get("pending", False))
+
+
+class PendingLedgerError(RuntimeError):
+    """Raised when a prior run left a pending ledger and some orders were
+    submitted (or Alpaca shows orders for this account since the entry
+    session). Manual reconciliation is required — checking the Alpaca
+    account against the planned orders — before another run can be
+    allowed to issue more orders for this strategy (which could
+    double-trade). See `docs/operations.md` for the procedure.
+    """
+
+
+def _has_pending_ledger(run_dir: Path, strategy: str) -> bool:
+    p = _live_ledger_path(run_dir, strategy)
+    if not p.exists():
+        return False
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return False
+    return bool(rec.get("live", False)) and bool(rec.get("pending", False))
+
+
+def _reconciled_path(run_dir: Path, strategy: str) -> Path:
+    return run_dir / "orders" / f"{strategy}.reconciled.json"
+
+
+def _read_reconciled(run_dir: Path, strategy: str) -> dict | None:
+    """Append-only operator annotation. See docs/operations.md.
+
+    Supported resolutions:
+      - "complete": the pending ledger is to be treated as fully executed;
+        no further submits for this strategy this week.
+      - "retry":    the operator has confirmed no orders were placed; the
+        code may re-submit from scratch (overwriting the pending ledger).
+    """
+    p = _reconciled_path(run_dir, strategy)
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def _alpaca_orders_since(client, since_dt: datetime) -> list[dict]:
+    """List all orders this account has submitted at or after `since_dt`.
+
+    Uses TradingClient.get_orders with status=ALL and after=since_dt. The
+    thin wrapper keeps the auto-retry gate unit-testable (`_submit` and
+    `_snapshot_account` are already similarly isolated).
+    """
+    from alpaca.trading.requests import GetOrdersRequest
+    from alpaca.trading.enums import QueryOrderStatus
+    req = GetOrdersRequest(status=QueryOrderStatus.ALL, after=since_dt)
+    orders = client.get_orders(filter=req) or []
+    out = []
+    for o in orders:
+        out.append({"id": str(getattr(o, "id", "")), "symbol": getattr(o, "symbol", None),
+                    "status": str(getattr(o, "status", "")),
+                    "submitted_at": getattr(o, "submitted_at", None).isoformat()
+                                      if getattr(o, "submitted_at", None) else None})
+    return out
+
+
+def _entry_session_dt_for_run(run_dir: Path) -> datetime | None:
+    """Monday 00:00 UTC of the entry session for `run_dir`. None if the dir
+    name is not an ISO Sunday. Used as the Alpaca `after` filter when an
+    auto-retry has to confirm nothing was submitted this week."""
+    try:
+        sunday = date.fromisoformat(run_dir.name)
+    except ValueError:
+        return None
+    from datetime import timedelta
+    from data.calendar import first_session_on_or_after
+    entry = first_session_on_or_after(sunday + timedelta(days=1))
+    return datetime.combine(entry, datetime.min.time(), tzinfo=timezone.utc)
+
+
+def _resolve_pending(run_dir: Path, strategy: str, client, out_path: Path) -> str:
+    """Decide what to do when a pending ledger is found. Returns one of:
+        "skip_complete" — operator annotation says "complete"; treat as done.
+        "retry"         — safe to re-submit (no orders anywhere, or operator
+                          annotated resolution=retry). Caller should overwrite
+                          the pending ledger with a fresh pending record.
+        "refuse"        — some orders were submitted (or Alpaca shows orders);
+                          caller must raise PendingLedgerError.
+    """
+    try:
+        pending = json.loads(out_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        logger.error("%s: pending ledger unreadable (%s); refusing.", strategy, exc)
+        return "refuse"
+
+    submitted_ids = [o.get("id") for o in (pending.get("orders_submitted") or []) if o.get("id")]
+
+    ann = _read_reconciled(run_dir, strategy)
+    if ann:
+        res = ann.get("resolution")
+        if res == "complete":
+            logger.info("%s: operator annotation resolution=complete; skipping.",
+                        strategy)
+            return "skip_complete"
+        if res == "retry":
+            logger.info("%s: operator annotation resolution=retry; proceeding.",
+                        strategy)
+            return "retry"
+        logger.warning("%s: reconciliation annotation has unknown resolution "
+                       "%r; falling back to automatic check.", strategy, res)
+
+    if submitted_ids:
+        logger.error(
+            "%s: pending ledger records %d submitted order id(s): %s. "
+            "Refusing to re-submit — manual reconciliation required "
+            "(see docs/operations.md).",
+            strategy, len(submitted_ids), submitted_ids,
+        )
+        return "refuse"
+
+    # No ids in the ledger. Confirm with Alpaca that nothing landed on the
+    # account since the entry session (defence in depth: covers the case
+    # where the pending write itself crashed before any submit recorded).
+    since = _entry_session_dt_for_run(run_dir)
+    if since is None:
+        logger.error("%s: pending ledger found but run_dir %s is not a Sunday "
+                     "date; refusing.", strategy, run_dir.name)
+        return "refuse"
+    try:
+        alp_orders = _alpaca_orders_since(client, since)
+    except Exception as exc:
+        logger.error("%s: Alpaca orders query failed (%s); refusing.", strategy, exc)
+        return "refuse"
+    if alp_orders:
+        logger.error(
+            "%s: pending ledger has no submitted ids but Alpaca shows %d "
+            "order(s) since %s: %s. Refusing to re-submit — manual "
+            "reconciliation required.",
+            strategy, len(alp_orders), since.date(), alp_orders,
+        )
+        return "refuse"
+
+    logger.info("%s: pending ledger found but no orders submitted anywhere "
+                "(Alpaca shows 0 since %s); auto-retrying.",
+                strategy, since.date())
+    return "retry"
 
 
 def process_strategy(
@@ -256,14 +403,44 @@ def process_strategy(
     run_dir: Path,
     live: bool,
 ) -> dict:
-    """Rebalance one paper account. Returns the ledger record written to disk."""
+    """Rebalance one paper account. Returns the ledger record written to disk.
+
+    Pending-ledger reconciliation (live=True):
+      * Completed live ledger → skip (idempotency, unchanged).
+      * Pending ledger:
+        - operator annotation `<strategy>.reconciled.json` with
+          resolution="complete" → skip.
+        - resolution="retry" OR ledger has no submitted ids AND Alpaca
+          shows no orders since the entry session → auto-retry (log, then
+          overwrite the pending ledger with a fresh pending record and
+          submit).
+        - else → PendingLedgerError. Operator must inspect the Alpaca
+          account, decide, and drop a reconciled.json annotation.
+    """
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    client = None
 
     if live:
         out_path = _live_ledger_path(run_dir, strategy)
         if _has_live_ledger(run_dir, strategy):
             return {"strategy": strategy, "skipped": "live orders file already exists",
-                    "path": str(out_path.relative_to(_ROOT))}
+                    "path": str(out_path)}
+        if _has_pending_ledger(run_dir, strategy):
+            client = _make_client(strategy)
+            decision = _resolve_pending(run_dir, strategy, client, out_path)
+            if decision == "skip_complete":
+                return {"strategy": strategy,
+                        "skipped": "operator-annotated reconciled=complete",
+                        "path": str(out_path)}
+            if decision == "refuse":
+                raise PendingLedgerError(
+                    f"{strategy}: previous run left a pending ledger at "
+                    f"{out_path}. Manual reconciliation required — see "
+                    f"docs/operations.md (append "
+                    f"{_reconciled_path(run_dir, strategy)} with "
+                    f'{{"resolution": "complete"|"retry", ...}}).'
+                )
+            # decision == "retry": fall through and resubmit.
     else:
         out_path = _dryrun_ledger_path(run_dir.name, strategy)
 
@@ -285,7 +462,8 @@ def process_strategy(
         _write_json(out_path, record)
         return record
 
-    client = _make_client(strategy)
+    if client is None:
+        client = _make_client(strategy)
     equity, positions = _snapshot_account(client)
     plan = compute_rebalance(positions, picks, equity)
 
@@ -300,20 +478,33 @@ def process_strategy(
         _write_json(out_path, record)
         return record
 
+    # Write a PENDING ledger before the first _submit. Each _submit that
+    # returns appends its id to `orders_submitted` and the pending ledger
+    # is re-written, so a crash mid-stream leaves the exact list of
+    # already-placed ids on disk for the pending-ledger reconciler.
+    submitted: list[dict] = []
+    def _flush_pending(note: str) -> None:
+        _write_json(out_path, {**record, "pending": True,
+                               "orders_submitted": submitted, "note": note})
+
+    _flush_pending("pending: before first submit")
+
     # Liquidate non-picks first so the resulting cash is available for the
     # subsequent pick buys. (Alpaca paper fills these in milliseconds.)
-    submitted: list[dict] = []
     for p in plan:
         if p.reason == "liquidate":
             submitted.append({**p.__dict__, **_submit(client, p)})
+            _flush_pending(f"pending: {len(submitted)} submit(s) completed")
     # Then adjust picks.
     for p in plan:
         if p.reason != "liquidate":
             submitted.append({**p.__dict__, **_submit(client, p)})
+            _flush_pending(f"pending: {len(submitted)} submit(s) completed")
 
     fills = [_poll_fill(client, s["id"]) for s in submitted]
     record["orders_submitted"] = submitted
     record["fills"] = fills
+    record["pending"] = False
     _write_json(out_path, record)
     return record
 

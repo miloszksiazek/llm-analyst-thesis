@@ -36,7 +36,18 @@ def main() -> int:
         print(f"FAIL: non-ok strategies in {path}: {bad}", file=sys.stderr)
         return 1
 
-    print(f"OK: all strategies ok in {path}")
+    # Any sanity warning surfaced by the package build (macro/earnings/
+    # fundamentals fetch failures, out-of-range P/E, implied-shares drift,
+    # etc.) should alert the operator. The data landed on disk but has
+    # known gaps the agent did NOT get to warn us about explicitly.
+    warnings = summary.get("warnings") or []
+    if warnings:
+        print(f"FAIL: {len(warnings)} package warning(s) in {path}:", file=sys.stderr)
+        for w in warnings:
+            print(f"  - {w}", file=sys.stderr)
+        return 1
+
+    print(f"OK: all strategies ok, no warnings in {path}")
     return 0
 
 

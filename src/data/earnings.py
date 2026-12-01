@@ -28,32 +28,37 @@ def _load_universe() -> list[dict]:
         return yaml.safe_load(fh)["universe"]
 
 
-def _parse_next_date(ticker: str) -> date | None:
-    """
-    Return the next earnings date from Yahoo's calendar, or None.
+class _Failed:
+    """Sentinel distinguishing an exception during fetch from a missing-date result."""
 
-    Yahoo's Earnings Date field is a list; a one-element list and a
-    two-element list are both returned without a confirmed/estimated flag —
-    the API gives no such distinction. We take the earliest date in the list.
+
+def _parse_next_date(ticker: str):
+    """
+    Return the next earnings date from Yahoo's calendar.
+
+    Returns:
+        date  — a parsed earnings date
+        None  — the call succeeded but there is no upcoming date
+        _Failed — the call raised; caller should surface this separately
     """
     try:
         cal = yf.Ticker(ticker).calendar
-        if not isinstance(cal, dict):
-            return None
-        raw = cal.get("Earnings Date")
-        if not raw:
-            return None
-        dates = raw if isinstance(raw, list) else [raw]
-        parsed = []
-        for d in dates:
-            if hasattr(d, "date"):
-                parsed.append(d.date())
-            elif isinstance(d, date):
-                parsed.append(d)
-        return min(parsed) if parsed else None
     except Exception as exc:
         logger.warning("%s: calendar fetch failed – %s", ticker, exc)
+        return _Failed
+    if not isinstance(cal, dict):
         return None
+    raw = cal.get("Earnings Date")
+    if not raw:
+        return None
+    dates = raw if isinstance(raw, list) else [raw]
+    parsed = []
+    for d in dates:
+        if hasattr(d, "date"):
+            parsed.append(d.date())
+        elif isinstance(d, date):
+            parsed.append(d)
+    return min(parsed) if parsed else None
 
 
 def fetch_earnings(
@@ -91,7 +96,9 @@ def fetch_earnings(
     for tkr in tickers:
         raw_date = _parse_next_date(tkr)
 
-        if raw_date is not None and today <= raw_date <= deadline:
+        if raw_date is _Failed:
+            ed, status = None, "fetch_failed"
+        elif raw_date is not None and today <= raw_date <= deadline:
             ed     = str(raw_date)
             status = "unverified (Yahoo)"
         else:

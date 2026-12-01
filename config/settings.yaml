@@ -16,7 +16,14 @@ pricing:
   output_per_mtok:  20.0
   search_per_1k:    10.0
 
-cost_guard_usd: 3.0            # abort a single run if estimated cost exceeds this
+cost_guard_usd: 3.0            # checked per API attempt (NOT per week). An
+                               # attempt's realised input+output+search cost
+                               # must stay <= this value, else RuntimeError
+                               # from _one_attempt. Pilot evidence: max
+                               # per-attempt cost ~1.06 USD, so the guard
+                               # leaves ~2x headroom. Weekly total (web + noweb
+                               # over 3 runs each) is ~3.2 USD and is not
+                               # gated here.
 
 # Fallback used when validation fails on all (1 + max_retries) attempts.
 # "keep_prev_portfolio": this variant keeps last week's portfolio for the

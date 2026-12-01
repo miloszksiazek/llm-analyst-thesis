@@ -47,6 +47,14 @@ _ACTIONS  = _ROOT / "config" / "corporate_actions.yaml"
 DIVIDEND_YIELD_MAX_PCT    = 15.0
 SHARES_DRIFT_TOLERANCE    = 0.20
 SPINOFF_LOOKBACK_DAYS     = 365
+# If this many or more tickers fail the fundamentals fetch, the whole
+# package build is aborted — too much of the agent's context would be
+# missing to make a useful call.
+FUNDAMENTALS_FAIL_THRESHOLD = 25
+
+
+class FundamentalsFailureError(RuntimeError):
+    """Raised when too many tickers fail the fundamentals fetch."""
 
 
 # ── Universe ──────────────────────────────────────────────────────────────────
@@ -103,15 +111,20 @@ def _pct(clean_idx: pd.DataFrame, ticker: str, pos: int, n: int) -> float | None
     return round((p2 / p1 - 1) * 100, 3)
 
 
-def _fetch_fundamentals(tickers: list[str]) -> dict[str, dict]:
+def _fetch_fundamentals(tickers: list[str]) -> tuple[dict[str, dict], list[str]]:
     """
     Pull Yahoo's fundamentals.
 
     market_cap uses Yahoo's `marketCap` field (covers all share classes;
     close × sharesOutstanding understates GOOGL and NKE, which have several
     classes). sharesOutstanding is still logged into package_meta.json.
+
+    Returns (out, failed_tickers). A ticker counts as failed if the HTTP
+    call raised; a successful call returning None values is not counted
+    as a failure (yfinance returns None for fields it simply doesn't have).
     """
     out: dict[str, dict] = {}
+    failed: list[str] = []
     for tkr in tickers:
         try:
             info = yf.Ticker(tkr).info
@@ -127,11 +140,12 @@ def _fetch_fundamentals(tickers: list[str]) -> dict[str, dict]:
             }
         except Exception as exc:
             logger.warning("%s: fundamentals failed – %s", tkr, exc)
+            failed.append(tkr)
             out[tkr] = {
                 "pe_trailing": None, "dividend_yield": None,
                 "shares_outstanding": None, "market_cap": None,
             }
-    return out
+    return out, failed
 
 
 # ── Spin-off valuation override ───────────────────────────────────────────────
@@ -282,7 +296,13 @@ def build_package(
     clean_idx = build_clean_index(prices.copy())
 
     logger.info("Fetching fundamentals for %d tickers …", len(tickers))
-    fundamentals = _fetch_fundamentals(tickers)
+    fundamentals, fund_failed = _fetch_fundamentals(tickers)
+    if len(fund_failed) >= FUNDAMENTALS_FAIL_THRESHOLD:
+        raise FundamentalsFailureError(
+            f"Fundamentals fetch failed for {len(fund_failed)}/{len(tickers)} "
+            f"tickers (threshold {FUNDAMENTALS_FAIL_THRESHOLD}): "
+            f"{sorted(fund_failed)}"
+        )
 
     retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -343,23 +363,25 @@ def build_package(
         for t in sorted(tickers_affected):
             data_notes.append(_spinoff_note(t, recent[t]))
 
-    # ── Sanity checks (non-blocking: null + note + warning) ──────────────
-    sanity_warnings: list[str] = []
-    sanity_warnings.extend(_check_dividend_yield(stocks))
-    sanity_warnings.extend(_check_pe(stocks))
-    sanity_warnings.extend(_check_implied_shares_drift(stocks, prev_package))
-    data_notes.extend(sanity_warnings)
-
     # ── Earnings: only in-window entries, plus a note ─────────────────────
     all_entries = fetch_earnings(run_date=run_date)
+    earnings_failed = [e["ticker"] for e in all_entries if e.get("status") == "fetch_failed"]
     in_window = [e for e in all_entries if e.get("next_earnings_date") is not None]
-    earnings = {
-        "entries": in_window,
-        "note": (
+    if earnings_failed and len(earnings_failed) >= len(tickers):
+        earn_note = "Earnings calendar unavailable this week (Yahoo fetch failed for every ticker)."
+    elif earnings_failed:
+        earn_note = (
+            f"Earnings calendar partially unavailable this week — Yahoo fetch "
+            f"failed for {len(earnings_failed)} ticker(s): "
+            f"{', '.join(sorted(earnings_failed))}. Other listed companies have no "
+            f"earnings date in this window (dates unverified)."
+        )
+    else:
+        earn_note = (
             "Other universe companies have no earnings date in this window "
             "according to Yahoo (dates unverified)."
-        ),
-    }
+        )
+    earnings = {"entries": in_window, "note": earn_note}
 
     # ── Macro: strict as_of filter (no look-ahead) ────────────────────────
     macro_entries = fetch_macro(as_of=as_of)
@@ -368,6 +390,35 @@ def build_package(
             raise RuntimeError(
                 f"Macro series {m['id']} obs_date {m['obs_date']} > as_of {as_of}"
             )
+    macro_failed = [m["id"] for m in macro_entries if m.get("error")]
+
+    # ── Sanity checks (non-blocking: null + note + warning) ──────────────
+    sanity_warnings: list[str] = []
+    sanity_warnings.extend(_check_dividend_yield(stocks))
+    sanity_warnings.extend(_check_pe(stocks))
+    sanity_warnings.extend(_check_implied_shares_drift(stocks, prev_package))
+
+    # ── Upstream fetch failures (silent-null surfacing) ──────────────────
+    # Macro/earnings/fundamentals handle per-item exceptions internally and
+    # continue with null values. Surface those failures explicitly: the agent
+    # needs to know data is missing (not just absent), and summary.json
+    # readers need to see a warning.
+    if macro_failed:
+        sanity_warnings.append(
+            f"Macro series fetch failed for: {', '.join(sorted(macro_failed))}."
+        )
+    if earnings_failed:
+        sanity_warnings.append(
+            f"Earnings calendar fetch failed for {len(earnings_failed)} ticker(s): "
+            f"{', '.join(sorted(earnings_failed))}."
+        )
+    if fund_failed:
+        sanity_warnings.append(
+            f"Fundamentals fetch failed for {len(fund_failed)} ticker(s): "
+            f"{', '.join(sorted(fund_failed))}."
+        )
+
+    data_notes.extend(sanity_warnings)
 
     # ── Agent-visible package ─────────────────────────────────────────────
     package = {

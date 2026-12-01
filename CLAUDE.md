@@ -34,7 +34,7 @@ Autor: Miłosz. Rozmawiamy po polsku; kod, komentarze, nazwy plików, prompt age
 6. **Sekrety tylko w zmiennych środowiskowych** (GitHub Secrets / lokalny `.env` w `.gitignore`). Nigdy nie wpisuj kluczy do kodu, logów ani commitów.
 7. **Powtarzalność:** stałe ziarna losowości (losowe portfele, XGBoost), przypięte wersje pakietów w `requirements.txt`.
 8. **Po zamrożeniu (po pilotażu, najpóźniej 30.11.2026)** zmiany w `prompts/` i `config/` tylko za wyraźną zgodą autora i z wpisem w `docs/CHANGELOG.md` (data, co, dlaczego).
-9. **Koszty:** przed dodaniem czegokolwiek, co zwiększa liczbę tokenów lub wyszukiwań, oszacuj koszt na uruchomienie. Budżet całego badania: ok. 65–70 USD.
+9. **Koszty:** test ok. 90 USD (28 tygodni x ok. 3,2 USD), całe badanie z rozwojem i pilotażami ok. 120 USD; limit promotora 400-500 zł. Przed dodaniem czegokolwiek, co zwiększa liczbę tokenów lub wyszukiwań, oszacuj koszt na uruchomienie.
 10. **Korekta o wydzielenia spółek (spin-off):** w dniu wydzielenia zwrot spółki w danych zastępujemy zwrotem DIA na ten sam dzień; z tak oczyszczonego szeregu zwrotów odbudowujemy indeks cen (start = 1,0). Wszystkie cechy cenowe XGBoost – w treningu i cotygodniowej prognozie – liczymy wyłącznie z tego oczyszczonego indeksu (`src/data/adjust_prices.py`, zdarzenia w `config/corporate_actions.yaml`). Nigdy z surowych cen Yahoo. Nowe wydzielenie w trakcie testu → dopisać do `corporate_actions.yaml` z wpisem w `docs/CHANGELOG.md`.
 
 ## Struktura repozytorium (docelowa)
