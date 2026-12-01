@@ -38,7 +38,7 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-from portfolio import load_test_start
+from portfolio import load_test_start, load_test_end
 
 
 @dataclass
@@ -148,8 +148,18 @@ def run_strategy(
     """
     sched = weekly_returns.schedule
     if not include_pilot:
-        cutoff = pd.Timestamp(load_test_start())
-        sched = sched.loc[sched.index > cutoff]
+        start_cutoff = pd.Timestamp(load_test_start())
+        sched = sched.loc[sched.index > start_cutoff]
+    # Post-test archival weeks (run_date > test_end) have no picks and are
+    # never traded; exclude them from the ledger too. The schedule carries
+    # the scheduled Monday; run_date = Monday - 1 day (Sunday), so
+    # `monday <= test_end + 1 day` keeps exactly the test weeks.
+    try:
+        end_cutoff = pd.Timestamp(load_test_end()) + pd.Timedelta(days=1)
+        sched = sched[sched["monday"] <= end_cutoff]
+    except KeyError:
+        # test_end not set — ledger behaves as before (test_start filter only).
+        pass
     table = weekly_returns.table
     result = LedgerResult(strategy=name, start_value=start_value)
 

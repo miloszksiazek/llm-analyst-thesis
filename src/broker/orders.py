@@ -564,7 +564,13 @@ def _needs_work(run_dir: Path, summary: dict) -> bool:
     ledger is one whose JSON contains `"live": true`; anything else
     (including a leftover dry-run file accidentally in `data/weekly/orders/`)
     is treated as absent so a later submission can run.
+
+    Snapshot-only weeks (post-test archival passes) are never worked on:
+    `summary["snapshot_only"]` is True and `summary["strategies"]` is empty,
+    so there is nothing to submit.
     """
+    if summary.get("snapshot_only"):
+        return False
     for name in STRATEGIES:
         if name not in summary.get("strategies", {}):
             continue

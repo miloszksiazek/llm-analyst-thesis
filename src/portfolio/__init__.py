@@ -23,3 +23,17 @@ def load_test_start() -> date:
     if raw is None:
         raise KeyError("config/settings.yaml is missing 'test_start'")
     return date.fromisoformat(str(raw))
+
+
+def load_test_end() -> date:
+    """Return the last run_date (Sunday) that counts as a full test week.
+
+    Any run_date strictly after this Sunday runs in snapshot-only mode
+    (archival pass, no agents, no orders) and is excluded from the ledger
+    and IC. See `config/settings.yaml:test_end`.
+    """
+    cfg = yaml.safe_load(_SETTINGS.read_text(encoding="utf-8")) or {}
+    raw = cfg.get("test_end")
+    if raw is None:
+        raise KeyError("config/settings.yaml is missing 'test_end'")
+    return date.fromisoformat(str(raw))

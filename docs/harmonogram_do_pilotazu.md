@@ -63,7 +63,7 @@ Kluczowe godziny: sesja w USA otwiera się o **15:30 czasu polskiego** (cały li
 
 ## Po zakończeniu testu (po 21.06.2027)
 
-- **Snapshot zamykający:** uruchomić `weekly_run` ręcznie z `run_date=2027-07-04` (albo upewnić się, że normalne niedzielne uruchomienie 2027-07-04 się odbyło). To jedyny moment, w którym do archiwum trafi cena otwarcia poniedziałku 2027-06-28 — wyjścia z ostatniego tygodnia testu. Szczegóły: `docs/operations.md`.
+- **Snapshot zamykający:** normalne niedzielne uruchomienie `weekly_run` w **2027-06-27** (automatycznie w trybie `snapshot_only` bo `run_date > test_end`). Jego okno 15 sesji obejmuje 2027-06-21 (otwarcie wyjścia z ostatniego tygodnia testu). Po tym commicie można wyłączyć wszystkie zadania w cron-job.org. Szczegóły: `docs/operations.md`.
 
 ## Co robić, gdy coś się przesuwa
 

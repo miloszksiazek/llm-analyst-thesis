@@ -36,6 +36,15 @@ fallback_rule: keep_prev_portfolio
 # default from the ledger and IC. Pass include_pilot=True to opt them in.
 test_start: 2026-12-06
 
+# Last run_date that counts as a full forward-test week. 28 weeks starting
+# 2026-12-06 → final run_date 2027-06-13 (entry Mon 2027-06-14, exit Mon
+# 2027-06-21). Any run_date strictly AFTER test_end is executed in
+# snapshot-only mode regardless of workflow inputs: no package, no agents,
+# no XGBoost. The closeout snapshot on Sunday 2027-06-27 archives the
+# 2027-06-21 exit open (its 15-session window extends back to 2027-06-05).
+# Ledger and IC exclude run_dates strictly after test_end.
+test_end: 2027-06-13
+
 # Monday broker job (src/broker/orders.py). While `broker_live` is false, the
 # workflow computes the rebalance and writes the planned orders to the ledger
 # in --dry-run mode but never submits anything to Alpaca. Flip to true once

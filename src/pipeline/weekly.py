@@ -60,7 +60,7 @@ from agent.run         import run_variant, VARIANTS
 from data.calendar     import is_past_next_open
 from data.package      import build_package, verify_package
 from data.snapshot     import write_snapshot
-from portfolio         import load_test_start
+from portfolio         import load_test_start, load_test_end
 from xgb.features      import load_bundle
 from xgb.fetch_history import fetch as fetch_history
 from xgb.predict       import load_model, rank as xgb_rank
@@ -224,6 +224,21 @@ def run_week(
     """
     if mode not in ("production", "test"):
         raise ValueError(f"mode must be 'production' or 'test', got {mode!r}")
+
+    # Post-test auto-snapshot. Any run_date strictly after `test_end` is an
+    # archival pass only: no package, no agents, no XGBoost. Enforced here
+    # so a mis-dispatched workflow_dispatch (snapshot_only=false) can never
+    # resurrect the agents after the test ends.
+    try:
+        _test_end = load_test_end()
+    except Exception:
+        _test_end = None
+    if _test_end is not None and run_date > _test_end and not snapshot_only:
+        logger.info(
+            "run_date %s is after test_end %s — forcing snapshot_only=True.",
+            run_date, _test_end,
+        )
+        snapshot_only = True
 
     # Already-done shortcut (production only)
     if mode == "production":

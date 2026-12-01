@@ -37,34 +37,38 @@ authoritative source for the July 2027 recomputation.
 
 ### Closeout snapshot after the final week
 
-The last test week has entry Monday 2027-06-21 and exit Monday 2027-06-28.
-The exit open lands in the snapshot of the Sunday AFTER the exit — i.e.
-Sunday 2027-07-04 (two Sundays after entry). If for any reason the
-scheduler stops firing immediately after the last week (which is a
-natural operator reflex), the exit open is lost.
+The 28-week forward test ends with `run_date = 2027-06-13` (entry
+Mon 2027-06-14, exit Mon 2027-06-21). For every run_date strictly
+after `test_end = 2027-06-13` (set in `config/settings.yaml`), the
+weekly pipeline **auto-forces snapshot-only mode** regardless of the
+workflow input — no package, no agents, no XGBoost. Agent cost after
+2027-06-13 is therefore zero even if a dispatch forgets the flag.
 
-**Action: trigger a `workflow_dispatch` on `weekly_run.yml` with**
+The **closeout snapshot is the normal Sunday run on 2027-06-27**.
+Its 15-session window runs from Fri 2027-06-05 back-to-forward through
+Fri 2027-06-25, so it contains Mon 2027-06-21 — the exit open of the
+last test week. After that run commits
+`data/weekly/2027-06-27/prices_snapshot.csv`, **all cron-job.org
+dispatches can be disabled** (the in-repo crons also stop mattering).
 
-| Input | Value |
-|-------|-------|
-| `run_date` | `2027-07-04` |
+If the regular Sunday 2027-06-27 run is skipped for any reason:
+
+| Input (workflow_dispatch) | Value |
+|---------------------------|-------|
+| `run_date` | `2027-06-27` |
 | `mode` | `production` |
-| `snapshot_only` | **true** |
+| `snapshot_only` | `true` (optional — auto-forced for post-test dates) |
 
-on or after Monday 2027-06-28.
-
-With `snapshot_only=true` the pipeline writes **only**
-`data/weekly/2027-07-04/prices_snapshot.csv` plus a stub `summary.json`
-with `"snapshot_only": true` and `"strategies": {}`. It skips the
-package build, both agent variants (no Anthropic call), and the
-XGBoost step — this is enforced by `run_week(snapshot_only=True)` and
-regression-tested in `tests/test_snapshot_only.py`. The commit for
-this run contains no agent responses, no XGB prediction, and no
-orders ledger.
+Fire it manually on or before Fri 2027-07-02. The job writes only
+`data/weekly/2027-06-27/prices_snapshot.csv` plus a stub `summary.json`
+with `"snapshot_only": true` and `"strategies": {}`, skipping the
+package build, both agent variants, and the XGBoost step. Enforced
+by `run_week(snapshot_only=True)` and regression-tested in
+`tests/test_snapshot_only.py` and `tests/test_post_test_autoswitch.py`.
 
 If the snapshot step fails for any reason (Yahoo throttling, etc.)
-the job exits non-zero and the artefact lands in `data/failed/`; rerun
-after a short wait.
+the job exits non-zero and the artefact lands in `data/failed/`;
+rerun after a short wait.
 
 ## Monday orders watchdogs
 

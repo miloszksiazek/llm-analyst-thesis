@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from portfolio import load_test_start
+from portfolio import load_test_start, load_test_end
 
 
 @dataclass
@@ -46,12 +46,25 @@ def weekly_rank_ic(
     `rankings[entry_date]` must be a dict ticker->rank. Missing/None values
     yield a NaN for that week (excluded from the summary).
     `include_pilot` : default False drops weeks whose entry_date is on-or-
-        before `config/settings.yaml:test_start` (the pilot weeks).
+        before `config/settings.yaml:test_start` (the pilot weeks). The
+        test_end filter always applies: entries whose corresponding
+        run_date is strictly after `test_end` (post-test archival weeks)
+        are always excluded.
     """
-    cutoff = None if include_pilot else pd.Timestamp(load_test_start())
+    start_cutoff = None if include_pilot else pd.Timestamp(load_test_start())
+    end_cutoff: pd.Timestamp | None
+    try:
+        from datetime import timedelta
+        from data.calendar import first_session_on_or_after
+        test_end = load_test_end()
+        end_cutoff = pd.Timestamp(first_session_on_or_after(test_end + timedelta(days=1)))
+    except (KeyError, Exception):
+        end_cutoff = None
     ics = {}
     for entry, rnk in rankings.items():
-        if cutoff is not None and entry <= cutoff:
+        if start_cutoff is not None and entry <= start_cutoff:
+            continue
+        if end_cutoff is not None and entry > end_cutoff:
             continue
         if rnk is None or entry not in returns_table.index:
             ics[entry] = float("nan")

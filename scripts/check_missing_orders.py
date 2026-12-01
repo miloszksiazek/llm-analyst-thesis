@@ -42,6 +42,11 @@ STRATEGIES = ("claude_web", "claude_noweb", "xgb")
 
 
 def _latest_sunday_dir(weekly: Path) -> Path | None:
+    """Latest data/weekly/<Sunday>/ that is a real test week (not a
+    snapshot-only archival pass). Skips weeks where
+    `summary.json:snapshot_only` is true — those have no strategies and
+    must not raise a missing-orders alert.
+    """
     if not weekly.exists():
         return None
     for p in sorted(weekly.iterdir(), reverse=True):
@@ -49,8 +54,16 @@ def _latest_sunday_dir(weekly: Path) -> Path | None:
             date.fromisoformat(p.name)
         except ValueError:
             continue
-        if (p / "summary.json").exists():
-            return p
+        summary_path = p / "summary.json"
+        if not summary_path.exists():
+            continue
+        try:
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        if summary.get("snapshot_only"):
+            continue
+        return p
     return None
 
 
