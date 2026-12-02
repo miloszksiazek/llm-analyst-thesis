@@ -1,0 +1,40 @@
+{
+  "params": {
+    "max_depth": 4,
+    "learning_rate": 0.03,
+    "n_estimators": 200
+  },
+  "feature_cols": [
+    "mom_1w",
+    "mom_4w",
+    "mom_12w",
+    "mom_26w",
+    "vol_20d",
+    "rel_volume_5_60",
+    "range_20d",
+    "dist_ma50",
+    "dist_ma200",
+    "ret_vs_dia_4w"
+  ],
+  "train_rows": 17160,
+  "train_weeks": 572,
+  "trained_through": "2026-11-20",
+  "status": "frozen",
+  "frozen_at": "2026-12-01",
+  "planned_freeze_at": "2026-11-30",
+  "seed": 20261110,
+  "xgboost_version": "3.4.1",
+  "python_version": "3.12.12",
+  "git_commit": "fee78a73eb48577a5b672f352968706e48a60008",
+  "model_sha256": "cfc5a1165e1857f3cb2912f61b6f648a3327374aec6f36ac6b9420da128498a3",
+  "panel_sha256": "2244aa723d2744ca922cce36c57e02f89816cfbc7f6f1f4a119595941ef0c6cb",
+  "history_sha256": "ce5a400c0cdde934c3ab3a259f189c23876bb1982eea16bb3638bfcfe649c535",
+  "target_definition": {
+    "type": "total_return",
+    "formula": "Open[exit]/Open[entry] - 1 + sum(cash_dividend[t,d] for d in (entry, exit]) / Open[entry]",
+    "dividend_source": "data/raw/dividends.parquet (yfinance cash dividends)",
+    "spinoff_handling": "rows whose (entry, exit] window crosses a spin-off ex-date are dropped",
+    "decision_ref": "docs/zmiany_do_planu.md 2026-11-10"
+  },
+  "note": "Frozen model for the 2026-12-06 forward test. Hyperparameters (max_depth=4, learning_rate=0.03, n_estimators=200) selected by walk-forward CV on data through 2026-10-31 (docs/xgb_training_report.md); no re-selection after the CV date. No embargo between walk-forward folds (1 week per 52) \u2014 see docs/zmiany_do_planu.md 2026-12-01."
+}

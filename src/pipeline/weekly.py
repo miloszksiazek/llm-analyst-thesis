@@ -61,14 +61,36 @@ from data.calendar     import is_past_next_open
 from data.package      import build_package, verify_package
 from data.snapshot     import write_snapshot
 from portfolio         import load_test_start, load_test_end
-from xgb.features      import load_bundle
+from xgb.features      import load_bundle, FEATURE_COLS, build_asof
 from xgb.fetch_history import fetch as fetch_history
 from xgb.predict       import load_model, rank as xgb_rank
+
+import hashlib
 
 logger = logging.getLogger(__name__)
 
 _PROVISIONAL_MODEL = _ROOT / "models" / "xgb_provisional.json"
 _FROZEN_MODEL      = _ROOT / "models" / "xgb_frozen.json"
+
+
+class FrozenModelMissingError(RuntimeError):
+    """Raised when run_date >= test_start but models/xgb_frozen.json is
+    absent. Falling back to the provisional model silently would ship a
+    different model to Alpaca; we fail the pipeline instead."""
+
+
+class FrozenModelHashMismatchError(RuntimeError):
+    """Raised when the frozen model file on disk has a different SHA-256
+    than the hash recorded in its meta.json. Prevents an accidental
+    (or malicious) swap from reaching the Monday rebalance."""
+
+
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
@@ -86,9 +108,28 @@ def _utc_stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
-def _pick_model() -> Path:
+def _pick_model(run_date: date | None = None) -> Path:
+    """Return the model to use. Frozen wins if present.
+
+    If `run_date` is on-or-after `settings.test_start` and the frozen
+    model is missing, raise FrozenModelMissingError — refuse to fall
+    back to the provisional model, which would silently ship a
+    different model to live Alpaca.
+    """
     if _FROZEN_MODEL.exists():
         return _FROZEN_MODEL
+    if run_date is not None:
+        try:
+            test_start = load_test_start()
+        except Exception:
+            test_start = None
+        if test_start is not None and run_date >= test_start:
+            raise FrozenModelMissingError(
+                f"run_date {run_date} is on-or-after test_start "
+                f"{test_start} but {_FROZEN_MODEL} is missing. "
+                f"Refusing to fall back to the provisional model — "
+                f"train and commit the frozen model first."
+            )
     if _PROVISIONAL_MODEL.exists():
         return _PROVISIONAL_MODEL
     raise FileNotFoundError(
@@ -172,17 +213,41 @@ def _step_agent(variant: str, package_path: Path, run_date: date, out_dir: Path)
     return run_variant(variant, package_path, run_date, out_dir)
 
 
-def _step_xgb(package_path: Path, out_dir: Path) -> dict:
-    model_path = _pick_model()
+def _step_xgb(package_path: Path, out_dir: Path, run_date: date | None = None) -> dict:
+    model_path = _pick_model(run_date)
     model, meta = load_model(model_path)
+
+    # SHA-256 integrity gate: if the loaded model file's hash differs from
+    # what its own meta records, refuse to predict. Only enforced when the
+    # meta actually carries `model_sha256` (older metas may not).
+    actual_sha = _file_sha256(model_path)
+    expected_sha = meta.get("model_sha256")
+    if expected_sha and actual_sha != expected_sha:
+        raise FrozenModelHashMismatchError(
+            f"{model_path.name}: on-disk SHA-256 {actual_sha} differs from "
+            f"meta's recorded {expected_sha}. Model file may have been "
+            f"swapped; refusing to predict."
+        )
+
     pkg = json.loads(package_path.read_text(encoding="utf-8"))
     as_of = pd.Timestamp(pkg["meta"]["as_of"])
     fetch_history(force=True)
     bundle = load_bundle()
-    ranking = xgb_rank(as_of, model, meta, bundle=bundle)
 
+    # Build and persist the feature matrix the prediction uses, in the
+    # exact column order the model was trained on. This is the input that,
+    # together with the model binary, reproduces the ranking exactly;
+    # also feeds the post-test SHAP analysis.
+    feats = build_asof(bundle, as_of)
+    cols_in_model_order = meta.get("feature_cols", FEATURE_COLS)
+    feats_out = feats[cols_in_model_order].copy()
+    feats_out.insert(0, "ticker", feats_out.index)
+    feats_out.insert(0, "as_of", str(as_of.date()))
     xgb_dir = out_dir / "xgb"
     xgb_dir.mkdir(parents=True, exist_ok=True)
+    feats_out.to_csv(xgb_dir / "features.csv", index=False, lineterminator="\n")
+
+    ranking = xgb_rank(as_of, model, meta, bundle=bundle)
     rows = [
         {"rank": int(r), "ticker": row.ticker, "score": float(row.score)}
         for r, row in zip(ranking.index, ranking.itertuples(index=False))
@@ -193,6 +258,7 @@ def _step_xgb(package_path: Path, out_dir: Path) -> dict:
     out = {
         "model_path":             str(model_path.relative_to(_ROOT)),
         "model_status":           model_status,
+        "model_sha256":           actual_sha,
         "trained_through":        meta.get("trained_through"),
         "git_commit_at_training": meta.get("git_commit"),
         "as_of":                  str(as_of.date()),
@@ -335,7 +401,7 @@ def run_week(
         logger.info("snapshot-only mode: skipping XGBoost prediction")
     elif package_path is not None:
         try:
-            xgb_result = _step_xgb(package_path, out_dir)
+            xgb_result = _step_xgb(package_path, out_dir, run_date)
         except Exception as exc:
             logger.exception("XGB step failed")
             errors.append({"step": "xgb", "error": str(exc),

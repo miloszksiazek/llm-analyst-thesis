@@ -94,7 +94,7 @@ def test_last_test_sunday_is_full_run(tmp_path, monkeypatch):
         called["agent"] += 1
         return {"picks": ["A", "B", "C", "D"], "n_valid_runs": 3,
                 "n_runs": 3, "total_cost_usd": 1.0, "fallback_applied": False}
-    def ok_xgb(pkg, out_dir):
+    def ok_xgb(pkg, out_dir, run_date=None):
         called["xgb"] += 1
         return {"model_path": "m", "picks": ["A", "B", "C", "D"]}
 
