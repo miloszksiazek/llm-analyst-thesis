@@ -1,8 +1,11 @@
-# Dow Jones Industrial Average universe – draft
-# STATUS: draft – re-verify on 2026-12-04 before freezing
+# Dow Jones Industrial Average universe – frozen
+# STATUS: frozen on 2026-12-04 — do not edit without a CHANGELOG entry and author approval.
 # Source: SPDR DIA ETF holdings (State Street Investment Management)
 #         https://www.ssga.com/us/en/individual/etfs/library-content/products/fund-data/etfs/us/holdings-daily-us-en-dia.xlsx
-# Verified: 2026-11-04 against SSGA holdings file dated 2026-11-03
+# Verified: 2026-12-04 against SPDR DIA holdings (as of 2026-12-03) and
+#           S&P Dow Jones Indices press releases. Last constituent change on
+#           record: GOOGL replaced VZ on 2026-06-29; no DJIA constituent change
+#           announced effective on or before 2026-12-07.
 #
 # Notes:
 #   - GOOGL (Alphabet Class A) replaced VZ (Verizon) on 2026-06-29.
@@ -135,9 +138,8 @@ universe:
 
 metadata:
   count: 30
-  status: draft
+  status: frozen
   source: SSGA DIA ETF holdings
-  ssga_holdings_date: "2026-11-03"
-  verification_date: "2026-11-04"
+  ssga_holdings_date: "2026-12-03"
+  verification_date: "2026-12-04"
   freeze_date: "2026-12-04"
-  freeze_note: "Re-verify against official DJIA/DIA holdings on 2026-12-04 before freezing"
