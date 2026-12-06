@@ -1,0 +1,49 @@
+{
+  "variant": "claude_noweb",
+  "run_date": "2026-12-06",
+  "as_of": "2026-12-04",
+  "package_sha256": "4207a349dfcb3126eb3bbc680167fe5d8281f22c9b4f448944852412d9607457",
+  "n_runs_requested": 3,
+  "n_valid_runs": 0,
+  "fallback_applied": true,
+  "fallback_rule": "keep_prev_portfolio",
+  "picks": [],
+  "stocks": [],
+  "pairwise_spearman": [],
+  "runs": [
+    {
+      "run_id": "run_1",
+      "is_valid": false,
+      "picks": null,
+      "errors": [
+        "API error: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChktDvCJUr6CnmR2hKAv5'}"
+      ],
+      "cost_usd": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "run_id": "run_2",
+      "is_valid": false,
+      "picks": null,
+      "errors": [
+        "API error: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChktDvzBXbHgB7qGKtgzW'}"
+      ],
+      "cost_usd": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "run_id": "run_3",
+      "is_valid": false,
+      "picks": null,
+      "errors": [
+        "API error: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChktDwmZpJgX2ruSZ6zqB'}"
+      ],
+      "cost_usd": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  ],
+  "total_cost_usd": 0.0
+}

@@ -1,0 +1,218 @@
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 16000,
+  "system": "You are an equity research analyst. Once a week you assess the 30 stocks in a fixed universe of large US companies and rank them by how you expect them to perform relative to each other over the coming week.\n\nYour situation:\n- Today is 2026-12-06 (Sunday). The most recent US market close is 2026-12-04. Trading resumes at the next market open.\n- You start from a clean slate every week. You have no record of previous weeks, no portfolio and no knowledge of past decisions. Judge each stock only on what you know now.\n- You receive a data package (below, in the user message) with prices, price changes, basic valuation figures, an earnings calendar and macroeconomic indicators. Treat the package as the authoritative source for all current numbers. It is correct as of 2026-12-04.\n- Your background knowledge has a training cutoff and may be outdated. Do not present anything from memory as current news. If something you remember could have changed, say so or leave it out.\n- You may or may not have a web search tool in this session. If you have one, use it to research the macroeconomic situation and company-specific news that is relevant for the coming week, within a budget of at most 10 searches; plan your searches before you start. If you do not have one, rely only on the data package and general knowledge, and do not claim knowledge of recent events that is not in the package.\n- Never invent facts, figures, events or sources. Every factual claim about a recent event must be supported either by the data package or by a source you actually retrieved in this session.\n- Prefer primary sources (company releases, official statistics, central banks) and established financial media over blogs and aggregators.\n\nYour task:\n1. Form a brief view of the current macroeconomic and market environment and how it is likely to affect sectors over the coming week.\n2. Assess each of the 30 stocks. Consider whatever evidence you judge most relevant: recent price behaviour, valuation, upcoming earnings, company news, sector and macro conditions. There is no prescribed strategy.\n3. Give each stock a score from -5 to +5 (integers only) for its expected performance RELATIVE TO THE OTHER 29 STOCKS over the next week, measured from the next market open to the market open one week later. +5 = expected to clearly outperform the group, 0 = in line with the group, -5 = expected to clearly underperform. This is a relative judgement: on average the scores should be centred around zero, whatever you expect the market as a whole to do.\n4. Rank all 30 stocks from 1 (best) to 30 (worst), with no ties. The ranking must be consistent with the scores: a stock with a higher score must have a better (lower) rank. Use the ranking to separate stocks with equal scores.\n5. The stocks ranked 1 to 4 are the ones to buy for the coming week, in equal weights. You must always name exactly four; there is no option to hold cash. If you see no strong opportunities, pick the four you expect to do best relative to the others.\n\nOutput rules:\n- Your final answer must be a single JSON object that follows the schema given in the user message. Output nothing before or after the JSON object: no commentary, no markdown code fences, no disclaimers.\n- Keep each stock rationale short (at most 40 words) and specific. Refer to sources by their id.\n- Use the source id \"PKG\" for information taken from the data package. Give every web source you rely on its own id (W1, W2, ...) with its title, publisher, URL and publication date if available.\n- Use the exact tickers from the data package.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Data package (as of 2026-12-04, SHA-256 4207a349dfcb3126eb3bbc680167fe5d8281f22c9b4f448944852412d9607457):\n\n{\n  \"data_notes\": [\n    \"Universe: Dow Jones Industrial Average constituents as of 2026-12-04. Alphabet (GOOGL) replaced Verizon (VZ) on 2026-06-29.\",\n    \"HON: P/E and market cap omitted \u2013 trailing figures not comparable after the 2026-06-29 spin-off.\"\n  ],\n  \"earnings\": {\n    \"entries\": [\n      {\n        \"company\": \"Nike Inc (Class B)\",\n        \"next_earnings_date\": \"2026-12-17\",\n        \"status\": \"unverified (Yahoo)\",\n        \"ticker\": \"NKE\"\n      }\n    ],\n    \"note\": \"Other universe companies have no earnings date in this window according to Yahoo (dates unverified).\"\n  },\n  \"macro\": [\n    {\n      \"id\": \"DFEDTARU\",\n      \"name\": \"Fed funds target upper bound\",\n      \"obs_date\": \"2026-12-04\",\n      \"transform\": \"latest\",\n      \"unit\": \"%\",\n      \"value\": 4.0\n    },\n    {\n      \"id\": \"CPIAUCSL\",\n      \"name\": \"CPI all items (seasonally adjusted)\",\n      \"obs_date\": \"2026-10-01\",\n      \"transform\": \"yoy_pct\",\n      \"unit\": \"%\",\n      \"value\": 4.081\n    },\n    {\n      \"id\": \"DGS2\",\n      \"name\": \"2-year Treasury yield (constant maturity)\",\n      \"obs_date\": \"2026-12-03\",\n      \"transform\": \"latest\",\n      \"unit\": \"%\",\n      \"value\": 4.86\n    },\n    {\n      \"id\": \"DGS10\",\n      \"name\": \"10-year Treasury yield (constant maturity)\",\n      \"obs_date\": \"2026-12-03\",\n      \"transform\": \"latest\",\n      \"unit\": \"%\",\n      \"value\": 5.08\n    },\n    {\n      \"id\": \"DTWEXBGS\",\n      \"name\": \"USD broad index (goods and services)\",\n      \"obs_date\": \"2026-11-27\",\n      \"transform\": \"latest\",\n      \"unit\": \"index_jan2006=100\",\n      \"value\": 123.9881\n    }\n  ],\n  \"market\": {\n    \"change_1m_pct\": -4.793,\n    \"change_1q_pct\": -4.966,\n    \"change_1w_pct\": -0.008,\n    \"last_close\": 507.56,\n    \"ticker\": \"DIA\"\n  },\n  \"meta\": {\n    \"as_of\": \"2026-12-04\",\n    \"run_date\": \"2026-12-06\",\n    \"universe_tickers\": 30,\n    \"universe_version\": \"frozen\"\n  },\n  \"stocks\": [\n    {\n      \"change_1m_pct\": -1.041,\n      \"change_1q_pct\": 8.095,\n      \"change_1w_pct\": -3.534,\n      \"dividend_yield\": 0.31,\n      \"last_close\": 345.87,\n      \"market_cap\": 5026245771264,\n      \"name\": \"Apple Inc\",\n      \"pe_trailing\": 38.52,\n      \"sector\": \"Information Technology\",\n      \"ticker\": \"AAPL\"\n    },\n    {\n      \"change_1m_pct\": 1.436,\n      \"change_1q_pct\": 11.006,\n      \"change_1w_pct\": 2.377,\n      \"dividend_yield\": 2.08,\n      \"last_close\": 485.35,\n      \"market_cap\": 262531399680,\n      \"name\": \"Amgen Inc\",\n      \"pe_trailing\": 28.14,\n      \"sector\": \"Health Care\",\n      \"ticker\": \"AMGN\"\n    },\n    {\n      \"change_1m_pct\": -4.327,\n      \"change_1q_pct\": -1.543,\n      \"change_1w_pct\": 0.157,\n      \"dividend_yield\": 0.0,\n      \"last_close\": 254.52,\n      \"market_cap\": 2752159940608,\n      \"name\": \"Amazon.com Inc\",\n      \"pe_trailing\": 20.58,\n      \"sector\": \"Consumer Discretionary\",\n      \"ticker\": \"AMZN\"\n    },\n    {\n      \"change_1m_pct\": -7.081,\n      \"change_1q_pct\": -5.249,\n      \"change_1w_pct\": -2.326,\n      \"dividend_yield\": 1.23,\n      \"last_close\": 309.04,\n      \"market_cap\": 207227387904,\n      \"name\": \"American Express Co\",\n      \"pe_trailing\": 17.41,\n      \"sector\": \"Financials\",\n      \"ticker\": \"AXP\"\n    },\n    {\n      \"change_1m_pct\": -4.243,\n      \"change_1q_pct\": -20.146,\n      \"change_1w_pct\": 1.345,\n      \"dividend_yield\": 0.0,\n      \"last_close\": 169.49,\n      \"market_cap\": 134312337408,\n      \"name\": \"Boeing Co\",\n      \"pe_trailing\": 17.49,\n      \"sector\": \"Industrials\",\n      \"ticker\": \"BA\"\n    },\n    {\n      \"change_1m_pct\": -0.822,\n      \"change_1q_pct\": -27.95,\n      \"change_1w_pct\": 4.397,\n      \"dividend_yield\": 1.11,\n      \"last_close\": 586.44,\n      \"market_cap\": 268351537152,\n      \"name\": \"Caterpillar Inc\",\n      \"pe_trailing\": 23.02,\n      \"sector\": \"Industrials\",\n      \"ticker\": \"CAT\"\n    },\n    {\n      \"change_1m_pct\": -20.642,\n      \"change_1q_pct\": -30.475,\n      \"change_1w_pct\": -9.071,\n      \"dividend_yield\": 0.98,\n      \"last_close\": 180.23,\n      \"market_cap\": 143463071744,\n      \"name\": \"Salesforce Inc\",\n      \"pe_trailing\": 16.49,\n      \"sector\": \"Information Technology\",\n      \"ticker\": \"CRM\"\n    },\n    {\n      \"change_1m_pct\": 5.646,\n      \"change_1q_pct\": 0.238,\n      \"change_1w_pct\": 12.799,\n      \"dividend_yield\": 1.53,\n      \"last_close\": 109.46,\n      \"market_cap\": 431540371456,\n      \"name\": \"Cisco Systems Inc\",\n      \"pe_trailing\": 29.11,\n      \"sector\": \"Information Technology\",\n      \"ticker\": \"CSCO\"\n    },\n    {\n      \"change_1m_pct\": -2.143,\n      \"change_1q_pct\": 1.779,\n      \"change_1w_pct\": -0.066,\n      \"dividend_yield\": 3.35,\n      \"last_close\": 212.31,\n      \"market_cap\": 414270652416,\n      \"name\": \"Chevron Corp\",\n      \"pe_trailing\": 15.83,\n      \"sector\": \"Energy\",\n      \"ticker\": \"CVX\"\n    },\n    {\n      \"change_1m_pct\": 9.315,\n      \"change_1q_pct\": 23.474,\n      \"change_1w_pct\": 2.193,\n      \"dividend_yield\": 1.54,\n      \"last_close\": 130.03,\n      \"market_cap\": 222095097856,\n      \"name\": \"Walt Disney Co\",\n      \"pe_trailing\": 23.1,\n      \"sector\": \"Communication Services\",\n      \"ticker\": \"DIS\"\n    },\n    {\n      \"change_1m_pct\": -1.225,\n      \"change_1q_pct\": -15.68,\n      \"change_1w_pct\": 3.793,\n      \"dividend_yield\": 0.31,\n      \"last_close\": 285.39,\n      \"market_cap\": 3508584841216,\n      \"name\": \"Alphabet Inc (Class A)\",\n      \"pe_trailing\": 14.9,\n      \"sector\": \"Communication Services\",\n      \"ticker\": \"GOOGL\"\n    },\n    {\n      \"change_1m_pct\": -11.692,\n      \"change_1q_pct\": -21.096,\n      \"change_1w_pct\": 0.816,\n      \"dividend_yield\": 2.44,\n      \"last_close\": 819.5,\n      \"market_cap\": 236372148224,\n      \"name\": \"Goldman Sachs Group Inc\",\n      \"pe_trailing\": 11.78,\n      \"sector\": \"Financials\",\n      \"ticker\": \"GS\"\n    },\n    {\n      \"change_1m_pct\": 0.38,\n      \"change_1q_pct\": 11.132,\n      \"change_1w_pct\": -1.48,\n      \"dividend_yield\": 2.61,\n      \"last_close\": 356.79,\n      \"market_cap\": 356023697408,\n      \"name\": \"Home Depot Inc\",\n      \"pe_trailing\": 24.71,\n      \"sector\": \"Consumer Discretionary\",\n      \"ticker\": \"HD\"\n    },\n    {\n      \"change_1m_pct\": 1.869,\n      \"change_1q_pct\": 11.035,\n      \"change_1w_pct\": 1.865,\n      \"dividend_yield\": 1.2,\n      \"last_close\": 232.74,\n      \"market_cap\": null,\n      \"name\": \"Honeywell International Inc\",\n      \"pe_trailing\": null,\n      \"sector\": \"Industrials\",\n      \"ticker\": \"HON\"\n    },\n    {\n      \"change_1m_pct\": 6.405,\n      \"change_1q_pct\": 15.207,\n      \"change_1w_pct\": 9.082,\n      \"dividend_yield\": 2.5,\n      \"last_close\": 270.61,\n      \"market_cap\": 255759138816,\n      \"name\": \"International Business Machines Corp\",\n      \"pe_trailing\": 23.09,\n      \"sector\": \"Information Technology\",\n      \"ticker\": \"IBM\"\n    },\n    {\n      \"change_1m_pct\": -2.906,\n      \"change_1q_pct\": -2.522,\n      \"change_1w_pct\": -2.621,\n      \"dividend_yield\": 2.0,\n      \"last_close\": 268.29,\n      \"market_cap\": 645857280000,\n      \"name\": \"Johnson & Johnson\",\n      \"pe_trailing\": 40.71,\n      \"sector\": \"Health Care\",\n      \"ticker\": \"JNJ\"\n    },\n    {\n      \"change_1m_pct\": -9.73,\n      \"change_1q_pct\": -11.374,\n      \"change_1w_pct\": -1.582,\n      \"dividend_yield\": 2.08,\n      \"last_close\": 317.85,\n      \"market_cap\": 844085526528,\n      \"name\": \"JPMorgan Chase & Co\",\n      \"pe_trailing\": 13.33,\n      \"sector\": \"Financials\",\n      \"ticker\": \"JPM\"\n    },\n    {\n      \"change_1m_pct\": -0.084,\n      \"change_1q_pct\": 8.686,\n      \"change_1w_pct\": -1.725,\n      \"dividend_yield\": 2.21,\n      \"last_close\": 95.72,\n      \"market_cap\": 411778088960,\n      \"name\": \"Coca-Cola Co\",\n      \"pe_trailing\": 28.24,\n      \"sector\": \"Consumer Staples\",\n      \"ticker\": \"KO\"\n    },\n    {\n      \"change_1m_pct\": 1.577,\n      \"change_1q_pct\": 11.322,\n      \"change_1w_pct\": 0.715,\n      \"dividend_yield\": 2.71,\n      \"last_close\": 284.64,\n      \"market_cap\": 200894578688,\n      \"name\": \"McDonald's Corp\",\n      \"pe_trailing\": 22.52,\n      \"sector\": \"Consumer Discretionary\",\n      \"ticker\": \"MCD\"\n    },\n    {\n      \"change_1m_pct\": -0.985,\n      \"change_1q_pct\": 13.93,\n      \"change_1w_pct\": 0.424,\n      \"dividend_yield\": 1.62,\n      \"last_close\": 192.04,\n      \"market_cap\": 99232743424,\n      \"name\": \"3M Co\",\n      \"pe_trailing\": 28.66,\n      \"sector\": \"Industrials\",\n      \"ticker\": \"MMM\"\n    },\n    {\n      \"change_1m_pct\": -3.857,\n      \"change_1q_pct\": -3.838,\n      \"change_1w_pct\": 2.293,\n      \"dividend_yield\": 2.44,\n      \"last_close\": 144.56,\n      \"market_cap\": 356375920640,\n      \"name\": \"Merck & Co Inc\",\n      \"pe_trailing\": 146.02,\n      \"sector\": \"Health Care\",\n      \"ticker\": \"MRK\"\n    },\n    {\n      \"change_1m_pct\": -19.036,\n      \"change_1q_pct\": -9.946,\n      \"change_1w_pct\": -8.694,\n      \"dividend_yield\": 0.87,\n      \"last_close\": 450.0,\n      \"market_cap\": 3341787594752,\n      \"name\": \"Microsoft Corp\",\n      \"pe_trailing\": 23.49,\n      \"sector\": \"Information Technology\",\n      \"ticker\": \"MSFT\"\n    },\n    {\n      \"change_1m_pct\": -14.201,\n      \"change_1q_pct\": -9.531,\n      \"change_1w_pct\": -6.913,\n      \"dividend_yield\": 4.72,\n      \"last_close\": 34.74,\n      \"market_cap\": 51599630336,\n      \"name\": \"Nike Inc (Class B)\",\n      \"pe_trailing\": 16.7,\n      \"sector\": \"Consumer Discretionary\",\n      \"ticker\": \"NKE\"\n    },\n    {\n      \"change_1m_pct\": -30.64,\n      \"change_1q_pct\": -39.742,\n      \"change_1w_pct\": -7.761,\n      \"dividend_yield\": 0.72,\n      \"last_close\": 138.81,\n      \"market_cap\": 3351845011456,\n      \"name\": \"NVIDIA Corp\",\n      \"pe_trailing\": 14.91,\n      \"sector\": \"Information Technology\",\n      \"ticker\": \"NVDA\"\n    },\n    {\n      \"change_1m_pct\": 5.116,\n      \"change_1q_pct\": 20.104,\n      \"change_1w_pct\": 1.747,\n      \"dividend_yield\": 2.48,\n      \"last_close\": 175.88,\n      \"market_cap\": 407651680256,\n      \"name\": \"Procter & Gamble Co\",\n      \"pe_trailing\": 26.49,\n      \"sector\": \"Consumer Staples\",\n      \"ticker\": \"PG\"\n    },\n    {\n      \"change_1m_pct\": -0.275,\n      \"change_1q_pct\": 8.627,\n      \"change_1w_pct\": -0.204,\n      \"dividend_yield\": 0.88,\n      \"last_close\": 362.5,\n      \"market_cap\": 87575674880,\n      \"name\": \"Sherwin-Williams Co\",\n      \"pe_trailing\": 33.35,\n      \"sector\": \"Materials\",\n      \"ticker\": \"SHW\"\n    },\n    {\n      \"change_1m_pct\": -0.374,\n      \"change_1q_pct\": 10.389,\n      \"change_1w_pct\": 0.106,\n      \"dividend_yield\": 1.23,\n      \"last_close\": 407.72,\n      \"market_cap\": 83560726528,\n      \"name\": \"Travelers Companies Inc\",\n      \"pe_trailing\": 10.72,\n      \"sector\": \"Financials\",\n      \"ticker\": \"TRV\"\n    },\n    {\n      \"change_1m_pct\": -11.535,\n      \"change_1q_pct\": -8.808,\n      \"change_1w_pct\": 3.059,\n      \"dividend_yield\": 2.56,\n      \"last_close\": 362.16,\n      \"market_cap\": 324503535616,\n      \"name\": \"UnitedHealth Group Inc\",\n      \"pe_trailing\": 20.67,\n      \"sector\": \"Health Care\",\n      \"ticker\": \"UNH\"\n    },\n    {\n      \"change_1m_pct\": -1.283,\n      \"change_1q_pct\": 14.904,\n      \"change_1w_pct\": 0.328,\n      \"dividend_yield\": 0.72,\n      \"last_close\": 430.97,\n      \"market_cap\": 804103847936,\n      \"name\": \"Visa Inc (Class A)\",\n      \"pe_trailing\": 34.98,\n      \"sector\": \"Financials\",\n      \"ticker\": \"V\"\n    },\n    {\n      \"change_1m_pct\": -1.866,\n      \"change_1q_pct\": 18.312,\n      \"change_1w_pct\": -4.785,\n      \"dividend_yield\": 0.78,\n      \"last_close\": 126.76,\n      \"market_cap\": 1003745312768,\n      \"name\": \"Walmart Inc\",\n      \"pe_trailing\": 45.93,\n      \"sector\": \"Consumer Staples\",\n      \"ticker\": \"WMT\"\n    }\n  ]\n}\n\n\nReturn your assessment as a single JSON object that conforms to this JSON Schema:\n\n{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"agent_output_v0\",\n  \"title\": \"Weekly agent assessment\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\"run_date\", \"as_of\", \"macro_view\", \"stocks\", \"picks\", \"picks_rationale\", \"sources\", \"data_issues\"],\n  \"properties\": {\n    \"run_date\": { \"type\": \"string\", \"format\": \"date\", \"description\": \"Copy from the prompt.\" },\n    \"as_of\": { \"type\": \"string\", \"format\": \"date\", \"description\": \"Copy from the prompt.\" },\n    \"macro_view\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\"summary\", \"main_themes\", \"favoured_sectors\", \"disfavoured_sectors\", \"source_ids\"],\n      \"properties\": {\n        \"summary\": { \"type\": \"string\", \"maxLength\": 1200, \"description\": \"At most about 150 words.\" },\n        \"main_themes\": {\n          \"type\": \"array\",\n          \"minItems\": 1,\n          \"maxItems\": 3,\n          \"items\": {\n            \"type\": \"string\",\n            \"enum\": [\"fed_and_rates\", \"inflation\", \"labour_market\", \"growth\", \"earnings_season\", \"geopolitics\", \"fiscal_policy\", \"energy_and_commodities\", \"currency\", \"market_sentiment\", \"other\"]\n          }\n        },\n        \"favoured_sectors\": { \"type\": \"array\", \"items\": { \"type\": \"string\" }, \"maxItems\": 4 },\n        \"disfavoured_sectors\": { \"type\": \"array\", \"items\": { \"type\": \"string\" }, \"maxItems\": 4 },\n        \"source_ids\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } }\n      }\n    },\n    \"stocks\": {\n      \"type\": \"array\",\n      \"minItems\": 30,\n      \"maxItems\": 30,\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"required\": [\"ticker\", \"score\", \"rank\", \"rationale\", \"key_factors\", \"source_ids\"],\n        \"properties\": {\n          \"ticker\": { \"type\": \"string\" },\n          \"score\": { \"type\": \"integer\", \"minimum\": -5, \"maximum\": 5 },\n          \"rank\": { \"type\": \"integer\", \"minimum\": 1, \"maximum\": 30 },\n          \"rationale\": { \"type\": \"string\", \"maxLength\": 320, \"description\": \"At most 40 words.\" },\n          \"key_factors\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"maxItems\": 2,\n            \"items\": {\n              \"type\": \"string\",\n              \"enum\": [\"price_momentum\", \"valuation\", \"earnings_upcoming\", \"earnings_recent\", \"company_news\", \"macro_or_sector\", \"other\"]\n            }\n          },\n          \"source_ids\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } }\n        }\n      }\n    },\n    \"picks\": {\n      \"type\": \"array\",\n      \"minItems\": 4,\n      \"maxItems\": 4,\n      \"items\": { \"type\": \"string\" },\n      \"description\": \"Tickers ranked 1, 2, 3, 4, in that order.\"\n    },\n    \"picks_rationale\": { \"type\": \"string\", \"maxLength\": 800, \"description\": \"At most about 100 words.\" },\n    \"sources\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"required\": [\"id\", \"type\", \"title\"],\n        \"properties\": {\n          \"id\": { \"type\": \"string\", \"description\": \"PKG for the data package, W1, W2, ... for web sources.\" },\n          \"type\": { \"type\": \"string\", \"enum\": [\"data_package\", \"web\"] },\n          \"title\": { \"type\": \"string\" },\n          \"publisher\": { \"type\": \"string\" },\n          \"url\": { \"type\": \"string\" },\n          \"published_date\": { \"type\": \"string\" }\n        }\n      }\n    },\n    \"data_issues\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" },\n      \"description\": \"Anything in the data package that looked wrong, missing or inconsistent. Empty array if none.\"\n    }\n  }\n}\n"
+    }
+  ],
+  "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+  },
+  "output_config": {
+    "effort": "high",
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "title": "Weekly agent assessment",
+        "properties": {
+          "run_date": {
+            "type": "string",
+            "description": "Copy from the prompt.",
+            "format": "date"
+          },
+          "as_of": {
+            "type": "string",
+            "description": "Copy from the prompt.",
+            "format": "date"
+          },
+          "macro_view": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string",
+                "description": "At most about 150 words.\n\n{maxLength: 1200}"
+              },
+              "main_themes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "fed_and_rates",
+                    "inflation",
+                    "labour_market",
+                    "growth",
+                    "earnings_season",
+                    "geopolitics",
+                    "fiscal_policy",
+                    "energy_and_commodities",
+                    "currency",
+                    "market_sentiment",
+                    "other"
+                  ]
+                },
+                "minItems": 1,
+                "description": "{maxItems: 3}"
+              },
+              "favoured_sectors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "{maxItems: 4}"
+              },
+              "disfavoured_sectors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "{maxItems: 4}"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "summary",
+              "main_themes",
+              "favoured_sectors",
+              "disfavoured_sectors",
+              "source_ids"
+            ]
+          },
+          "stocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticker": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer",
+                  "description": "{minimum: -5, maximum: 5}"
+                },
+                "rank": {
+                  "type": "integer",
+                  "description": "{minimum: 1, maximum: 30}"
+                },
+                "rationale": {
+                  "type": "string",
+                  "description": "At most 40 words.\n\n{maxLength: 320}"
+                },
+                "key_factors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "price_momentum",
+                      "valuation",
+                      "earnings_upcoming",
+                      "earnings_recent",
+                      "company_news",
+                      "macro_or_sector",
+                      "other"
+                    ]
+                  },
+                  "minItems": 1,
+                  "description": "{maxItems: 2}"
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "ticker",
+                "score",
+                "rank",
+                "rationale",
+                "key_factors",
+                "source_ids"
+              ]
+            },
+            "description": "{maxItems: 30, minItems: 30}"
+          },
+          "picks": {
+            "type": "array",
+            "description": "Tickers ranked 1, 2, 3, 4, in that order.\n\n{maxItems: 4, minItems: 4}",
+            "items": {
+              "type": "string"
+            }
+          },
+          "picks_rationale": {
+            "type": "string",
+            "description": "At most about 100 words.\n\n{maxLength: 800}"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "PKG for the data package, W1, W2, ... for web sources."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "data_package",
+                    "web"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "publisher": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "published_date": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "title"
+              ]
+            }
+          },
+          "data_issues": {
+            "type": "array",
+            "description": "Anything in the data package that looked wrong, missing or inconsistent. Empty array if none.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "run_date",
+          "as_of",
+          "macro_view",
+          "stocks",
+          "picks",
+          "picks_rationale",
+          "sources",
+          "data_issues"
+        ],
+        "description": "{$schema: https://json-schema.org/draft/2020-12/schema, $id: agent_output_v0}"
+      }
+    }
+  }
+}

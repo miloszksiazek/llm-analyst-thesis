@@ -1,0 +1,9 @@
+{
+  "variant": "claude_noweb",
+  "is_valid": false,
+  "errors": [
+    "API error: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChktDwmZpJgX2ruSZ6zqB'}"
+  ],
+  "attempt_used": 3,
+  "attempts_total": 3
+}
