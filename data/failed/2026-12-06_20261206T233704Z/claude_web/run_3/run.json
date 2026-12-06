@@ -1,0 +1,52 @@
+{
+  "variant": "claude_web",
+  "run_date": "2026-12-06",
+  "as_of": "2026-12-04",
+  "package_sha256": "eeea66e9f9fed345a6aa64ac1ff4b84cbde6b2735f50e49fddde90c7cf10e579",
+  "model_id": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-12-06T23:37:36+00:00",
+      "finished_at": "2026-12-06T23:37:36+00:00",
+      "stop_reason": null,
+      "usage": {},
+      "cost": {},
+      "validation_ok": false,
+      "errors": [
+        "API error: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChmMNSLQMqPjAzXpn6BrJ'}"
+      ],
+      "error": "Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChmMNSLQMqPjAzXpn6BrJ'}"
+    },
+    {
+      "attempt": 2,
+      "started_at": "2026-12-06T23:37:36+00:00",
+      "finished_at": "2026-12-06T23:37:36+00:00",
+      "stop_reason": null,
+      "usage": {},
+      "cost": {},
+      "validation_ok": false,
+      "errors": [
+        "API error: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChmMNSfEpWmVdg7MMVH6j'}"
+      ],
+      "error": "Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChmMNSfEpWmVdg7MMVH6j'}"
+    },
+    {
+      "attempt": 3,
+      "started_at": "2026-12-06T23:37:36+00:00",
+      "finished_at": "2026-12-06T23:37:36+00:00",
+      "stop_reason": null,
+      "usage": {},
+      "cost": {},
+      "validation_ok": false,
+      "errors": [
+        "API error: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChmMNSz5krbXaSC9hYPgk'}"
+      ],
+      "error": "Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChmMNSz5krbXaSC9hYPgk'}"
+    }
+  ],
+  "final_attempt": 3,
+  "is_valid": false,
+  "web_search_count": 0,
+  "total_cost_usd": 0.0
+}
