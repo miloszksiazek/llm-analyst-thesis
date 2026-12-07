@@ -1,0 +1,14 @@
+Without a web search tool, I'm limited to the data package. Checking it, MRK's P/E of 144.56 matches its last close exactly, which looks suspicious. NKE's 4.72% yield on a 34.74 price is possible but worth verifying, and its market cap implies roughly 1.49B shares, which is close to Nike's actual count. HON is null, and the CPI observation is dated 2026-10-01, so it's lagged.
+
+I'm checking the remaining fundamentals, with GS dated 11-27 and the yields and CPI pointing to elevated inflation. Given the selloff in mega-cap tech and the defensive outperformance over the quarter, I'm leaning toward a defensive tilt with some quality and short-term reversal exposure, while keeping the overall view mostly neutral. NKE's earnings fall outside this week's window, so they don't factor in. My top pick so far is PG, with TRV close behind as a low-multiple insurer.
+
+I'm going to settle on a ranking of the whole set: PG, TRV, AMGN and MCD as the core picks, then KO, CVX, V, HON and GOOGL next, with HD marked down because high rates weigh on housing. I still need to finish the full list of thirty.
+
+Now I'm working through the rest of the ranking, moving the scores down from the lower-ranked names: CVX, V, GOOGL and HON sit at +1, and IBM, MMM and the others in the middle are left at zero. CSCO gets a -1 because of its recent jump, and I'm putting AAPL, HD, AMZN and C into the bottom group.
+
+Now I'm adjusting the tallies so the overall score lands closer to zero: NVDA down to -3, MSFT to -2, JPM to -1, and a few of the zero-scored names nudged up to +1.
+
+Now I'm finalizing the ordering, moving the remaining zero-scored names into the middle tier so the overall balance shifts back toward neutral.
+
+Now I'm checking the score arithmetic for the bottom of the list, confirming the running total lands near zero.
+

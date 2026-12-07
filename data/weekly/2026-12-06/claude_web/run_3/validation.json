@@ -1,0 +1,9 @@
+{
+  "variant": "claude_web",
+  "is_valid": true,
+  "errors": [
+    "Rule 7b [content error, not retried]: claude_web sources published after run_date 2026-12-06: ['W11 (2026-12-07)']"
+  ],
+  "attempt_used": 1,
+  "attempts_total": 1
+}

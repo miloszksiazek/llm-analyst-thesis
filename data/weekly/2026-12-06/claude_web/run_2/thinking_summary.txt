@@ -1,0 +1,48 @@
+I'm planning out a set of searches within a budget of ten, and I'm starting with a batch. While checking the data, I notice the MRK P/E matches its last close exactly, which looks suspicious, along with a null market cap for HON, an older DTWEXBGS date, and an unverified Alphabet/Verizon replacement date.
+
+
+
+---
+
+I'm looking at the environment's details next, pulling the full contents of a few items. I'll parse the JSON and print out the key entries more fully.
+
+
+
+---
+
+I'm going to pull up the CNBC week-ahead piece, the Fed details, the NVDA 10-Q, the Salesforce drop, and the MSFT specifics, and print out the relevant parts of each.
+
+
+
+---
+
+I'm weighing the macro backdrop: a Fed hiking cycle, the 10-year near 5.08%, and CPI at 4%, with tech and AI under pressure. I'm also checking an NVDA 10-Q delay tied to an internal control issue, the funding deadline on Friday, and JNJ's investor day on Tuesday, and I have three searches left out of my budget.
+
+I'm going to search a few more angles, like a December 2026 news check on UnitedHealth, Boeing, and Nike, and a general look at this week's Dow stock news. Then I'll read through the existing content before deciding.
+
+
+
+---
+
+I have three searches left, so I'll use them on the government shutdown deadline, UnitedHealth's stock, and the Dow movers from December 4, 2026 to catch names like IBM and Caterpillar.
+
+
+
+---
+
+I'm checking UNH's ex-dividend date against the open, so the dividend is already out of the price and doesn't matter here. Next I'm setting up the ranking, with the macro backdrop in mind: a hawkish Fed hike, the 10-year near 5.08%, soft jobs data, the AI selloff tied to NVDA's accounting questions and OpenAI's slowdown, the NSA encryption warning that weighs on tech but helps Cisco, and shutdown risk on Friday.
+
+I'm weighing the short-term reversal effect, which favors beaten-down names like MSFT, but NVDA's open accounting issue makes it too risky to lean on. Defensive names like PG, KO, AMGN, UNH, MRK, MCD, and TRV look more appealing given the AI selloff and hawkish Fed, while JNJ's investor day and the Goldman conference on Tuesday add event risk to the picture.
+
+I'm ranking the stocks by score now, with TRV, UNH, and PG at the top, followed by AMGN, MCD, and KO, and then a cluster of names scoring near zero, including CVX, MRK, WMT, HON, and GOOGL.
+
+I'm going down the list assigning scores to the remaining names, mostly zeros and minus ones, with a few negatives for the ones facing consumer credit, investor-day event risk, or earnings and downtrend pressure. Apple and Salesforce are getting more negative, with Microsoft heading the same way.
+
+I'm working through the scores now, with the negatives and the final sum still to settle, and I'm debating whether MSFT should come down to -2 so the total lands at zero.
+
+I'm finishing the score tally, so I'm settling MSFT at -2 to bring the total to zero, which gives AXP, AAPL, MSFT, and NKE at -2 each. Then I'm noting a few data issues: MRK's P/E looks like a field error matching its close, HON's market cap and P/E are missing, the dollar index is stale, and the November CPI isn't out until December 10.
+
+I'm checking the market cap and share-count math for NVDA, MSFT, AAPL, and NKE, and it all looks consistent. The Dow close also lines up with the DIA price, so the price data seems sound. I'm also lining up the source list, from the weekly previews to the Fed and jobs coverage.
+
+Now I'm listing the sources I checked, from the NVDA filing through to the Dow and stockmarket coverage, before I write the JSON.
+

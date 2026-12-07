@@ -1,0 +1,44 @@
+I'm planning a batch of searches within a budget of ten. Before that, I'm noting a few data problems: MRK's P/E matches its last close exactly, which looks suspicious, and HON's market cap is missing. I'm also checking dates, since NKE's December 17 earnings fall outside the December 7–14 window and the CPI observation date looks possibly stale.
+
+I'm checking the market-cap-to-share-count math for several large names, and the figures for AAPL, MSFT, NKE, and WMT all line up. CRM's implied share count looks a bit low against its usual count, which I'm putting down to buybacks for now. I'm also reconsidering the FOMC date, which may fall in the coming week, and planning to confirm it with a search.
+
+
+
+---
+
+I'm parsing the JSON result strings so I can read through the full content.
+
+
+
+---
+
+I'm noting that the future scenario is useful, and I've used 7 of my searches with 3 left. I'll pick three to run: IBM's quantum-driven stock move, Salesforce's guidance-related drop, and Johnson & Johnson's investor day.
+
+I'm still weighing whether to add a CPI expectations search, but with only three searches left I'm leaning toward sticking with IBM, Salesforce, and Johnson & Johnson.
+
+
+
+---
+
+I'm going back through the rest of the CNBC piece for anything more on Micron and the CPI figures. The Fed funds upper bound in the package matches the 3.75–4.00% range, October CPI was running at 4.08% year over year, and the 10-year sits at 5.08%, so the rate-hike backdrop looks clear. I'll also scan the article for other names that belong in the universe.
+
+
+
+---
+
+Now I'm ranking the names against the backdrop: a Fed hike is mostly priced in, CPI lands on Dec 10, and AI/tech is shaky after the OpenAI slowdown news. Broadcom reports mid-week, which matters for the AI names. NVDA looks like the biggest risk, with a material weakness in internal controls, a delayed 10-Q, and a leadership crisis, so I'm leaning toward a -3 score.
+
+I'm settling on NVDA at -3 given the governance problems, though the rebound potential keeps the uncertainty high. MSFT gets a -1 after its worst week since 2020, CRM a -2 after its post-earnings drop, and the AI-themed CSCO and IBM rallies look like they could fade, so I'm leaning neutral to slightly negative on them.
+
+Now I'm going through the individual names, and GOOGL stands out with a +3.8% week despite the tech selloff, which I'm tying to its Anthropic stake, the same link that may explain AMZN holding flat. Rate-sensitive names like HD look weaker with the 10-year near 5.08%, while AAPL and WMT slipped hard over the week, and I'm not sure how much the defensive label should soften WMT's drop.
+
+I'm weighing a few more names: BA and MMM look flat, while DIS, MCD and KO hold up on momentum and defensiveness. TRV and PG look like the strongest defensive picks, and AMGN adds momentum in health care. I'm settling on GOOGL, PG, AMGN and TRV as the final list, and passing on CSCO given how far it already ran.
+
+Now I'm putting the scores in order: GOOGL leads at +3, then PG, AMGN, TRV and MCD at +2, with a cluster of +1s and the rest near zero, while NVDA, MSFT and CRM sit at the bottom.
+
+Now I'm checking the score sums and reordering the names so the ranking stays monotonic. Swapping HON and MRK to zero brings the total to roughly +1, and I'm weighing whether IBM or DIS should move instead.
+
+Now I'm listing the sources I'll cite, a mix of week-ahead previews, a jobs article, an NVDA 10-Q report and company news on MSFT, CRM, Cisco, IBM and J&J. I also notice some data issues: MRK's P/E matches its price, HON has gaps, the CPI series looks stale, and the dollar index is dated late November.
+
+Next I'm checking the data quality flags: MRK's P/E looks like it's just copying its price, the NVDA trailing P/E may be unreliable given the 10-Q delay, and the yields are dated Dec 3 rather than Dec 4. I'm also noting that NKE's earnings date isn't verified and falls outside the window, and that CRM's high P/E likely reflects investment gains rather than an error. Then I'll keep the rationales under 320 characters.
+

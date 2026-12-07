@@ -1,0 +1,48 @@
+I'm planning a batch of searches, keeping the budget to ten at most. I also noticed a few data oddities to keep in mind: MRK's trailing P/E matches its last close exactly, HON's P/E is missing, the DTWEXBGS observation date looks stale, and the CPI figures are from October. The Alphabet and Verizon swap and the HON spin-off share a date, which seems consistent.
+
+
+
+---
+
+The result comes back as a JSON string, so I need to parse it before I can use the data.
+
+
+
+---
+
+I've got the main market drivers lined up: a Fed rate hike expected December 9 amid inflation near 4%, CPI due December 10, and J&J's investor day on Tuesday. The NVDA 10-Q delay stands out as serious, possibly an accounting issue. I'll run a few more searches on the CNBC week-ahead details, the NVDA filing delay, and Apple, Walmart, and Boeing/Caterpillar news.
+
+I'm going to pull the full CNBC article and check the existing results for details on the NVDA 10-Q delay. Then I'll run three more searches: the reason for the Nvidia filing delay, Apple's stock that week, and the Dow movers for December 4.
+
+
+
+---
+
+I've scored NVDA at -4 because the internal control non-reliance and the 10-Q delay are serious and could push it lower, though a rebound is still possible. That leaves three searches, and I'm weighing Apple, Walmart, and the Dow names for Friday, December 4.
+
+I'm going with three searches to cover the remaining options.
+
+
+
+---
+
+I've confirmed the DIA last close of 507.56 lines up with the Dow at roughly 50,760. Now I'm weighing the macro backdrop: a Fed hike on Dec 9 is almost fully priced in, with some chance of a hawkish 50bp surprise, CPI lands Dec 10, and there's an AI sell-off driven by an OpenAI revenue miss and an NVDA filing issue, plus jitters around quantum and cybersecurity and some weak jobs data.
+
+I'm weighing which names to favor: defensives like staples, healthcare, insurers, McDonald's and Visa look better given low AI exposure, while AI-linked tech like NVDA and MSFT looks weaker. The banks are mixed, with GS down sharply over the month, and the AI sell-off could weigh on investment banks.
+
+I'm settling on the defensive picks for a week of hawkish Fed signals and an AI unwind: TRV looks attractive at a P/E around 10.7 with low beta, PG has held up with roughly +5% over the past month, and AMGN offers healthcare stability. MCD and KO round out the list, while I'm scoring the remaining names near neutral.
+
+I'm going through the remaining names with small scores: HD gets a slight negative given rate sensitivity with the 10-year at 5.08%, while UNH and JNJ get small positives for rebound and the investor day catalyst. WMT, MMM, and GOOGL look neutral, and SHW leans slightly negative on housing and rates.
+
+I'm going through the remaining names with small scores: cloud and consumer exposure lean slightly negative, and AAPL gets a -1 on its rich P/E and cyber worries. IBM and CSCO look stretched after their sharp weekly gains, so they get negative scores for reversal risk, while CRM and MSFT stay at -2 given post-earnings drift and AI anxiety. NVDA gets the steepest cut at -4, NKE a -1 on weak consumer data, and GS, AXP, and CAT each sit slightly negative while BA stays neutral.
+
+I'm tallying the scores now: the top group of three gets +9, the next three +6, and the +1 names add +5. Against that, the negative names come to -9 for the -1 group, -6 for the -2 group, and -4 for NVDA. That nets to +1 across 30 names.
+
+I'm finalizing the ranking now, with TRV, PG and AMGN at the top and NVDA at the bottom, and I've adjusted DIS to 0 so the total nets to zero.
+
+I'm checking the ranking: the bottom-third scores fall where they should, NVDA sits last at -4, and the total nets out. I'm also flagging a few data-quality problems before I finalize: MRK's P/E looks equal to its price, which is suspect, HON has a null value, the dollar index series is stale, and the CPI figure is only October's. NVDA's trailing P/E may be unreliable given the ICFR non-reliance issue.
+
+I'm cross-checking the share counts implied by the market caps for AAPL, NVDA, MSFT and GOOGL, and they all look plausible. Next I'm going through the sources, preferring primary ones like the Chase Fed article over a secondary outlook.
+
+Now I'm going through the sources, checking the Nvidia 10-Q delay, the Salesforce earnings analysis, and the Cisco and Microsoft moves, and I'm confirming the CPI date from RoboForex.
+
