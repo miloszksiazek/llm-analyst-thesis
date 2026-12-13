@@ -1,0 +1,56 @@
+I'm planning out the searches, keeping the budget at ten or fewer and batching them together. I also flagged a few data problems to check: MRK's P/E looks like it just copied its closing price, HON has a spin-off note to account for, and VZ has been replaced by GOOGL in the universe. I'm also counting the 30 listed stocks and checking whether DIA's market cap is right.
+
+I'm double-checking the listed stocks, which come to 30 tickers, and noting that Nike's market cap lines up with its share count. I'm also sanity-checking Apple and Nvidia's market caps against their prices, and noting the current CPI and Fed funds figures.
+
+
+
+---
+
+I'm going to read further into the first and third search results, and I'll parse the JSON they return.
+
+
+
+---
+
+Now I'm looking at the closing section and the other results to see what they show.
+
+
+
+---
+
+I'm pulling a few more of the search results to get the details, including the Dow's 1,586-point drop on Thursday, the KPMG item, and the Salesforce entry.
+
+
+
+---
+
+I noticed a claim about NVIDIA suspending data center construction, which I want to verify, so I'm planning more searches: Nike's earnings preview, why Cisco rallied, why Caterpillar and oil fell, UNH news, and Alphabet's drop. That leaves five searches.
+
+
+
+---
+
+I've hit my search limit of ten, so I'm stopping there and moving on to the view. The Fed hiked to 4.00–4.25% in December and sounded hawkish, CPI is at 3.7%, and the 10-year sits near 4.93%. AI data-center financing worries are weighing on sentiment after the Nscale pause, while oil is falling on hopes of Iran de-escalation. The Dow is down about 3.5% this week, and next week brings PPI on Tuesday plus retail data.
+
+I'm weighing the one-week reversal effect, where last week's losers tend to bounce, against the fact that oil has already fallen, so its momentum is unclear. The chip rebound on Friday and the ORCL and MU earnings make the AI names high-variance. I'm considering GOOGL, MSFT, NVDA, CRM and CAT as reversal candidates, with PG, KO, WMT and MCD as defensive alternatives.
+
+I'm weighing a few more names, and the biggest weekly losers in the universe are a natural place to look for reversal candidates. Friday's chip rebound could also support a tech bounce, though the Fed's hawkish tone still pressures long-duration stocks. I'm leaning toward GOOGL, MSFT, NVDA, and AMZN, but that would concentrate a lot of risk in AI names.
+
+I'm weighing a few more names, and the GOOGL, MSFT, AMZN and NVDA group is the AI-heavy pick I keep coming back to. NVDA carries more risk given the probes and the Nscale pause mix-up, so CRM's post-earnings drift might be a safer fourth.
+
+I'm going through the bottom of the list now: CVX gets a negative nudge since oil keeps falling, NKE gets a slight negative on its high-uncertainty earnings, and CSCO looks extended after its big run. TRV and UNH have big moves I can't explain, so I'm leaving them neutral, and I'm about to check the staples group.
+
+I'm assigning provisional scores to the rest of the list, giving GOOGL and MSFT the highest marks and keeping the scores roughly centered around zero. Several names get a small positive or negative adjustment based on oil prices or their recent moves, and I'm still working through the remaining tickers: AXP, AMGN, CSCO, CVX and D.
+
+I'm scoring the remaining names, giving GS and AXP a small positive tilt from consumer spending and lower gas prices, and leaving JPM, UNH, TRV, SHW, HON, MMM, V, MRK and JNJ neutral. AMGN, MCD, DIS, KO and PG get a slight negative, which puts the ranking roughly centered around zero.
+
+Now I'm checking the score totals: the positives add up to more than the negatives, so the sum sits slightly above zero. I'll shift a couple of the zero-scored names so the ranking centers around zero, keeping the +1s ahead of the 0s.
+
+I'm setting HD to 0 instead, which brings the score sum to about +1 and keeps the ranking roughly centered. The ordering then has CRM, BA, GS and AXP at +1, with the zero-scored names below them. Before I finalize, I want to flag that MRK's P/E looks like a data error, since it matches the last close price, and HON's market cap and P/E are missing.
+
+I'm checking the data dates now: the yields are as of December 10 rather than the 11th, and the dollar index is stale from December 4. The CPI observation is labeled oddly, and the DIA weekly drop lines up with the Dow's roughly 3.5% decline. I'm also confirming that CAT and NVDA closes are consistent with their sources, then listing the sources I'll cite.
+
+I'm settling on the sources to cite now: KPMG for the Fed decision, Yahoo Finance for the weekly market wrap and the Nvidia low, and a separate Yahoo piece on Caterpillar's data-center drop and the oil slide to four-month lows.
+
+I'm settling the source list now: a weekly market wrap and calendar posts for the week ahead, the KPMG note on the Fed decision, and Yahoo Finance pieces on the Nvidia low, Caterpillar's data-center drop, the oil slide, and Cisco's jump. I'll mark the calendar blog as a weaker source, then write up the JSON with rationales kept under 40 words.
+

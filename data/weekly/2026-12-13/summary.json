@@ -1,0 +1,217 @@
+{
+  "run_date": "2026-12-13",
+  "phase": "test",
+  "mode": "production",
+  "finished_at": "2026-12-13T17:46:42+00:00",
+  "git_commit": "ba8a2bf233659134265278b9300b72b575737cc8",
+  "late_run": false,
+  "warnings": [],
+  "package": {
+    "path": "data/weekly/2026-12-13/package.json",
+    "sha256": "d6aa6ad1ada1cd9b1adbb0b7978aecde20a5a21346d559458f0925f1ede1ddb4",
+    "price_source": "yahoo"
+  },
+  "strategies": {
+    "claude_web": {
+      "status": "ok",
+      "picks": [
+        "GOOGL",
+        "AMZN",
+        "MSFT",
+        "BA"
+      ],
+      "n_valid_runs": 3,
+      "n_runs_requested": 3,
+      "total_cost_usd": 3.014068
+    },
+    "claude_noweb": {
+      "status": "ok",
+      "picks": [
+        "MCD",
+        "V",
+        "PG",
+        "IBM"
+      ],
+      "n_valid_runs": 3,
+      "n_runs_requested": 3,
+      "total_cost_usd": 0.43902399999999997
+    },
+    "xgb": {
+      "status": "ok",
+      "picks": [
+        "CAT",
+        "CRM",
+        "GOOGL",
+        "NVDA"
+      ],
+      "model": "models/xgb_frozen.json"
+    }
+  },
+  "xgb": {
+    "model_path": "models/xgb_frozen.json",
+    "model_status": "frozen",
+    "model_sha256": "cfc5a1165e1857f3cb2912f61b6f648a3327374aec6f36ac6b9420da128498a3",
+    "trained_through": "2026-11-20",
+    "git_commit_at_training": "fee78a73eb48577a5b672f352968706e48a60008",
+    "as_of": "2026-12-11",
+    "picks": [
+      "CAT",
+      "CRM",
+      "GOOGL",
+      "NVDA"
+    ],
+    "ranking": [
+      {
+        "rank": 1,
+        "ticker": "CAT",
+        "score": 0.0697634294629097
+      },
+      {
+        "rank": 2,
+        "ticker": "CRM",
+        "score": 0.05907350033521652
+      },
+      {
+        "rank": 3,
+        "ticker": "GOOGL",
+        "score": 0.04152500629425049
+      },
+      {
+        "rank": 4,
+        "ticker": "NVDA",
+        "score": 0.03145254775881767
+      },
+      {
+        "rank": 5,
+        "ticker": "BA",
+        "score": 0.015240631066262722
+      },
+      {
+        "rank": 6,
+        "ticker": "JPM",
+        "score": 0.011142197996377945
+      },
+      {
+        "rank": 7,
+        "ticker": "UNH",
+        "score": 0.010385661385953426
+      },
+      {
+        "rank": 8,
+        "ticker": "GS",
+        "score": 0.009723924100399017
+      },
+      {
+        "rank": 9,
+        "ticker": "CVX",
+        "score": 0.009670800529420376
+      },
+      {
+        "rank": 10,
+        "ticker": "MSFT",
+        "score": 0.009279513731598854
+      },
+      {
+        "rank": 11,
+        "ticker": "MRK",
+        "score": 0.007375011686235666
+      },
+      {
+        "rank": 12,
+        "ticker": "AAPL",
+        "score": 0.007057751063257456
+      },
+      {
+        "rank": 13,
+        "ticker": "IBM",
+        "score": 0.006592353340238333
+      },
+      {
+        "rank": 14,
+        "ticker": "AMGN",
+        "score": 0.005967951379716396
+      },
+      {
+        "rank": 15,
+        "ticker": "JNJ",
+        "score": 0.005076824687421322
+      },
+      {
+        "rank": 16,
+        "ticker": "CSCO",
+        "score": 0.004837526939809322
+      },
+      {
+        "rank": 17,
+        "ticker": "WMT",
+        "score": 0.004303883295506239
+      },
+      {
+        "rank": 18,
+        "ticker": "HD",
+        "score": 0.004209334962069988
+      },
+      {
+        "rank": 19,
+        "ticker": "TRV",
+        "score": 0.004097603261470795
+      },
+      {
+        "rank": 20,
+        "ticker": "SHW",
+        "score": 0.003926001023501158
+      },
+      {
+        "rank": 21,
+        "ticker": "MMM",
+        "score": 0.0035568024031817913
+      },
+      {
+        "rank": 22,
+        "ticker": "AXP",
+        "score": 0.0025645229034125805
+      },
+      {
+        "rank": 23,
+        "ticker": "MCD",
+        "score": 0.0021740058436989784
+      },
+      {
+        "rank": 24,
+        "ticker": "DIS",
+        "score": 0.0009008511551655829
+      },
+      {
+        "rank": 25,
+        "ticker": "V",
+        "score": 0.000726793019566685
+      },
+      {
+        "rank": 26,
+        "ticker": "PG",
+        "score": 0.0006099838647060096
+      },
+      {
+        "rank": 27,
+        "ticker": "KO",
+        "score": 0.00010107548587257043
+      },
+      {
+        "rank": 28,
+        "ticker": "HON",
+        "score": -0.00047474587336182594
+      },
+      {
+        "rank": 29,
+        "ticker": "AMZN",
+        "score": -0.0008479597163386643
+      },
+      {
+        "rank": 30,
+        "ticker": "NKE",
+        "score": -0.00549396313726902
+      }
+    ]
+  },
+  "errors": []
+}

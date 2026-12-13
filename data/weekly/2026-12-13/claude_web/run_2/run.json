@@ -1,0 +1,51 @@
+{
+  "variant": "claude_web",
+  "run_date": "2026-12-13",
+  "as_of": "2026-12-11",
+  "package_sha256": "d6aa6ad1ada1cd9b1adbb0b7978aecde20a5a21346d559458f0925f1ede1ddb4",
+  "model_id": "claude-opus-5-5",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-12-13T17:43:04+00:00",
+      "finished_at": "2026-12-13T17:44:44+00:00",
+      "stop_reason": "end_turn",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 190163,
+        "output_tokens": 10241,
+        "output_tokens_details": {
+          "thinking_tokens": 3652
+        },
+        "server_tool_use": {
+          "web_fetch_requests": 0,
+          "web_search_requests": 10
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      },
+      "cost": {
+        "input_tokens": 190163,
+        "output_tokens": 10241,
+        "web_searches": 10,
+        "input_usd": 0.760652,
+        "output_usd": 0.20482,
+        "search_usd": 0.1,
+        "total_usd": 1.065472
+      },
+      "validation_ok": true,
+      "errors": [],
+      "error": null
+    }
+  ],
+  "final_attempt": 1,
+  "is_valid": true,
+  "web_search_count": 10,
+  "total_cost_usd": 1.065472
+}

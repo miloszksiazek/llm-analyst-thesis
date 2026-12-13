@@ -1,0 +1,42 @@
+I'm planning a batch of searches, capped at ten. I also noticed a few data issues to flag: MRK's P/E matches its last close exactly, which looks suspicious, the Dow universe lists Alphabet replacing Verizon on 2026-06-29 (which I can't verify), and HON has a spin-off to account for. I'm also counting the 30 tickers in the universe.
+
+I'm checking the remaining tickers in the 30-name universe and confirming the figures I noted, including NVDA's market cap against its price and the CPI and Treasury yields. Next I'll run the searches.
+
+
+
+---
+
+I'm going to read further into the first and third results to get more context on them.
+
+
+
+---
+
+The Dow and DIA figures line up, since DIA tracks roughly a hundredth of the index, so that checks out. Next I'm running four more searches on Nvidia's leadership situation, Salesforce, why Caterpillar sold off, UnitedHealth, the November CPI, and oil prices, which brings the total to ten.
+
+
+
+---
+
+I've run ten searches, so I'm stopping there and turning to forming a view. The macro picture is a Fed hike to 4.00-4.25% with two more signaled for 2027, inflation still above target, and a 10-year yield near 4.93%. Markets are uneasy over AI financing, and next week's main catalysts are the Micron and Oracle earnings.
+
+I'm weighing the week ahead for picks: short-term reversals often bounce after losing weeks, but with AI-driven risk-off, momentum could persist, so I'm leaning toward quality defensives like MCD, V, and PG with some oversold names, while Nike's low-expectation report on Thursday adds variance I'd rather avoid.
+
+I'm settling on MCD, V, PG, and IBM, with IBM chosen for its positive momentum and less direct exposure to AI capex financing, while I scored the candidates around zero.
+
+I'm going through the remaining scores one by one, giving Visa and IBM the next highest marks, then Walmart and Coca-Cola, and leaving the rest of the field near zero, with Home Depot and Amazon held back by rates and valuation.
+
+I'm going through the rest of the scores, with Goldman, Caterpillar, Salesforce, and Nvidia pulled lower by the AI unwind and their specific setbacks, while Coca-Cola, Coca-Cola's neighbors, and the defensives stay near zero or slightly positive.
+
+I'm tallying the remaining scores now: the negatives sum to about -22, which puts the total slightly below zero, so I'm easing a few of the more negative marks toward zero to bring the field closer to balance.
+
+I'm finishing the score tally: the remaining negatives bring the field close to balance, and I'm ranking the full list from MCD and V at the top down through the zero-scored names to the end.
+
+I'm finishing the ranking for the rest of the field: Amex, Microsoft, JPMorgan, Boeing, and Goldman each sit at -1, Chevron and Nike at -2, and Caterpillar, Salesforce, and Nvidia at the bottom with -3 each.
+
+Next I'm listing the sources I'll cite, along with the dates each one was published. I'm also noting a data issue with the MRK trailing P/E figure, which I'll need to verify before relying on it.
+
+I'm checking the data quality now: the MRK trailing P/E matches its last close exactly, which looks like a field error, and the Yahoo earnings dates still need verifying. The Treasury series are a bit stale, with the dollar index dated a week back, and the NVDA price history needs reconciling against the one-week change.
+
+Writing the JSON now.
+

@@ -1,0 +1,12 @@
+No web search is available, so I'll rely on the data package. I'm noticing a few data issues: MRK's P/E of 139.17 matches its last close exactly, which looks suspicious, and the 2y/10y yields are dated 12-10 rather than 12-11.
+
+I'm checking the macro picture next: rates are elevated with a steepening curve, the market is down on the week and month, and the selloff is concentrated in tech and cyclicals while defensives hold up. For a one-week pick I'm weighing short-term reversal in oversold, low-P/E names against momentum in defensives, since the cause of the selloff is unclear.
+
+I'm leaning toward GOOGL for its low P/E and the selloff, plus V and MCD as defensive names with steady relative strength, though I'm still weighing whether a beaten-down name like TRV could serve as a reversal pick.
+
+I'm settling on the final ranking, with V and MCD as the top defensive picks, GOOGL and TRV next, and PG fifth. For the bottom of the list I'm weighing negative momentum and event risk in NKE, CAT, CRM, BA, CVX, and UNH, while CSCO's sharp rally in a falling market makes me hold it near neutral.
+
+I'm going through the rest of the scores, with JPM and the other financials and large caps near neutral, and the weakest names at the bottom: CVX, NKE, CRM, and CAT.
+
+I'm settling the scoring so the list sums to roughly zero, moving AXP and MRK to a neutral score and keeping NVDA and JNJ slightly negative. Everything stays tied to the data package, with no outside sources.
+

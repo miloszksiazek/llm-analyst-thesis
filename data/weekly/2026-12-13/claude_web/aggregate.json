@@ -1,0 +1,320 @@
+{
+  "variant": "claude_web",
+  "run_date": "2026-12-13",
+  "as_of": "2026-12-11",
+  "package_sha256": "d6aa6ad1ada1cd9b1adbb0b7978aecde20a5a21346d559458f0925f1ede1ddb4",
+  "n_runs_requested": 3,
+  "n_valid_runs": 3,
+  "fallback_applied": false,
+  "fallback_rule": "keep_prev_portfolio",
+  "picks": [
+    "GOOGL",
+    "AMZN",
+    "MSFT",
+    "BA"
+  ],
+  "stocks": [
+    {
+      "ticker": "GOOGL",
+      "mean_rank": 5.0,
+      "mean_score": 2.3333,
+      "min_rank": 1,
+      "max_rank": 13,
+      "final_rank": 1
+    },
+    {
+      "ticker": "AMZN",
+      "mean_rank": 5.3333,
+      "mean_score": 1.6667,
+      "min_rank": 3,
+      "max_rank": 7,
+      "final_rank": 2
+    },
+    {
+      "ticker": "MSFT",
+      "mean_rank": 9.6667,
+      "mean_score": 1.3333,
+      "min_rank": 2,
+      "max_rank": 22,
+      "final_rank": 3
+    },
+    {
+      "ticker": "BA",
+      "mean_rank": 11.3333,
+      "mean_score": 1.0,
+      "min_rank": 3,
+      "max_rank": 24,
+      "final_rank": 4
+    },
+    {
+      "ticker": "V",
+      "mean_rank": 11.6667,
+      "mean_score": 1.0,
+      "min_rank": 2,
+      "max_rank": 18,
+      "final_rank": 5
+    },
+    {
+      "ticker": "DIS",
+      "mean_rank": 11.6667,
+      "mean_score": 0.6667,
+      "min_rank": 4,
+      "max_rank": 23,
+      "final_rank": 6
+    },
+    {
+      "ticker": "MCD",
+      "mean_rank": 12.0,
+      "mean_score": 0.6667,
+      "min_rank": 1,
+      "max_rank": 22,
+      "final_rank": 7
+    },
+    {
+      "ticker": "NVDA",
+      "mean_rank": 12.0,
+      "mean_score": 0.6667,
+      "min_rank": 2,
+      "max_rank": 30,
+      "final_rank": 8
+    },
+    {
+      "ticker": "AAPL",
+      "mean_rank": 13.0,
+      "mean_score": 0.0,
+      "min_rank": 11,
+      "max_rank": 16,
+      "final_rank": 9
+    },
+    {
+      "ticker": "HD",
+      "mean_rank": 13.0,
+      "mean_score": 0.0,
+      "min_rank": 10,
+      "max_rank": 15,
+      "final_rank": 10
+    },
+    {
+      "ticker": "GS",
+      "mean_rank": 13.6667,
+      "mean_score": 0.3333,
+      "min_rank": 8,
+      "max_rank": 25,
+      "final_rank": 11
+    },
+    {
+      "ticker": "AXP",
+      "mean_rank": 13.6667,
+      "mean_score": 0.0,
+      "min_rank": 9,
+      "max_rank": 21,
+      "final_rank": 12
+    },
+    {
+      "ticker": "CAT",
+      "mean_rank": 14.0,
+      "mean_score": 0.0,
+      "min_rank": 5,
+      "max_rank": 28,
+      "final_rank": 13
+    },
+    {
+      "ticker": "JPM",
+      "mean_rank": 14.0,
+      "mean_score": 0.0,
+      "min_rank": 7,
+      "max_rank": 23,
+      "final_rank": 14
+    },
+    {
+      "ticker": "UNH",
+      "mean_rank": 14.0,
+      "mean_score": 0.0,
+      "min_rank": 10,
+      "max_rank": 19,
+      "final_rank": 15
+    },
+    {
+      "ticker": "IBM",
+      "mean_rank": 15.3333,
+      "mean_score": 0.3333,
+      "min_rank": 4,
+      "max_rank": 26,
+      "final_rank": 16
+    },
+    {
+      "ticker": "TRV",
+      "mean_rank": 15.3333,
+      "mean_score": 0.0,
+      "min_rank": 14,
+      "max_rank": 18,
+      "final_rank": 17
+    },
+    {
+      "ticker": "HON",
+      "mean_rank": 15.6667,
+      "mean_score": -0.3333,
+      "min_rank": 12,
+      "max_rank": 19,
+      "final_rank": 18
+    },
+    {
+      "ticker": "MMM",
+      "mean_rank": 17.0,
+      "mean_score": 0.0,
+      "min_rank": 17,
+      "max_rank": 17,
+      "final_rank": 19
+    },
+    {
+      "ticker": "JNJ",
+      "mean_rank": 17.3333,
+      "mean_score": -0.3333,
+      "min_rank": 10,
+      "max_rank": 22,
+      "final_rank": 20
+    },
+    {
+      "ticker": "PG",
+      "mean_rank": 17.6667,
+      "mean_score": -0.3333,
+      "min_rank": 3,
+      "max_rank": 25,
+      "final_rank": 21
+    },
+    {
+      "ticker": "AMGN",
+      "mean_rank": 17.6667,
+      "mean_score": -0.6667,
+      "min_rank": 11,
+      "max_rank": 21,
+      "final_rank": 22
+    },
+    {
+      "ticker": "KO",
+      "mean_rank": 18.0,
+      "mean_score": -0.3333,
+      "min_rank": 6,
+      "max_rank": 24,
+      "final_rank": 23
+    },
+    {
+      "ticker": "SHW",
+      "mean_rank": 18.3333,
+      "mean_score": -0.3333,
+      "min_rank": 15,
+      "max_rank": 20,
+      "final_rank": 24
+    },
+    {
+      "ticker": "WMT",
+      "mean_rank": 19.3333,
+      "mean_score": -0.6667,
+      "min_rank": 5,
+      "max_rank": 27,
+      "final_rank": 25
+    },
+    {
+      "ticker": "MRK",
+      "mean_rank": 20.0,
+      "mean_score": -0.3333,
+      "min_rank": 18,
+      "max_rank": 23,
+      "final_rank": 26
+    },
+    {
+      "ticker": "CRM",
+      "mean_rank": 21.3333,
+      "mean_score": -1.3333,
+      "min_rank": 6,
+      "max_rank": 29,
+      "final_rank": 27
+    },
+    {
+      "ticker": "CSCO",
+      "mean_rank": 21.6667,
+      "mean_score": -1.0,
+      "min_rank": 9,
+      "max_rank": 29,
+      "final_rank": 28
+    },
+    {
+      "ticker": "NKE",
+      "mean_rank": 27.6667,
+      "mean_score": -2.0,
+      "min_rank": 27,
+      "max_rank": 28,
+      "final_rank": 29
+    },
+    {
+      "ticker": "CVX",
+      "mean_rank": 28.6667,
+      "mean_score": -2.6667,
+      "min_rank": 26,
+      "max_rank": 30,
+      "final_rank": 30
+    }
+  ],
+  "pairwise_spearman": [
+    {
+      "a": "run_1",
+      "b": "run_2",
+      "rho": -0.4638
+    },
+    {
+      "a": "run_1",
+      "b": "run_3",
+      "rho": -0.1479
+    },
+    {
+      "a": "run_2",
+      "b": "run_3",
+      "rho": 0.7188
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "run_1",
+      "is_valid": true,
+      "picks": [
+        "MCD",
+        "V",
+        "PG",
+        "IBM"
+      ],
+      "errors": [],
+      "cost_usd": 0.7679159999999999,
+      "input_tokens": 118259,
+      "output_tokens": 9744
+    },
+    {
+      "run_id": "run_2",
+      "is_valid": true,
+      "picks": [
+        "GOOGL",
+        "MSFT",
+        "AMZN",
+        "NVDA"
+      ],
+      "errors": [],
+      "cost_usd": 1.065472,
+      "input_tokens": 190163,
+      "output_tokens": 10241
+    },
+    {
+      "run_id": "run_3",
+      "is_valid": true,
+      "picks": [
+        "GOOGL",
+        "NVDA",
+        "BA",
+        "DIS"
+      ],
+      "errors": [],
+      "cost_usd": 1.1806800000000002,
+      "input_tokens": 210970,
+      "output_tokens": 11840
+    }
+  ],
+  "total_cost_usd": 3.014068
+}
