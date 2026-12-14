@@ -1,0 +1,153 @@
+{
+  "strategy": "claude_noweb",
+  "run_dir": "2026-12-13",
+  "submitted_at": "2026-12-14T15:06:10+00:00",
+  "picks": [
+    "MCD",
+    "V",
+    "PG",
+    "IBM"
+  ],
+  "status": "ok",
+  "live": true,
+  "equity_before": 96525.08,
+  "positions_before": {
+    "AMGN": 24365.45152,
+    "MCD": 24971.373986,
+    "PG": 24408.716811,
+    "TRV": 22779.506748
+  },
+  "orders_planned": [
+    {
+      "symbol": "AMGN",
+      "side": "sell",
+      "notional": 24365.45,
+      "reason": "liquidate"
+    },
+    {
+      "symbol": "TRV",
+      "side": "sell",
+      "notional": 22779.51,
+      "reason": "liquidate"
+    },
+    {
+      "symbol": "MCD",
+      "side": "sell",
+      "notional": 840.1,
+      "reason": "trim"
+    },
+    {
+      "symbol": "V",
+      "side": "buy",
+      "notional": 24131.27,
+      "reason": "new"
+    },
+    {
+      "symbol": "PG",
+      "side": "sell",
+      "notional": 277.45,
+      "reason": "trim"
+    },
+    {
+      "symbol": "IBM",
+      "side": "buy",
+      "notional": 24131.27,
+      "reason": "new"
+    }
+  ],
+  "orders_submitted": [
+    {
+      "symbol": "AMGN",
+      "side": "sell",
+      "notional": 24365.45,
+      "reason": "liquidate",
+      "id": "d82f5238-34cb-4325-b046-bade9f3df37e",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "TRV",
+      "side": "sell",
+      "notional": 22779.51,
+      "reason": "liquidate",
+      "id": "48f431b8-bd72-4d9b-b616-8d44c5ff3a4e",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "MCD",
+      "side": "sell",
+      "notional": 840.1,
+      "reason": "trim",
+      "id": "8a57f368-235c-4b85-a83a-6ff4d6226e17",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "V",
+      "side": "buy",
+      "notional": 24131.27,
+      "reason": "new",
+      "id": "82e3df3c-3abb-49a1-b19b-4b122950d3ed",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "PG",
+      "side": "sell",
+      "notional": 277.45,
+      "reason": "trim",
+      "id": "aa036b08-efec-49b7-97ce-370770bcb0fb",
+      "status": "OrderStatus.PENDING_NEW"
+    },
+    {
+      "symbol": "IBM",
+      "side": "buy",
+      "notional": 24131.27,
+      "reason": "new",
+      "id": "35a51874-d4ac-4e94-9b00-0b9a890a01e7",
+      "status": "OrderStatus.PENDING_NEW"
+    }
+  ],
+  "fills": [
+    {
+      "id": "d82f5238-34cb-4325-b046-bade9f3df37e",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 51.63047025,
+      "filled_avg_price": 471.51,
+      "filled_at": "2026-12-14T15:06:14.079119+00:00"
+    },
+    {
+      "id": "48f431b8-bd72-4d9b-b616-8d44c5ff3a4e",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 60.396661271,
+      "filled_avg_price": 376.98,
+      "filled_at": "2026-12-14T15:06:12.878788+00:00"
+    },
+    {
+      "id": "8a57f368-235c-4b85-a83a-6ff4d6226e17",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 2.918600611,
+      "filled_avg_price": 287.84,
+      "filled_at": "2026-12-14T15:06:12.816229+00:00"
+    },
+    {
+      "id": "82e3df3c-3abb-49a1-b19b-4b122950d3ed",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 56.028000928,
+      "filled_avg_price": 430.7,
+      "filled_at": "2026-12-14T15:06:13.527269+00:00"
+    },
+    {
+      "id": "aa036b08-efec-49b7-97ce-370770bcb0fb",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 1.604629104,
+      "filled_avg_price": 172.906,
+      "filled_at": "2026-12-14T15:06:11.837269+00:00"
+    },
+    {
+      "id": "35a51874-d4ac-4e94-9b00-0b9a890a01e7",
+      "status": "OrderStatus.FILLED",
+      "filled_qty": 88.073506332,
+      "filled_avg_price": 273.99,
+      "filled_at": "2026-12-14T15:06:12.986338+00:00"
+    }
+  ],
+  "pending": false
+}
