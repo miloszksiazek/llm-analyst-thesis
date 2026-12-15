@@ -201,6 +201,14 @@ def _check_dividend_yield(stocks: list[dict]) -> list[str]:
 
 
 def _check_pe(stocks: list[dict]) -> list[str]:
+    """Null out non-positive P/Es and P/Es that collapse onto the price.
+
+    Yahoo computes `trailingPE` as `price / trailingEps`. When trailingEps is
+    around 1.0 (e.g. MRK during its 2026 earnings trough) the quotient rounds
+    to the same 2 dp as `last_close` — mathematically consistent but
+    uninformative as a valuation signal, and indistinguishable from a bad
+    field mapping. Null such values and surface a warning.
+    """
     notes: list[str] = []
     for s in stocks:
         pe = s.get("pe_trailing")
@@ -208,6 +216,14 @@ def _check_pe(stocks: list[dict]) -> list[str]:
             continue
         if pe <= 0:
             notes.append(f"{s['ticker']}: pe_trailing {pe} ≤ 0 – value nulled.")
+            s["pe_trailing"] = None
+            continue
+        lc = s.get("last_close")
+        if lc is not None and abs(pe - lc) < 0.01:
+            notes.append(
+                f"{s['ticker']}: pe_trailing {pe} equals last_close {lc} "
+                f"(Yahoo trailingEps ≈ 1) – value nulled."
+            )
             s["pe_trailing"] = None
     return notes
 

@@ -54,6 +54,37 @@ def test_pe_negative_nulled_and_noted():
     assert notes and "X" in notes[0]
 
 
+def test_pe_equal_to_price_nulled_and_noted():
+    stocks = [{"ticker": "MRK", "pe_trailing": 144.56, "last_close": 144.56}]
+    notes = _check_pe(stocks)
+    assert stocks[0]["pe_trailing"] is None
+    assert notes and "MRK" in notes[0] and "equals last_close" in notes[0]
+
+
+def test_pe_near_price_within_tolerance_nulled():
+    # Differs by 0.009 — below the 0.01 tolerance.
+    stocks = [{"ticker": "X", "pe_trailing": 139.17, "last_close": 139.179}]
+    notes = _check_pe(stocks)
+    assert stocks[0]["pe_trailing"] is None
+    assert notes and "X" in notes[0]
+
+
+def test_pe_outside_tolerance_retained():
+    # Differs by 0.02 — above the 0.01 tolerance; keep as-is.
+    stocks = [{"ticker": "X", "pe_trailing": 139.19, "last_close": 139.17}]
+    notes = _check_pe(stocks)
+    assert stocks[0]["pe_trailing"] == 139.19
+    assert notes == []
+
+
+def test_pe_null_price_does_not_trigger_equality_rule():
+    # last_close is None — equality check must not misfire.
+    stocks = [{"ticker": "X", "pe_trailing": 17.4, "last_close": None}]
+    notes = _check_pe(stocks)
+    assert stocks[0]["pe_trailing"] == 17.4
+    assert notes == []
+
+
 def test_implied_shares_drift_skipped_without_prev(tmp_path):
     _check_implied_shares_drift(
         [{"ticker": "X", "last_close": 100.0, "market_cap": 1_000_000}],
