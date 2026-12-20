@@ -1,0 +1,38 @@
+I have a web search tool, so I'll plan a small batch of searches, capped at 10. Today is December 20, 2026, so I'm going to start by looking for macro and market news.
+
+
+
+---
+
+The article's date and the Fed hike in December don't quite line up with the 4.25 upper bound in the package, though that could still be consistent. I'll read further into the Investing.com piece and the Fed release.
+
+
+
+---
+
+I'm going back to look at Nike and the Fed in more depth, plus the Nvidia export control angle. I also want to confirm Disney is on the list and check when Nike's Q2 FY27 results came out, so I'm pulling more detail from the Fed and Nike results along with Nvidia.
+
+
+
+---
+
+I'm noting that Nike reported its Q2 FY27 results around December 17 or 18 and the stock fell about 7% over the week, though the $31.75 price looks off to me against that EPS. I'll run a few more searches on Nike's reaction, this week's PCE and GDP data, Boeing, Home Depot, Cisco, and oil prices, with four searches left.
+
+
+
+---
+
+I've run ten searches, and now I'm building the ranking. This holiday-shortened week has an early close on Christmas Eve and a market closure on Christmas Day, with PCE and Q3 GDP coming out midweek. Rising oil after the tanker attacks makes CVX look favored, though the Fed's hiking and a 4.99% 10-year yield weigh on the picture, and I'm weighing a possible Santa rally against a tech rebound. For a one-week horizon, I'm torn between short-term reversal and momentum, so the evidence is mixed.
+
+I'm settling on a provisional ranking: NVDA, GOOGL, and CVX at the top, then MSFT and AMZN, with the financials and a handful of others near neutral. I'm leaving CSCO and CRM around zero given the reversal risk and the weak momentum.
+
+I'm sorting the scores into a final order: NVDA, GOOGL, and CVX lead, followed by MSFT, AMZN, and the financials, with the rest ranked down through the weaker names. The total comes out to zero, so I'm settling the ranking at that.
+
+I'm working through the rest of the ranking, with the bottom names getting their negative scores, and I'm noting that NVDA still carries export-control risk from the Investing.com piece. Then I'm turning to the sources, where the first is an Investing.com week-ahead preview and the second is CNBC's live Fed coverage from early December.
+
+I'm going through the sources now, checking a Seeking Alpha piece on the Fed decision and the market pricing of two hikes, along with Nvidia's near-12% surge and Nike's slide on China weakness and analyst cuts. I'm also looking at the Boeing 777X setback and the Rigzone report on oil's biggest weekly gain.
+
+I'm going through the remaining sources now, noting that Brent rose about 6.2% on the tanker attacks, and checking a Salesforce item from early December. I'm also weighing a Cisco rotation story from finexus against the Plus500 week outlook, which flags the early close on the 24th, the closure on the 25th, and the Q3 GDP release. A few data points look off too, like the missing Honeywell market cap and the Merck P/E, plus a Nvidia close that doesn't match the reported figure.
+
+I'm checking the remaining figures against the sources: the Nvidia close lines up with the reported weekly gain, and the Cisco and Nike prices look consistent with their articles. I also want to confirm the Nike dividend yield and the Amazon P/E, which looks low but plausible.
+

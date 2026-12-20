@@ -1,0 +1,10 @@
+No web search is available, so I'll have to rely on the data package alone. The earnings entries are empty, which is odd since Nike usually reports in mid-to-late December, and the stock fell 7% this week, so it may already have reported. I also want to check the universe date against the index changes I remember, since the dates and replacements in the data may not line up.
+
+I'm checking the macro backdrop next: inflation is running hot at 3.7%, the 10-year sits near 5%, and the Fed is at 4.25%. Christmas week is holiday-shortened with thin volume, and since short-term reversal and year-end tax-loss selling both point toward beaten-down names, I'm leaning toward oversold, low-valuation stocks like CRM, keeping NKE at a moderate weight given the uncertainty around its earnings.
+
+I'm narrowing the picks: CRM, MSFT, GOOGL, and JPM get the strongest scores, with JPM favored given its weak month and rate-sensitive tailwind. Then I'm working through a centered score for the rest of the universe, with NKE, HD, JNJ, AMZN, UNH, GS, and MRK at moderate positive values and SHW near zero.
+
+I'm tallying the remaining scores around zero, checking that the positives and negatives balance out after a few adjustments. Once the sum comes to zero, I'm ranking the top picks: CRM and MSFT at 3, then GOOGL and JPM at 2.
+
+Next I'm finishing the ranking: HD, AMZN, GS, and JNJ come next at 1, then a run of zeros through MRK, UNH, and the middle names, and the list tails off into negatives with AAPL at -1 and CSCO at -3 at the bottom.
+

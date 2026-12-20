@@ -1,0 +1,413 @@
+{
+  "queries": [
+    {
+      "tool_use_id": "srvtoolu_01KpB6ksutjgQ2QyqKpi6L9M",
+      "query": "10-year Treasury yield 5% December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01PCGZoccCakMgGWvGYTsrQR",
+      "query": "Nike earnings December 2026 shares"
+    },
+    {
+      "tool_use_id": "srvtoolu_01DVsqqe3krBuvmDWTNLLEcY",
+      "query": "Nvidia stock December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01TENojiQ3z3yikDYpyRMyXd",
+      "query": "Caterpillar stock December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01XY5mj4eVPB3u6MsWdy7kKV",
+      "query": "Fed December 2026 FOMC decision rates"
+    },
+    {
+      "tool_use_id": "srvtoolu_01KqeQDAsMxchCw7pugF67Da",
+      "query": "Salesforce stock falls December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_017JjEpptdV9hs9FBRuL5Bt6",
+      "query": "Cisco stock rally December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01FNP8Y5MwwfgHX9hfQvz7MD",
+      "query": "stock market week ahead December 21 2026"
+    }
+  ],
+  "retrieved": [
+    {
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield/news/605965",
+      "title": "US 10-Year Treasury Yield Climbs Back to 5%",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://www.babypips.com/analysis/headline-10-year-treasury-yield-5-why-matters-2026-12-02",
+      "title": "10-Year Treasury Yield Breached 5%: Why This Matters - Babypips.com",
+      "page_age": "18 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/amp/2026/12/01/treasury-yields-bonds-fed.html",
+      "title": "10-year Treasury yield moves back above 5%",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://www.mpamag.com/us/mortgage-industry/industry-trends/10-year-treasury-yield-pushes-back-above-5/599484",
+      "title": "10-year Treasury yield pushes back above 5%",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://247wallst.com/investing/2026/12/02/the-10-year-treasury-yield-is-back-above-5-and-thats-a-warning-sign-for-stocks/?.tsrc=rss",
+      "title": "The 10-Year Treasury Yield Is Back Above 5%, and That's a Warning Sign for Stocks - 24/7 Wall St.",
+      "page_age": "17 days ago"
+    },
+    {
+      "url": "https://gsmglobalnews.com/article/d20261202-gap0257-yields1.html",
+      "title": "10-Year Treasury Yield Breaks Above 5% as Markets Bet on a December Fed Hike; Dollar Nears 21-Month High",
+      "page_age": "18 days ago"
+    },
+    {
+      "url": "https://www.forecasts.org/10yrT.htm",
+      "title": "10-Year Treasury Yield Forecast",
+      "page_age": "18 days ago"
+    },
+    {
+      "url": "https://usabusinesstimes.com/the-10-year-treasury-yield-closed-above-5-on-27-days-in-2026-after-zero-such-closes-since-2008/",
+      "title": "The 10-Year Treasury Yield Closed Above 5% on 27 Days in 2026 — After Zero Such Closes Since 2008",
+      "page_age": "19 days ago"
+    },
+    {
+      "url": "https://tldrdailynews.com/news/business/economy/10-year-treasury-yield-climbs-above-5percent-as-strong-labor-data-fuels-fed-hike-expectations-q9k6qwtnqr",
+      "title": "10-Year Treasury Yield Climbs Above 5% as Strong Labor Data Fuels Fed Hike Expectations",
+      "page_age": "18 days ago"
+    },
+    {
+      "url": "https://www.foreignpolicyjournal.com/2026/12/17/with-10-year-treasury-yield-brushing-5-ubs-makes-the-case-that-bonds-have-already-absorbed-the-worst/",
+      "title": "With 10-Year Treasury Yield Brushing 5%, UBS Makes The Case That Bonds Have Already Absorbed The Worst",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000222/q2fy27exhibit991er.htm",
+      "title": "NIKE, Inc. - Form 8-K - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000076/q4fy26exhibit991er.htm",
+      "title": "NIKE, Inc. - Form 8-K - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000193/nke-20260831.htm",
+      "title": "NIKE, Inc. - Form 10-Q - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000130817926000376/nke015577-ars.pdf",
+      "title": "NIKE, Inc. - Form ARS - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000037/nke-20260228.htm",
+      "title": "NIKE, Inc. - Form 10-Q - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64236192/nike-earnings-are-imminent-these-most-accurate-analysts-revise-forecasts-ahead-of-earnings-call-3",
+      "title": "Nike Earnings Are Imminent; These Most Accurate Analysts Revise Forecasts Ahead Of Earnings Call - Nike ( - Benzinga",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-beats-q2-earnings-212502293.html",
+      "title": "Nike (NKE) Beats Q2 Earnings Estimates",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.zacks.com/stock/news/3047338/nike-nke-beats-q2-earnings-estimates",
+      "title": "Nike (NKE) Beats Q2 Earnings Estimates - December 17, 2026 - Zacks.com",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.investing.com/equities/nike-earnings",
+      "title": "Nike (NKE) Earnings Date & Report - Investing.com",
+      "page_age": "79 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-down-2026-buy-174001878.html",
+      "title": "Nvidia Stock Is Down for 2026. Is It a Buy Heading Into 2027?",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-4-2026/",
+      "title": "Nvidia Stock (NVDA) Falls 0.8% to $150.57 (Dec 3)",
+      "page_age": "16 days ago"
+    },
+    {
+      "url": "https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx",
+      "title": "NVIDIA Corporation - Stock Quote & Chart",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/quote/NVDA/history/",
+      "title": "NVIDIA Corporation (NVDA) Stock Historical Prices & Data - Yahoo Finance",
+      "page_age": "33 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-falls-2-stock-hits-new-2026-low-as-headwinds-mount-162034358.html",
+      "title": "Nvidia stock sinks further, erases 50% of its market cap value since October peak",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://www.fool.com/investing/2026/12/11/nvidia-stock-is-down-for-2026-is-it-a-buy-heading-into-2027/",
+      "title": "Nvidia Stock Is Down for 2026. Is It a Buy Heading Into 2027?",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://stockanalysis.com/stocks/nvda/history/",
+      "title": "NVIDIA (NVDA) Stock Price History 1999-2026",
+      "page_age": "41 days ago"
+    },
+    {
+      "url": "https://morfit.com/stocks/nvda/",
+      "title": "NVIDIA Corporation (NVDA) stock price, chart and numbers",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://primexbt.com/market-research/nvda-stock-forecast/",
+      "title": "Nvidia (NVDA) Stock Forecast 2026, 2027 & 2030",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://www.economies.com/investing/stocks/is-nvidia-stock-a-good-buy-after-its-12-jump-dec-2026-233",
+      "title": "Is Nvidia Stock a Good Buy After Its 12% Jump? (Dec 2026)",
+      "page_age": null
+    },
+    {
+      "url": "https://stockanalysis.com/stocks/cat/",
+      "title": "Caterpillar (CAT) Stock Price, Chart & News",
+      "page_age": "48 days ago"
+    },
+    {
+      "url": "https://stockanalysis.com/stocks/cat/history/",
+      "title": "Caterpillar (CAT) Stock Price History 1968-2026",
+      "page_age": "130 days ago"
+    },
+    {
+      "url": "https://www.macrotrends.net/stocks/charts/CAT/caterpillar/stock-price-history",
+      "title": "Caterpillar - 10 Year Stock Price History",
+      "page_age": null
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/16/caterpillar-stock-barclays-upgrade.html",
+      "title": "Barclays upgrades Caterpillar stock to overweight",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://www.trefis.com/stock/cat/articles/633765/caterpillar-stock-falls-6-on-an-ai-pause-its-power-line-is-17-of-sales/2026-12-11",
+      "title": "Caterpillar Stock Falls Nearly 8% On An AI Pause. Its Power Line Is Nearly 17% Of Sales.",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://247wallst.com/investing/2026/12/11/caterpillar-stock-plunges-8-as-an-ai-data-center-hits-pause/",
+      "title": "Caterpillar Stock Plunges 8% as an AI Data Center Hits Pause - 24/7 Wall St.",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://www.marketbeat.com/stocks/NYSE/CAT/forecast/",
+      "title": "Caterpillar (CAT) Stock Forecast and Price Target 2026 $CAT",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://longforecast.com/cat-stock",
+      "title": "CATERPILLAR STOCK PRICE PREDICTION 2026, 2027, 2028-2030 - Long Forecast",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.tikr.com/blog/caterpillar-stock-is-trading-near-highs-how-power-demand-and-tariffs-are-shaping-2026",
+      "title": "Caterpillar Stock Is Trading Near Highs: How Power Demand and Tariffs Are Shaping 2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/09/feds-interest-rate-decision-december-9-2026",
+      "title": "Fed’s Interest Rate Decision: December 9, 2026 - dshort - Advisor Perspectives",
+      "page_age": null
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+      "title": "Fed interest rate decision December 2026: Live updates",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://verifiedinvesting.com/blogs/us-economic-metrics/fomc-decision-december-2026",
+      "title": "FOMC December 2026: Fed Hikes to 4.00%–4.25%, Core PCE at 3.3%",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://stablecoininsider.org/fed-rate-decision-december-2026/",
+      "title": "Fed Rate Decision December 2026: Rates Rise to 4%-4.25%, Prime Hits 7.25%",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://maseconomics.com/fed-interest-rate-decision-december-2026/",
+      "title": "Fed Interest Rate Decision December 2026: Fed Raises Rates to 4.25%",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://trustampersand.com/fed-rate-hike-december-2026-business-cash-cds/",
+      "title": "Fed Raises Rates to 4.00%–4.25% in December 2026: What It Means for Business Cash and CDs - Ampersand",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://journalarta.com/en/2026/12/10/fomc-december-2026-fed-rate-hike-dot-plot/",
+      "title": "FOMC December 2026: Fed Hikes Rates, 2 More in 2027",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://dca-calculator.com/en/guides/fomc-december-2026-results",
+      "title": "Fed Dec 2026: 4.00–4.25% Rate, 2027 Dot Plot at 4.6%",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://fedgazette.com/articles/fomc-statement-december-2026/",
+      "title": "FOMC Statement, December 2026: Rate Decision and Vote",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://www.bydfi.com/market-intelligence/article/fed-december-2026-rate-hike-decision-2027-interest-rate-outlook-1-2460",
+      "title": "Fed Rate Decision: December 2026 Hike and 2027 Outlook",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/article/salesforce-stock-falls-sharply-after-q4-revenue-profit-guidance-miss-estimates-211629593.html",
+      "title": "Salesforce stock falls sharply after Q4 revenue, profit guidance miss estimates",
+      "page_age": "17 days ago"
+    },
+    {
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64009251/why-is-salesforce-stock-falling-on-wednesday-2",
+      "title": "Why Is Salesforce Stock Falling on Wednesday? (UPDATED) - Salesforce (NYSE:CRM) - Benzinga",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://www.fool.com/investing/2026/12/03/why-salesforce-stock-fell-today/",
+      "title": "Why Salesforce Stock Fell Today",
+      "page_age": "16 days ago"
+    },
+    {
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/salesforce-gives-outlook-that-misses-estimates-fueling-malaise",
+      "title": "Salesforce Falls After Failing to Calm Fears Over AI, Deals - Bloomberg",
+      "page_age": "16 days ago"
+    },
+    {
+      "url": "https://invezz.com/news/2026/12/16/salesforce-stock-falls-as-keybanc-downgrade-highlights-ai-spending-risks/",
+      "title": "Salesforce stock falls as KeyBanc downgrade highlights AI spending risks",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://www.truthsayer.com/insights/why-salesforce-stock-fell-after-earnings-dec-2026",
+      "title": "Why Did Salesforce Stock Fall After Earnings? What the December 2026 Numbers Say",
+      "page_age": "13 days ago"
+    },
+    {
+      "url": "https://finscans.com/news/2026/12/04/salesforce-shares-slide-104-as-investigation-follows-weak",
+      "title": "Salesforce Shares Slide 10.4% as Investigation Follows Weak Q4 Guidance — FinScans",
+      "page_age": "16 days ago"
+    },
+    {
+      "url": "https://moneycheck.com/salesforce-crm-stock-falls-after-keybanc-warns-ai-could-cut-software-budgets/",
+      "title": "Salesforce (CRM) Stock Falls After KeyBanc Warns AI Could Cut Software Budgets - MoneyCheck",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://rocketnews.com/2026/12/salesforce-stock-sinks-10-on-weak-earnings-and-revenue-forecast-3/",
+      "title": "Salesforce stock sinks 10% on weak earnings and revenue forecast - RocketNews",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://www.fxleaders.com/news/2026/12/08/cisco-capital-targets-ai-era-cybersecurity-as-csco-stock-eyes-130-record-high/",
+      "title": "Cisco Capital Targets AI-Era Cybersecurity as CSCO Stock Eyes $130 Record High - Forex News by FX Leaders",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://kalkine.com/news/technology/cisco-systems-nasdaq-csco-surges-to-11982-on-post-quantum-security-demand-and-supreme-court-legal-win-breakout-toward-125-or-overbought-pullback",
+      "title": "Cisco Systems (NASDAQ: CSCO) Surges to $119.82 on Post-Quantum Security Demand and Supreme Court Legal Win: Breakout Toward $125 or Overbought Pullback?",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://www.fxleaders.com/news/2026/12/08/cisco-capital-targets-ai-era-cybersecurity-as-csco-stock-aims-the-130-record-high/",
+      "title": "Cisco Capital Targets AI-Era Cybersecurity as CSCO Stock Aims the $130 Record High - Forex News by FX Leaders",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://kalkine.com/news/technology/on-a-day-when-chipmakers-grabbed-the-spotlight-cisco-systems-nasdaqcsco-quietly-climbed-toward-its-peak",
+      "title": "On a Day When Chipmakers Grabbed the Spotlight, Cisco Systems (NASDAQ:CSCO) Quietly Climbed Toward Its Peak",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/earnings/139823/html",
+      "title": "Cisco Shares Surge to Year‑High as AI‑Hardware Rotation Fuels Cybersecurity Rally",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.marketbeat.com/instant-alerts/price-cisco-systems-nasdaq-csco-stock-jumps-46-heres-what-happened-2026-12-18/",
+      "title": "Cisco Systems (NASDAQ:CSCO) Stock Jumps 4.6% - Here's What Happened",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://tickeron.com/blogs/cisco-systems-csco-stock-the-24-4-rally-in-30-days-and-what-i-m-watching-next-64429/",
+      "title": "Cisco Systems (CSCO) Stock: The +24.4% Rally in 30 Days and What I'm Watching Next",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262334703-cisco-jumps-7-5-percent-nsa-encryption-warning-csco-112-23-resistance-december-4-2026-tradingkey",
+      "title": "Cisco Jumps 7.5% as the NSA's Encryption Warning Lifts Network Stocks, but $112.23 Caps CSCO",
+      "page_age": "16 days ago"
+    },
+    {
+      "url": "https://www.tradingkey.com/news/market-movers/262354698-market-movers-csco-20261218",
+      "title": "Cisco Systems Inc Stock (CSCO) Moved Up by 4.58% on Dec 18: Drivers Behind the Movement",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.investing.com/news/stock-market-news/investingcoms-stocks-to-watch-in-the-week-ahead-december-2125-2026-5097170",
+      "title": "Investing.com’s stocks to watch in the week ahead: December 21–25, 2026 By Investing.com",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://us.plus500.com/en/forecasts/stock-market-next-week-weekly-outlook-forecast",
+      "title": "Stock Market Next Week - Weekly Outlook & Forecast",
+      "page_age": null
+    },
+    {
+      "url": "https://ph.investing.com/news/stock-market-news/investingcoms-stocks-to-watch-in-the-week-ahead-december-2125-2026-2762614",
+      "title": "Investing.com’s stocks to watch in the week ahead: December 21–25, 2026 By Investing.com",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://www.mql5.com/en/blogs/post/785395",
+      "title": "Weekly Market Outlook: Gold, Bitcoin & Nasdaq — Week of December 21, 2026 - Analytics & Forecasts - 19 December 2026 - Traders' Blogs",
+      "page_age": null
+    },
+    {
+      "url": "https://openoutcrytrade.substack.com/p/weekly-market-wrap-up-and-look-ahead-034",
+      "title": "Weekly Market Wrap-Up and Look Ahead - by Open Outcry Trade",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://tradingeconomics.com/articles/12182026183700.htm",
+      "title": "Week Ahead - Dec 21st",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://jorgai.com/blog/stock-market-week-december-21-2026",
+      "title": "Stock Market Week of December 21, 2026: Calendar, History",
+      "page_age": "24 days ago"
+    },
+    {
+      "url": "https://www.marketalleys.com/post/marketalleys-week-ahead-2026-12-21",
+      "title": "Week Ahead: Week of December 21, 2026",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://vanderbiltreport.com/week-ahead-december-21-27-2026/",
+      "title": "The Week Ahead: Dec. 21–27, 2026 — PCE, Q3 GDP, Christmas Hours, FDA",
+      "page_age": "0 days ago"
+    }
+  ]
+}

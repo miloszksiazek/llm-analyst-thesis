@@ -1,0 +1,36 @@
+I'm going to run a batch of web searches on the market week ahead, the Fed's December decision, and several individual stocks and earnings reports.
+
+Next I'm adding searches for Caterpillar's stock and the 10-year Treasury yield in December 2026.
+
+
+
+---
+
+I'm thinking Nike's earnings reaction may have come out around December 17 or 18, since the stock fell about 7% that week. I also want the investing.com week-ahead piece, which mentions Disney and Nvidia, so I'll run two more searches on Nike's quarterly results and the Friday market moves, and pull more of that article.
+
+Checking the last bit of the earlier thought: it was looking for more of the investing.com article. So I'm pulling up the rest of that piece first.
+
+
+
+---
+
+I've used up my search budget, so I'll work with the eight searches I already have. The sources so far are an Investing.com week-ahead piece for Dec 21-25, a Plus500 preview covering the holiday closure and GDP, two write-ups of the December 9 Fed decision from CNBC and Advisor Perspectives, and Nike's 8-K for Q2 FY27 with its EPS figures.
+
+I'm going through the remaining sources now: Cisco's climb toward $125, the Salesforce guidance miss and the discounting report, the 10-year yield moving above 5%, and the Barclays upgrade on Caterpillar. I'm also noting that the Nasdaq 100 blog may not be worth keeping, and I'm working through the macro picture: the Fed hike, CPI, the yield curve, and the holiday-shortened week.
+
+I'm going through the stock list now: NVDA rebounding about 10.7% on the week despite being down sharply over the quarter, with a P/E near 14.8 and export-curb headline risk to watch. I'm weighing Cisco next, which has run up about 11% this week and 35% over the month, so it looks stretched and open to a short-term pullback. Then Google, Microsoft, and Amazon, which all look reasonably priced and rebounding, and Caterpillar, which rose about 7.8% this week after the Barclays upgrade.
+
+I'm scoring the remaining names: Goldman Sachs gets a +2 for its low P/E and the steepening curve, and JPMorgan a +1 for its cheap valuation despite a weak quarter. Amex and Travelers stay at zero. Salesforce drops to -2 on its guidance miss and discounting news, Nike to -3 on its post-earnings slide, Boeing to -1, and Home Depot to -2 given the rate headwind on housing.
+
+Now I'm scoring the rest of the list: Walmart gets a -2 for its rich P/E of 44 and defensive positioning in a risk-on tape. Most of the staples, healthcare, and industrials sit at zero, with Coca-Cola, Johnson & Johnson, and Merck at -1 and Disney at +1. Apple gets a -1 after its weak month, and Chevron stays at zero.
+
+I'm tallying the scores now: Google, Nvidia, Microsoft, Amazon, Caterpillar, and Goldman come to positive totals, with Cisco and JPMorgan just above zero, for 15 points in all. Twelve names sit at zero. The negatives are Nike at -3, Salesforce, Home Depot, Sherwin-Williams, and Walmart at -2 each, and Boeing, Coca-Cola, J&J, Merck, and Apple at -1, which adds up to -14.
+
+I'm settling the scores so the total comes out to zero: making IBM a -1 because it's up about 21% this month at a P/E near 23.6, which looks due for a pullback. With that the tally balances across eight positive, eleven zero, and eleven negative names. For the picks I'm weighing whether to go with GOOGL, NVDA, MSFT, and AMZN, which leans heavily on tech, or to spread into CAT and GS for diversification, and I'm leaning toward the tech names given the Nasdaq's momentum.
+
+Now I'm settling the final ranking: GOOGL first, then NVDA, MSFT, CAT, AMZN, and GS, with the rest of the list sorted down through the zero-score names to WMT at -2.
+
+I'm finishing the data-quality pass now: a few fields are missing or null, the earnings calendar is empty, and the macro series is a few days old. I'm also checking the universe date and a couple of valuation figures, like NVDA's P/E, to make sure they hold up.
+
+Next I'm checking the Nike figures: the 8-K covers the quarter ended Nov 30, but its date is unclear, so I won't tie it to a stock reaction and will just cite the -7% weekly move. Then I'll write the JSON concisely, keeping each rationale to 40 words or fewer.
+

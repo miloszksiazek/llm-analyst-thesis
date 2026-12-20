@@ -1,0 +1,419 @@
+{
+  "run_date": "2026-12-20",
+  "as_of": "2026-12-18",
+  "macro_view": {
+    "summary": "Per PKG, inflation is sticky: November CPI is 3.7% y/y and the Fed funds upper bound is 4.25%, a thin real policy rate. The 2-year yield (4.81%) sits well above the funds rate, so markets appear to price no easing or possible hikes. The 10-year near 5% and a firm dollar (broad index 125) weigh on long-duration and defensive bond-proxy equities. DIA is down 4.7% over the quarter but rose 1.0% last week, led by a rebound in beaten-down mega-cap tech and cyclicals. The coming week is holiday-shortened around Christmas, with thin liquidity and usually mild seasonal support. I tilt toward cheap, oversold large caps that have started to rebound, and against recent parabolic winners and expensive staples. No web search was available, so this view relies only on PKG.",
+    "main_themes": [
+      "fed_and_rates",
+      "inflation",
+      "market_sentiment"
+    ],
+    "favoured_sectors": [
+      "Communication Services",
+      "Information Technology (oversold mega-caps)",
+      "Financials"
+    ],
+    "disfavoured_sectors": [
+      "Consumer Staples",
+      "Health Care (pharma)"
+    ],
+    "source_ids": [
+      "PKG"
+    ]
+  },
+  "stocks": [
+    {
+      "ticker": "GOOGL",
+      "score": 3,
+      "rank": 1,
+      "rationale": "Down 20% over the quarter, but P/E is only 14.75 and the stock rebounded 5.1% last week. Cheap quality with turning momentum suits a seasonally supportive week.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "score": 3,
+      "rank": 2,
+      "rationale": "Fell 38% over the quarter, leaving a 14.8 trailing P/E. A 10.7% bounce last week signals capitulation may be over. High beta into a seasonally positive week.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "score": 2,
+      "rank": 3,
+      "rationale": "Down 11% over the month at a 23.6 P/E, now rebounding (+2.8% last week). Oversold quality mega-cap with room to recover.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "GS",
+      "score": 2,
+      "rank": 4,
+      "rationale": "Cheap at an 11.8 P/E after a 14% quarterly drop. Up 3.8% last week, and the positive yield curve supports financials.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "score": 2,
+      "rank": 5,
+      "rationale": "Strong 4.8% weekly gain at a moderate 21.4 P/E. Benefits from the broad tech rebound.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "score": 1,
+      "rank": 6,
+      "rationale": "Down 13.6% over the quarter at a 12.6 P/E. A positive curve aids net interest income, with modest rebound potential.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AXP",
+      "score": 1,
+      "rank": 7,
+      "rationale": "Reasonable 17 P/E after a monthly pullback. Stabilising last week (+0.6%).",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "score": 1,
+      "rank": 8,
+      "rationale": "Bounced 7.8% last week after a 30% quarterly slide. Recovery could extend, though volatility is high.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "UNH",
+      "score": 1,
+      "rank": 9,
+      "rationale": "Modest 19.9 P/E with a 2.7% yield. Positive last week (+1.6%) after a quarterly decline.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "score": 0,
+      "rank": 10,
+      "rationale": "Rich 36.6 P/E and flat momentum (-4.2% over the month). Likely in line with the group.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "TRV",
+      "score": 0,
+      "rank": 11,
+      "rationale": "Very cheap 10 P/E with low volatility. No obvious weekly catalyst.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "score": 0,
+      "rank": 12,
+      "rationale": "3.6% yield and 14.7 P/E. Energy momentum is flat, so expect it to track the group.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "HON",
+      "score": 0,
+      "rank": 13,
+      "rationale": "Steady (+10% over the quarter), but valuation is unclear after the spin-off. Neutral.",
+      "key_factors": [
+        "other"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "V",
+      "score": 0,
+      "rank": 14,
+      "rationale": "Strong quarter (+15.7%) but a premium 34.4 P/E. Defensive growth, so expect performance in line.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "HD",
+      "score": 0,
+      "rank": 15,
+      "rationale": "Fell 4% last week, and high mortgage-relevant yields weigh on it. A 2.8% yield offers some support.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CRM",
+      "score": 0,
+      "rank": 16,
+      "rationale": "Deeply oversold (-33% over the quarter) at a 14 P/E. Momentum is still negative (-4.2% last week), so rebound potential is balanced by falling-knife risk.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MRK",
+      "score": 0,
+      "rank": 17,
+      "rationale": "Weak quarter (-9%) and P/E data is unreliable. No clear catalyst.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "DIS",
+      "score": 0,
+      "rank": 18,
+      "rationale": "Strong quarter (+23.9%) but cooling last week (-2%). Neutral.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MMM",
+      "score": 0,
+      "rank": 19,
+      "rationale": "Steady uptrend (+12.4% over the quarter) at a 27 P/E. Flat last week.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "score": -1,
+      "rank": 20,
+      "rationale": "Persistent downtrend: -22% over the quarter and -2.2% last week, with no sign of a turn.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MCD",
+      "score": -1,
+      "rank": 21,
+      "rationale": "Defensive name that may lag if the risk-on rebound in tech continues.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "score": -1,
+      "rank": 22,
+      "rationale": "Weak (-6.8% over the month) at an elevated 38.4 trailing P/E. A bond proxy pressured by a 5% 10-year yield.",
+      "key_factors": [
+        "price_momentum",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "PG",
+      "score": -1,
+      "rank": 23,
+      "rationale": "Extended after +19% over the quarter. A staple likely to lag in a rotation toward beaten-down growth.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "KO",
+      "score": -1,
+      "rank": 24,
+      "rationale": "Down 4.8% over the month at a 27.4 P/E. High yields weigh on bond-proxy staples.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "SHW",
+      "score": -1,
+      "rank": 25,
+      "rationale": "Rich 31 P/E and -3.2% last week. Housing-linked demand is pressured by high yields.",
+      "key_factors": [
+        "macro_or_sector",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AMGN",
+      "score": -1,
+      "rank": 26,
+      "rationale": "Extended after +21% over the quarter. Defensive leadership may fade as the rotation continues.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "score": -2,
+      "rank": 27,
+      "rationale": "Highest P/E in the group (44) and slipping (-4.4% over the month). Valuation risk is high.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "IBM",
+      "score": -2,
+      "rank": 28,
+      "rationale": "Up 21% in a month, stalling last week. Mean-reversion risk after a sharp run.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "NKE",
+      "score": -2,
+      "rank": 29,
+      "rationale": "Fell 7.1% last week and 12.6% over the month. The cause is not confirmed in PKG and may be event-driven, with negative drift risk.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CSCO",
+      "score": -3,
+      "rank": 30,
+      "rationale": "Parabolic: +34.8% over the month and +11.4% last week at a 34.8 P/E. Short-term reversal risk is highest in the group.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    }
+  ],
+  "picks": [
+    "GOOGL",
+    "NVDA",
+    "MSFT",
+    "GS"
+  ],
+  "picks_rationale": "All four are oversold large caps with single-digit-to-low-20s valuations that began rebounding last week. GOOGL and NVDA both trade near a 15 P/E after 20-38% quarterly drawdowns. MSFT has fallen 11% in a month, and GS trades at an 11.8 P/E with a positive yield curve as support. A holiday-shortened week with typically positive seasonality should favour higher-beta recovery names over extended defensives and parabolic winners such as CSCO and IBM. This view rests solely on PKG data; no web research was available.",
+  "sources": [
+    {
+      "id": "PKG",
+      "type": "data_package",
+      "title": "Weekly data package as of 2026-12-18"
+    }
+  ],
+  "data_issues": [
+    "Earnings calendar is empty. Some companies (e.g. NKE) often report in mid/late December, and the dates are unverified.",
+    "NKE fell 7.1% last week with no explanation in the package.",
+    "MRK trailing P/E nulled (EPS ≈ 1 anomaly).",
+    "HON P/E and market cap omitted after the spin-off.",
+    "USD broad index observation (2026-12-11) is a week older than the other data, and the Treasury yields are dated 2026-12-17."
+  ]
+}

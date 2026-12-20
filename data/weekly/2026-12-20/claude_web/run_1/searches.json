@@ -1,0 +1,501 @@
+{
+  "queries": [
+    {
+      "tool_use_id": "srvtoolu_01GyBMArt8U9Nw5hrCLukg8y",
+      "query": "Nvidia stock rally December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01NiLBKJB9MnWrHXUFbj9LQV",
+      "query": "stock market week ahead December 21 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01WZq9AhKikXDNWhF6bkv4PV",
+      "query": "Salesforce stock December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01JmxuG7aop76twdynzULnx5",
+      "query": "Fed December 2026 meeting decision rates"
+    },
+    {
+      "tool_use_id": "srvtoolu_01Ey7gPuswKupZTAvuFZgTGG",
+      "query": "Nike earnings December 2026 shares"
+    },
+    {
+      "tool_use_id": "srvtoolu_01BXvamxw1xCQW6NoAPKtsEA",
+      "query": "Cisco stock surge December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01FP6vjhW1MngcW1aoadQ6yR",
+      "query": "Boeing stock news December 2026"
+    },
+    {
+      "tool_use_id": "srvtoolu_01H9zekriFQNEjrNtsmSQ9TU",
+      "query": "November 2026 CPI inflation report"
+    },
+    {
+      "tool_use_id": "srvtoolu_015BNdycXgDmX2ms9WHX7UvW",
+      "query": "Nike stock falls after second quarter results guidance"
+    },
+    {
+      "tool_use_id": "srvtoolu_01WrLUnd9MAJeXCKCbdPPtxE",
+      "query": "Dow Jones December 18 2026 stocks close"
+    }
+  ],
+  "retrieved": [
+    {
+      "url": "https://www.gurufocus.com/news/9261439/nvidia-nvda-leads-ai-stock-rally-on-burry-bet-and-anthropic-deal",
+      "title": "Nvidia (NVDA) Leads AI Stock Rally on Burry Bet and Anthropic Deal",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings/",
+      "title": "Stock Market Today, Dec. 17: Nvidia Jumps on Renewed AI-Chip Demand Ahead of Micron Earnings",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://en.cryptonomist.ch/2026/12/18/us-stock-market-rally/",
+      "title": "US Stock Market Rally Led by Nvidia Surge & AI Gains",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/events/58e8ec9c-7440-43df-ae63-c4828ffcd029/html",
+      "title": "Nvidia Shares Surge 8.6 Percent on Reported Anthropic Chip Deal and Regulatory Relief",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.el-fondo.com/en/news/nvidia-shares-surge-nearly-12-as-tech-announcements-lift-market",
+      "title": "Nvidia surges nearly 12% amid tech sector rally",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://blog.webtech360.com/en/today/why-nvidia-is-up-today-december-17-2026-nvda-hp2/99920800",
+      "title": "Why Nvidia Is Up Today — December 17, 2026: NVDA Jumps 11.75%",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://chipdispatch.com/articles/nvidia-jumps-12-as-chip-stocks-power-s-p-500-s-second-biggest-rally",
+      "title": "Nvidia Jumps 12% as Chip Stocks Power S&P 500's Second-Biggest Rally of 2026 — Chip Dispatch",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.economies.com/investing/stocks/is-nvidia-stock-a-good-buy-after-its-12-jump-dec-2026-233",
+      "title": "Is Nvidia Stock a Good Buy After Its 12% Jump? (Dec 2026)",
+      "page_age": null
+    },
+    {
+      "url": "https://nai500.com/blog/2026/12/nvidia-surges-nearly-12-is-the-rally-sustainable/",
+      "title": "Nvidia Surges Nearly 12% — Is the Rally Sustainable?",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.investing.com/news/stock-market-news/investingcoms-stocks-to-watch-in-the-week-ahead-december-2125-2026-5097170",
+      "title": "Investing.com’s stocks to watch in the week ahead: December 21–25, 2026 By Investing.com",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://us.plus500.com/en/forecasts/stock-market-next-week-weekly-outlook-forecast",
+      "title": "Stock Market Next Week - Weekly Outlook & Forecast",
+      "page_age": null
+    },
+    {
+      "url": "https://au.investing.com/news/stock-market-news/investingcoms-stocks-to-watch-in-the-week-ahead-december-2125-2026-4845724",
+      "title": "Investing.com’s stocks to watch in the week ahead: December 21–25, 2026 By Investing.com",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://ph.investing.com/news/stock-market-news/investingcoms-stocks-to-watch-in-the-week-ahead-december-2125-2026-2762614",
+      "title": "Investing.com’s stocks to watch in the week ahead: December 21–25, 2026 By Investing.com",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://www.mql5.com/en/blogs/post/785395",
+      "title": "Weekly Market Outlook: Gold, Bitcoin & Nasdaq — Week of December 21, 2026 - Analytics & Forecasts - 19 December 2026 - Traders' Blogs",
+      "page_age": null
+    },
+    {
+      "url": "https://openoutcrytrade.substack.com/p/weekly-market-wrap-up-and-look-ahead-034",
+      "title": "Weekly Market Wrap-Up and Look Ahead - by Open Outcry Trade",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://tradingeconomics.com/articles/12182026183700.htm",
+      "title": "Week Ahead - Dec 21st",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://jorgai.com/blog/stock-market-week-december-21-2026",
+      "title": "Stock Market Week of December 21, 2026: Calendar, History",
+      "page_age": "24 days ago"
+    },
+    {
+      "url": "https://www.marketalleys.com/post/marketalleys-week-ahead-2026-12-21",
+      "title": "Week Ahead: Week of December 21, 2026",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/quotes/CRM",
+      "title": "Check out Salesforce, Inc.'s stock price (CRM) in real time",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://stockanalysis.com/stocks/crm/",
+      "title": "Salesforce (CRM) Stock Price, Chart & News",
+      "page_age": "68 days ago"
+    },
+    {
+      "url": "https://investor.salesforce.com/stock-info/default.aspx",
+      "title": "Salesforce.com, Inc. - Salesforce (CRM) Stock Information",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://robinhood.com/us/en/stocks/CRM/",
+      "title": "Salesforce (CRM) — Buy and sell stocks commission-free on Robinhood",
+      "page_age": "32 days ago"
+    },
+    {
+      "url": "https://stockanalysis.com/stocks/crm/history/",
+      "title": "Salesforce (CRM) Stock Price History 2004-2026",
+      "page_age": "449 days ago"
+    },
+    {
+      "url": "https://www.investing.com/equities/salesforce-com-historical-data",
+      "title": "Salesforce Inc Stock Price History - Investing.com",
+      "page_age": "176 days ago"
+    },
+    {
+      "url": "https://www.macrotrends.net/stocks/charts/CRM/salesforce/stock-price-history",
+      "title": "Salesforce - 10 Year Stock Price History",
+      "page_age": "205 days ago"
+    },
+    {
+      "url": "https://247wallst.com/investing/2026/12/17/salesforce-stock-is-down-57-and-just-got-a-sell-rating/",
+      "title": "Salesforce Stock Is Down 57% and Just Got a Sell Rating - 24/7 Wall St.",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://www.truthsayer.com/insights/why-salesforce-stock-fell-after-earnings-dec-2026",
+      "title": "Why Did Salesforce Stock Fall After Earnings? What the December 2026 Numbers Say",
+      "page_age": "13 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+      "title": "Fed interest rate decision December 2026: Live updates",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://seekingalpha.com/article/4976555-feds-interest-rate-decision-december-9-2026",
+      "title": "Fed's Interest Rate Decision: December 9, 2026 (SPX)",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://maseconomics.com/fed-interest-rate-decision-december-2026/",
+      "title": "Fed Interest Rate Decision December 2026: Fed Raises Rates to 4.25%",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://fedgazette.com/articles/fomc-statement-december-2026/",
+      "title": "FOMC Statement, December 2026: Rate Decision and Vote",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://www.stocktitan.net/articles/fed-rate-decision-december-9-2026",
+      "title": "Fed Rate Decision Raises Rates to 4% to 4.25% as Payroll Growth Stalls",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://completetradersedge.com/fed-9-december-2026-rate-hike-what-to-watch/",
+      "title": "Fed December 2026 Meeting: Hike to 4.25%, Two More in 2027",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://www.financecalendar.com/event/fomc-rate-decision-december-2026/",
+      "title": "FOMC Rate Decision — Wednesday, 9 December 2026",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://economicinsider.com/federal-funds-rate-december-2026-fed-hike/",
+      "title": "Federal Funds Rate Rises to 4 After Fed Vote",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://www.momentslog.com/investment/fed-rate-decision-december-2026-rate-hike",
+      "title": "Fed Rate Decision: Fed Raises Rates to 4%–4.25% (Dec. 2026)",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000222/q2fy27exhibit991er.htm",
+      "title": "NIKE, Inc. - Form 8-K - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000076/q4fy26exhibit991er.htm",
+      "title": "NIKE, Inc. - Form 8-K - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000193/nke-20260831.htm",
+      "title": "NIKE, Inc. - Form 10-Q - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000130817926000376/nke015577-ars.pdf",
+      "title": "NIKE, Inc. - Form ARS - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000037/nke-20260228.htm",
+      "title": "NIKE, Inc. - Form 10-Q - FY2026",
+      "page_age": null
+    },
+    {
+      "url": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64236192/nike-earnings-are-imminent-these-most-accurate-analysts-revise-forecasts-ahead-of-earnings-call-3",
+      "title": "Nike Earnings Are Imminent; These Most Accurate Analysts Revise Forecasts Ahead Of Earnings Call - Nike ( - Benzinga",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-beats-q2-earnings-212502293.html",
+      "title": "Nike (NKE) Beats Q2 Earnings Estimates",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.zacks.com/stock/news/3047338/nike-nke-beats-q2-earnings-estimates",
+      "title": "Nike (NKE) Beats Q2 Earnings Estimates - December 17, 2026 - Zacks.com",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.investing.com/equities/nike-earnings",
+      "title": "Nike (NKE) Earnings Date & Report - Investing.com",
+      "page_age": "79 days ago"
+    },
+    {
+      "url": "https://www.fxleaders.com/news/2026/12/08/cisco-capital-targets-ai-era-cybersecurity-as-csco-stock-aims-the-130-record-high/",
+      "title": "Cisco Capital Targets AI-Era Cybersecurity as CSCO Stock Aims the $130 Record High - Forex News by FX Leaders",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/earnings/135249/html",
+      "title": "Cisco’s AI‑Fueled Surge Is More Than a Technical Spike",
+      "page_age": "11 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/earnings/136984/html",
+      "title": "Cisco Surges 3.37% as AI Infrastructure and Splunk Momentum Drive Outperformance",
+      "page_age": "6 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/earnings/139823/html",
+      "title": "Cisco Shares Surge to Year‑High as AI‑Hardware Rotation Fuels Cybersecurity Rally",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/earnings/139613/html",
+      "title": "Cisco Surges 3.4% Outperforming Broad Market on AI Infrastructure Demand",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/earnings/134994/html",
+      "title": "Cisco Surges 3.0% Outperforming Broader Market on AI Infrastructure Demand",
+      "page_age": "12 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/earnings/135769/html",
+      "title": "Cisco's AI‑Driven Surge Is More Than a Flash",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://www.marketbeat.com/instant-alerts/price-cisco-systems-nasdaq-csco-stock-jumps-46-heres-what-happened-2026-12-18/",
+      "title": "Cisco Systems (NASDAQ:CSCO) Stock Jumps 4.6% - Here's What Happened",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://tickerspark.ai/market/cisco-systems-inc-csco-rises-as-ai-orders-fuel-rally-1797613274050",
+      "title": "Cisco Systems, Inc. (CSCO) rises as AI orders fuel rally",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/quotes/BA",
+      "title": "BA: Boeing Co - Stock Price, Quote and News - CNBC",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://finance.yahoo.com/video/boeing-stock-sinks-as-the-777xs-latest-setback-puts-2027-deliveries-at-risk-151313243.html",
+      "title": "Boeing stock sinks as the 777X's latest setback puts 2027 deliveries at risk",
+      "page_age": "6 days ago"
+    },
+    {
+      "url": "https://www.trefis.com/stock/ba/articles/635123/why-did-boeing-stock-move-so-much/2026-12-15",
+      "title": "Why Did Boeing Stock Move So Much?",
+      "page_age": "4 days ago"
+    },
+    {
+      "url": "https://247wallst.com/investing/2026/12/09/boeing-stock-the-planemaker-is-having-its-best-delivery-year-since-2018-and-still-falling-short/",
+      "title": "Boeing Stock: The Planemaker Is Having Its Best Delivery Year Since 2018 and Still Falling Short - 24/7 Wall St.",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://247wallst.com/investing/2026/12/16/trump-says-china-ordered-250-boeing-jets-boeing-stock-hit-a-52-week-low-anyway/",
+      "title": "Trump Says China Ordered 250 Boeing Jets. Boeing Stock Hit a 52-Week Low Anyway - 24/7 Wall St.",
+      "page_age": "3 days ago"
+    },
+    {
+      "url": "https://247wallst.com/investing/2026/12/14/boeing-is-down-more-than-20-this-year-and-1000-from-a-decade-ago-is-worth-less-than-1200/",
+      "title": "Boeing Is Down More Than 20% This Year, and $1,000 From a Decade Ago Is Worth Less Than $1,200 - 24/7 Wall St.",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://www.fool.com/investing/2026/12/20/boeing-trades-within-a-few-dollars-of-its-52-week-low-with-a-745-billion-backlog-heres-the-price-that-would-get-me-to-buy/",
+      "title": "Boeing Trades Within a Few Dollars of Its 52-Week Low With a $745 Billion Backlog. Here's the Price That Would Get Me to Buy.",
+      "page_age": "0 days ago"
+    },
+    {
+      "url": "https://247wallst.com/investing/2026/12/14/boeing-slides-5-to-a-new-52-week-low-as-a-ge-engine-fix-raises-fresh-fears-of-another-777x-delay-leaving-shares-down-30-this-year/",
+      "title": "Boeing Slides 5% to a New 52-Week Low as a GE Engine Fix Raises Fresh Fears of Another 777X Delay, Leaving Shares Down 30% This Year - 24/7 Wall St.",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://www.marketbeat.com/instant-alerts/price-boeing-nyse-ba-stock-price-down-54-should-you-sell-2026-12-14/",
+      "title": "Boeing (NYSE:BA) Stock Price Down 5.4% - Should You Sell?",
+      "page_age": "5 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
+      "title": "CPI inflation report November 2026:",
+      "page_age": "9 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/09/cpi-inflation-november-2026.html",
+      "title": "CPI inflation report November 2026: What to expect",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://tradingeconomics.com/united-states/inflation-cpi",
+      "title": "United States Inflation Rate",
+      "page_age": "750 days ago"
+    },
+    {
+      "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
+      "title": "U.S. inflation eased in November as energy costs drop, new CPI data shows - CBS News",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+      "title": "Consumer Price Index Summary - 2026 M11 Results",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://www.wichitaliberty.org/economics/november-2026-cpi-report-inflation/",
+      "title": "November 2026 CPI Report: Gas Falls, Inflation Stays 3.7%",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://economyfacts.us/releases/cpi/2026-11",
+      "title": "November 2026 CPI Report: Inflation at 3.7%",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://www.stocktitan.net/articles/november-2026-cpi-inflation-report",
+      "title": "CPI Report Shows Core Inflation Rose to 2.9% in November",
+      "page_age": "10 days ago"
+    },
+    {
+      "url": "https://seekingalpha.com/mp/136-diy-value-investing/articles/6096756-november-2024-inflation-report-alert-0-3",
+      "title": "6096756 november 2024 inflation report alert 0 3",
+      "page_age": null
+    },
+    {
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nike-falls-4-china-led-162252296.html",
+      "title": "Nike Falls 4% on China-Led Sales Miss: CEO Sees “Significant Work Ahead”",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://ng.investing.com/news/earnings/nike-shares-fall-after-q2-miss-and-weak-fiscal-2027-outlook-2867140",
+      "title": "Nike shares fall after Q2 miss and weak fiscal 2027 outlook By Investing.com",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://seekingalpha.com/news/4684664-nike-declines-6-following-fiscal-q2-results",
+      "title": "Nike declines 6% following fiscal Q2 results (NKE)",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64286659/nike-stock-slides-on-q2-double-miss-weak-fy27-eps-outlook",
+      "title": "Nike Stock Slides on Q2 Double Miss, Weak FY27 EPS Outlook - Nike (NYSE:NKE) - Benzinga",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://nasdaq.com/articles/why-nike-stock-sinking-today",
+      "title": "Why Nike Stock Is Sinking Today",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64304341/nike-analysts-slash-their-forecasts-following-downbeat-q2-results",
+      "title": "Nike Analysts Slash Their Forecasts Following Downbeat Q2 Results - Nike (NYSE:NKE) - Benzinga",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://www.aol.com/articles/iconic-dow-stock-just-slid-223801000.html",
+      "title": "This Iconic Dow Stock Just Slid Again After an 11% Sales Drop -- Pushing Its Yield Past 5%. Is Its Dividend Safe for 2027? - AOL",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://stocktwits.com/news-articles/markets/equity/nke-stock-drops-after-hours-we-are-not-where-we-want-to-be-says-cfo-after-q2-earnings-disappoint/cNdd5XmRa2C",
+      "title": "NKE Stock Drops After-Hours: ‘We Are Not Where We Want To Be,’ Says CFO After Q2 Earnings Disappoint",
+      "page_age": "2 days ago"
+    },
+    {
+      "url": "https://api.finexus.net/api/news/earnings/139703/html",
+      "title": "Nike Misses Q2 Targets and Leaves FY27 Outlook Below Street Expectations, Stock Slides",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://primexbt.com/news/nike-shares-fall-after-q2-revenue-drops-11-and-misses-estimates/",
+      "title": "Nike Shares Fall After Q2 Revenue Drops 11% and Misses Estimates",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://closinglook.substack.com/p/friday-december-18-2026",
+      "title": "Friday, December 18, 2026 - by Frank Cappelleri",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
+      "title": "Stock market news for Dec. 18, 2026",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://avaloncapitalresearch.substack.com/p/closing-bell-dec-18-2026",
+      "title": "Closing Bell: Stocks Rise for a Third Day as Apple Leads and Micron Falls 6%",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://ndaq.com/market-close-friday-december-18-2026/",
+      "title": "Market Close — Friday, December 18, 2026 - News Daily About Equities",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.bbntimes.com/financial/dow-jones-today-djia-rises-600-84-points-to-49-574-63-as-the-rally-broadens-beyond-tech-and-nike-drops",
+      "title": "Dow Jones Today: DJIA Rises 600.84 Points to 49,574.63 as the Rally Broadens Beyond Tech and Nike Drops",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://vittarthi.com/markets/us",
+      "title": "US Stock Market Today Dec 18, 2026 — S&P 500, Dow & Nasdaq Close",
+      "page_age": "121 days ago"
+    },
+    {
+      "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-18",
+      "title": "S&P 500 jumps 1.46% to 7,301.33 as Nasdaq and Dow rally to close out the week",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://www.marketalleys.com/post/marketalleys-closing-tape-2026-12-18",
+      "title": "Closing Tape: Friday, December 18, 2026",
+      "page_age": "1 days ago"
+    },
+    {
+      "url": "https://tradingeconomics.com/indu:ind/news/539844",
+      "title": "The Dow Jones Index Closes 0.18% Lower",
+      "page_age": null
+    }
+  ]
+}

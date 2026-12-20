@@ -1,0 +1,541 @@
+{
+  "run_date": "2026-12-20",
+  "as_of": "2026-12-18",
+  "macro_view": {
+    "summary": "Policy is getting tighter. On 9 Dec the Fed raised rates 25bp to 4.00-4.25%, its second hike of 2026, and signalled two more in 2027 (W3, W4). CPI inflation is 3.7% y/y. The 10-year yield is near 5% and the 2-year is 4.81% (PKG, W10). Even so, risk appetite came back last week. The Dow ETF (DIA) rose 1.0% and beaten-down mega-cap tech and semiconductors led a sharp rally (PKG, W1, W6). This is a holiday-shortened week with thin liquidity. Markets close early on 24 Dec and stay shut on 25 Dec. Q3 GDP is due 23 Dec (W2) and November PCE inflation on Wednesday (W1); either could shift expectations for 2027 hikes. Our bias is to stay with the cheap, recovering large-cap tech and cyclical names. High yields keep housing-linked stocks and richly valued defensives under pressure.",
+    "main_themes": [
+      "fed_and_rates",
+      "inflation",
+      "market_sentiment"
+    ],
+    "favoured_sectors": [
+      "Communication Services",
+      "Information Technology",
+      "Financials (capital markets/banks)",
+      "Industrials (machinery)"
+    ],
+    "disfavoured_sectors": [
+      "Housing-linked retail/materials",
+      "Consumer Discretionary (apparel)",
+      "Consumer Staples (high P/E)",
+      "Application software"
+    ],
+    "source_ids": [
+      "PKG",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W6",
+      "W10"
+    ]
+  },
+  "stocks": [
+    {
+      "ticker": "GOOGL",
+      "score": 3,
+      "rank": 1,
+      "rationale": "Rose 5.1% last week after a 20% quarterly drawdown. At a trailing P/E of 14.75 it is one of the cheapest mega-caps, and the AI and tech rally gives it room to keep recovering.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W1"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "score": 2,
+      "rank": 2,
+      "rationale": "Rebounded from $119 to $141 in four sessions (W7); still down 38% over the quarter at a P/E of 14.8. The main risk is new US export-control headlines (W1).",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG",
+        "W7",
+        "W1",
+        "W12"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "score": 2,
+      "rank": 3,
+      "rationale": "Down 11% over the month but up 2.8% last week as tech recovered. A P/E of 23.6 is reasonable for its quality, so we see room for further catch-up.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "score": 2,
+      "rank": 4,
+      "rationale": "Barclays upgraded it to overweight on 16 Dec, citing a mining and construction recovery (W11). Up 7.8% last week after falling 30% over the quarter, and the dividend was held (W11).",
+      "key_factors": [
+        "company_news",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W11"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "score": 2,
+      "rank": 5,
+      "rationale": "Up 4.8% last week. A P/E of 21.4 is undemanding, and it should benefit from the tech-led risk-on move.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "GS",
+      "score": 2,
+      "rank": 6,
+      "rationale": "Cheap at a P/E of 11.8 after a 14% quarterly drop, and up 3.8% last week. Benefits from a positively sloped curve and stronger risk appetite.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "score": 1,
+      "rank": 7,
+      "rationale": "P/E of 12.6 after a 13.6% quarterly decline. Higher rates support net interest income, but the stock has not yet rebounded strongly.",
+      "key_factors": [
+        "valuation",
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CSCO",
+      "score": 1,
+      "rank": 8,
+      "rationale": "Strong momentum: up 35% in a month, helped by talk of a network refresh cycle (W6). But a P/E of 34.8 and very extended gains raise the risk of a short-term pullback.",
+      "key_factors": [
+        "price_momentum",
+        "company_news"
+      ],
+      "source_ids": [
+        "PKG",
+        "W6"
+      ]
+    },
+    {
+      "ticker": "AMGN",
+      "score": 0,
+      "rank": 9,
+      "rationale": "Up 21% over the quarter and still edging higher. Defensive biotech exposure, so we expect it to roughly match the group.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "V",
+      "score": 0,
+      "rank": 10,
+      "rationale": "Steady compounder, up 15.7% over the quarter. A P/E of 34.4 limits upside, and there is no catalyst this week.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "TRV",
+      "score": 0,
+      "rank": 11,
+      "rationale": "Cheapest stock in the group at a P/E of 10.1, and higher yields help investment income. Low volatility and no near-term catalyst.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "score": 0,
+      "rank": 12,
+      "rationale": "3.6% dividend yield and a P/E of 14.7. Energy is likely to track the market in a quiet holiday week.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "PG",
+      "score": 0,
+      "rank": 13,
+      "rationale": "Up 19% over the quarter. A defensive staple with a P/E of 25.9 could lag if the market stays risk-on.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "UNH",
+      "score": 0,
+      "rank": 14,
+      "rationale": "Up 1.6% last week with a P/E near 20. No specific catalyst.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AXP",
+      "score": 0,
+      "rank": 15,
+      "rationale": "Down 4.2% over the month at a P/E of 17. GDP and PCE data on 23 Dec could move consumer-credit names in either direction.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG",
+        "W2"
+      ]
+    },
+    {
+      "ticker": "HON",
+      "score": 0,
+      "rank": 16,
+      "rationale": "Steady performance after the spin-off, up 10% over the quarter. Valuation data is missing, so we stay neutral.",
+      "key_factors": [
+        "other"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MCD",
+      "score": 0,
+      "rank": 17,
+      "rationale": "Defensive, up 14% over the quarter, with a P/E of 22. Expected to match the group.",
+      "key_factors": [
+        "macro_or_sector"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MMM",
+      "score": 0,
+      "rank": 18,
+      "rationale": "Up 12% over the quarter but slightly down last week. A P/E of 27 is full, and there is no catalyst.",
+      "key_factors": [
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "DIS",
+      "score": 0,
+      "rank": 19,
+      "rationale": "Up 24% over the quarter but fell 2% last week. W1 lists it among stocks to watch, but we lack detail, so we stay neutral.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W1"
+      ]
+    },
+    {
+      "ticker": "IBM",
+      "score": -1,
+      "rank": 20,
+      "rationale": "Up 21% in a month, which is extended, and momentum stalled last week (+0.5%). Mild risk that the gains partly reverse.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "score": -1,
+      "rank": 21,
+      "rationale": "Lagged the tech rebound (-0.3% last week, -4.2% over the month). A P/E of 36.6 is rich compared with cheaper mega-cap peers.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "MRK",
+      "score": -1,
+      "rank": 22,
+      "rationale": "Weak trend: down 9% over the quarter and 2.3% last week. Its P/E figure was unreliable and was removed from the package.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "KO",
+      "score": -1,
+      "rank": 23,
+      "rationale": "Down 4.8% over the month. A P/E of 27.4 makes it a bond proxy, which suffers with the 10-year near 5%.",
+      "key_factors": [
+        "macro_or_sector",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "score": -1,
+      "rank": 24,
+      "rationale": "Down 6.8% over the month and 1.7% last week. A trailing P/E of 38.4 is high for a defensive stock.",
+      "key_factors": [
+        "price_momentum",
+        "valuation"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "score": -1,
+      "rank": 25,
+      "rationale": "Down 22% over the quarter and still falling (-2.2% last week). Persistently weak relative strength.",
+      "key_factors": [
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "score": -2,
+      "rank": 26,
+      "rationale": "Highest P/E in the group at 44. Down 4.4% over the month, and money rotating into cyclicals and tech is a headwind.",
+      "key_factors": [
+        "valuation",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG"
+      ]
+    },
+    {
+      "ticker": "SHW",
+      "score": -2,
+      "rank": 27,
+      "rationale": "A housing-linked stock with a P/E of 31, hurt by a 5% 10-year yield and the risk of more Fed hikes. Down 3.2% last week.",
+      "key_factors": [
+        "macro_or_sector",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W3"
+      ]
+    },
+    {
+      "ticker": "HD",
+      "score": -2,
+      "rank": 28,
+      "rationale": "Fell 4% last week. High mortgage rates linked to the near-5% 10-year yield, plus a Fed signalling more hikes, weigh on housing demand.",
+      "key_factors": [
+        "macro_or_sector",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W3",
+        "W10"
+      ]
+    },
+    {
+      "ticker": "CRM",
+      "score": -2,
+      "rank": 29,
+      "rationale": "Q4 guidance missed estimates (W8), followed by reports of deep customer discounting (W9). Down 17% over the month, and worries that AI will disrupt per-seat software persist.",
+      "key_factors": [
+        "earnings_recent",
+        "company_news"
+      ],
+      "source_ids": [
+        "PKG",
+        "W8",
+        "W9"
+      ]
+    },
+    {
+      "ticker": "NKE",
+      "score": -3,
+      "rank": 30,
+      "rationale": "Down 7.1% last week and 12.6% over the month after second-quarter FY27 results: diluted EPS was $0.37 and cash fell (W5). Stocks that drop after earnings tend to keep drifting lower.",
+      "key_factors": [
+        "earnings_recent",
+        "price_momentum"
+      ],
+      "source_ids": [
+        "PKG",
+        "W5"
+      ]
+    }
+  ],
+  "picks": [
+    "GOOGL",
+    "NVDA",
+    "MSFT",
+    "CAT"
+  ],
+  "picks_rationale": "Last week large-cap tech and semiconductors rebounded sharply from deep quarterly drawdowns (W1, W7). GOOGL and NVDA trade at P/Es near 15, and MSFT at 23.6 has lagged badly over the month, so all three have room to recover further. CAT adds cyclical diversification: Barclays upgraded it to overweight (W11), it rose 7.8% last week, and it is still down 30% over the quarter. The main risks are the 23 Dec GDP and PCE releases, which could revive fears of more Fed hikes, possible new chip-export restrictions, and thin holiday liquidity.",
+  "sources": [
+    {
+      "id": "PKG",
+      "type": "data_package",
+      "title": "Weekly data package as of 2026-12-18"
+    },
+    {
+      "id": "W1",
+      "type": "web",
+      "title": "Investing.com's stocks to watch in the week ahead: December 21–25, 2026",
+      "publisher": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/investingcoms-stocks-to-watch-in-the-week-ahead-december-2125-2026-5097170",
+      "published_date": "2026-12-19"
+    },
+    {
+      "id": "W2",
+      "type": "web",
+      "title": "Stock market next week: Week of 21 December 2026",
+      "publisher": "Plus500",
+      "url": "https://us.plus500.com/en/forecasts/stock-market-next-week-weekly-outlook-forecast"
+    },
+    {
+      "id": "W3",
+      "type": "web",
+      "title": "Fed raises rates, signals two more hikes coming in 2027",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+      "published_date": "2026-12-09"
+    },
+    {
+      "id": "W4",
+      "type": "web",
+      "title": "Fed's Interest Rate Decision: December 9, 2026",
+      "publisher": "Advisor Perspectives",
+      "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/09/feds-interest-rate-decision-december-9-2026",
+      "published_date": "2026-12-09"
+    },
+    {
+      "id": "W5",
+      "type": "web",
+      "title": "NIKE, Inc. Form 8-K Exhibit 99.1 (Q2 FY27 results)",
+      "publisher": "SEC EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000320187/000032018726000222/q2fy27exhibit991er.htm"
+    },
+    {
+      "id": "W6",
+      "type": "web",
+      "title": "On a Day When Chipmakers Grabbed the Spotlight, Cisco Systems Quietly Climbed Toward Its Peak",
+      "publisher": "Kalkine",
+      "url": "https://kalkine.com/news/technology/on-a-day-when-chipmakers-grabbed-the-spotlight-cisco-systems-nasdaqcsco-quietly-clim",
+      "published_date": "2026-12-17"
+    },
+    {
+      "id": "W7",
+      "type": "web",
+      "title": "NVIDIA Stock Quote & Chart",
+      "publisher": "NVIDIA Investor Relations",
+      "url": "https://investor.nvidia.com/stock-info/stock-quote-and-chart/default.aspx",
+      "published_date": "2026-12-18"
+    },
+    {
+      "id": "W8",
+      "type": "web",
+      "title": "Salesforce stock falls sharply after Q4 revenue, profit guidance miss estimates",
+      "publisher": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/article/salesforce-stock-falls-sharply-after-q4-revenue-profit-guidance-miss-estimates-211629593.html",
+      "published_date": "2026-12-03"
+    },
+    {
+      "id": "W9",
+      "type": "web",
+      "title": "Why Is Salesforce Stock Falling on Wednesday? (UPDATED)",
+      "publisher": "Benzinga",
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64009251/why-is-salesforce-stock-falling-on-wednesday-2",
+      "published_date": "2026-12-09"
+    },
+    {
+      "id": "W10",
+      "type": "web",
+      "title": "10-year Treasury yield moves back above 5%",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/amp/2026/12/01/treasury-yields-bonds-fed.html",
+      "published_date": "2026-12-01"
+    },
+    {
+      "id": "W11",
+      "type": "web",
+      "title": "Barclays upgrades Caterpillar stock to overweight",
+      "publisher": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/16/caterpillar-stock-barclays-upgrade.html",
+      "published_date": "2026-12-16"
+    },
+    {
+      "id": "W12",
+      "type": "web",
+      "title": "Nvidia Stock Is Down for 2026. Is It a Buy Heading Into 2027?",
+      "publisher": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-down-2026-buy-174001878.html",
+      "published_date": "2026-12-11"
+    }
+  ],
+  "data_issues": [
+    "HON: P/E and market cap are null because of the 2026-06-29 spin-off, so we could not assess its valuation.",
+    "MRK: the trailing P/E was removed because it equalled the share price (implied EPS of about 1). We had no valuation figure for MRK.",
+    "The earnings calendar is empty and its dates are marked unverified. Nike released Q2 FY27 results (8-K exhibit on SEC EDGAR, W5) shortly before the as-of date; the package does not flag this.",
+    "DTWEXBGS (USD broad index) is dated 2026-12-11, a week older than the other figures. Treasury yields are dated 2026-12-17.",
+    "The latest CPI reading is for November 2026. The package has no PCE or labour-market data, even though PCE is due this week.",
+    "The web search budget ran out before additional queries on Nike's earnings reaction, Nvidia export controls and Disney could be completed."
+  ]
+}

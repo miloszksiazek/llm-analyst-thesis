@@ -1,0 +1,196 @@
+{
+  "as_of": "2026-12-18",
+  "price_source": "yahoo",
+  "retrieved_at": "2026-12-20T17:41:01+00:00",
+  "run_date": "2026-12-20",
+  "sanity_warnings": [
+    "MRK: pe_trailing 136.02 equals last_close 136.02 (Yahoo trailingEps ≈ 1) – value nulled."
+  ],
+  "sources": [
+    "yahoo (prices)",
+    "Yahoo Finance (fundamentals, earnings)",
+    "FRED (macro)"
+  ],
+  "stocks": [
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 14532182000,
+      "ticker": "AAPL",
+      "yahoo_market_cap": 4908390023168
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 540911490,
+      "ticker": "AMGN",
+      "yahoo_market_cap": 257225048064
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 10813138306,
+      "ticker": "AMZN",
+      "yahoo_market_cap": 2858777575424
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 670552018,
+      "ticker": "AXP",
+      "yahoo_market_cap": 202654220288
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 792449940,
+      "ticker": "BA",
+      "yahoo_market_cap": 123891613696
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 457594174,
+      "ticker": "CAT",
+      "yahoo_market_cap": 261336596480
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 796000000,
+      "ticker": "CRM",
+      "yahoo_market_cap": 125497360384
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 3942448184,
+      "ticker": "CSCO",
+      "yahoo_market_cap": 516342448128
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 1951253686,
+      "ticker": "CVX",
+      "yahoo_market_cap": 391362969600
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 1708029668,
+      "ticker": "DIS",
+      "yahoo_market_cap": 220540780544
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 5888000000,
+      "ticker": "GOOGL",
+      "yahoo_market_cap": 3472931946496
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 288434583,
+      "ticker": "GS",
+      "yahoo_market_cap": 237358596096
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 997852247,
+      "ticker": "HD",
+      "yahoo_market_cap": 331486527488
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 317358518,
+      "ticker": "HON",
+      "yahoo_market_cap": 72199061504
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 945120805,
+      "ticker": "IBM",
+      "yahoo_market_cap": 261401509888
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 2407310266,
+      "ticker": "JNJ",
+      "yahoo_market_cap": 611721609216
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 2655609509,
+      "ticker": "JPM",
+      "yahoo_market_cap": 807916142592
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 4301902335,
+      "ticker": "KO",
+      "yahoo_market_cap": 401711628288
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 705784744,
+      "ticker": "MCD",
+      "yahoo_market_cap": 199454785536
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 516729574,
+      "ticker": "MMM",
+      "yahoo_market_cap": 95817162752
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 2465245688,
+      "ticker": "MRK",
+      "yahoo_market_cap": 335322742784
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 7426194552,
+      "ticker": "MSFT",
+      "yahoo_market_cap": 3357753737216
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 1203921077,
+      "ticker": "NKE",
+      "yahoo_market_cap": 47158554624
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 24000000000,
+      "ticker": "NVDA",
+      "yahoo_market_cap": 3389279961088
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 2317783143,
+      "ticker": "PG",
+      "yahoo_market_cap": 403943227392
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 241588072,
+      "ticker": "SHW",
+      "yahoo_market_cap": 82325962752
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 204946347,
+      "ticker": "TRV",
+      "yahoo_market_cap": 77934944256
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 896022611,
+      "ticker": "UNH",
+      "yahoo_market_cap": 311170727936
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 1722972355,
+      "ticker": "V",
+      "yahoo_market_cap": 798311514112
+    },
+    {
+      "market_cap_source": "Yahoo marketCap field (covers all share classes)",
+      "shares_outstanding": 7918469898,
+      "ticker": "WMT",
+      "yahoo_market_cap": 964311252992
+    }
+  ]
+}

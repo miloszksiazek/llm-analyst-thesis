@@ -1,0 +1,428 @@
+{
+  "data_notes": [
+    "Universe: Dow Jones Industrial Average constituents as of 2026-12-04. Alphabet (GOOGL) replaced Verizon (VZ) on 2026-06-29.",
+    "HON: P/E and market cap omitted – trailing figures not comparable after the 2026-06-29 spin-off.",
+    "MRK: pe_trailing 136.02 equals last_close 136.02 (Yahoo trailingEps ≈ 1) – value nulled."
+  ],
+  "earnings": {
+    "entries": [],
+    "note": "Other universe companies have no earnings date in this window according to Yahoo (dates unverified)."
+  },
+  "macro": [
+    {
+      "id": "DFEDTARU",
+      "name": "Fed funds target upper bound",
+      "obs_date": "2026-12-18",
+      "transform": "latest",
+      "unit": "%",
+      "value": 4.25
+    },
+    {
+      "id": "CPIAUCSL",
+      "name": "CPI all items (seasonally adjusted)",
+      "obs_date": "2026-11-01",
+      "transform": "yoy_pct",
+      "unit": "%",
+      "value": 3.733
+    },
+    {
+      "id": "DGS2",
+      "name": "2-year Treasury yield (constant maturity)",
+      "obs_date": "2026-12-17",
+      "transform": "latest",
+      "unit": "%",
+      "value": 4.81
+    },
+    {
+      "id": "DGS10",
+      "name": "10-year Treasury yield (constant maturity)",
+      "obs_date": "2026-12-17",
+      "transform": "latest",
+      "unit": "%",
+      "value": 4.99
+    },
+    {
+      "id": "DTWEXBGS",
+      "name": "USD broad index (goods and services)",
+      "obs_date": "2026-12-11",
+      "transform": "latest",
+      "unit": "index_jan2006=100",
+      "value": 125.1602
+    }
+  ],
+  "market": {
+    "change_1m_pct": -1.274,
+    "change_1q_pct": -4.702,
+    "change_1w_pct": 1.046,
+    "last_close": 495.34,
+    "ticker": "DIA"
+  },
+  "meta": {
+    "as_of": "2026-12-18",
+    "run_date": "2026-12-20",
+    "universe_tickers": 30,
+    "universe_version": "frozen"
+  },
+  "stocks": [
+    {
+      "change_1m_pct": -4.168,
+      "change_1q_pct": -0.36,
+      "change_1w_pct": -0.263,
+      "dividend_yield": 0.33,
+      "last_close": 337.76,
+      "market_cap": 4908390023168,
+      "name": "Apple Inc",
+      "pe_trailing": 36.59,
+      "sector": "Information Technology",
+      "ticker": "AAPL"
+    },
+    {
+      "change_1m_pct": 7.13,
+      "change_1q_pct": 20.953,
+      "change_1w_pct": 0.682,
+      "dividend_yield": 2.24,
+      "last_close": 475.54,
+      "market_cap": 257225048064,
+      "name": "Amgen Inc",
+      "pe_trailing": 27.36,
+      "sector": "Health Care",
+      "ticker": "AMGN"
+    },
+    {
+      "change_1m_pct": -1.255,
+      "change_1q_pct": 2.294,
+      "change_1w_pct": 4.751,
+      "dividend_yield": 0.0,
+      "last_close": 264.38,
+      "market_cap": 2858777575424,
+      "name": "Amazon.com Inc",
+      "pe_trailing": 21.37,
+      "sector": "Consumer Discretionary",
+      "ticker": "AMZN"
+    },
+    {
+      "change_1m_pct": -4.179,
+      "change_1q_pct": -3.626,
+      "change_1w_pct": 0.566,
+      "dividend_yield": 1.27,
+      "last_close": 302.22,
+      "market_cap": 202654220288,
+      "name": "American Express Co",
+      "pe_trailing": 17.03,
+      "sector": "Financials",
+      "ticker": "AXP"
+    },
+    {
+      "change_1m_pct": -4.033,
+      "change_1q_pct": -22.277,
+      "change_1w_pct": -2.208,
+      "dividend_yield": 0.0,
+      "last_close": 156.34,
+      "market_cap": 123891613696,
+      "name": "Boeing Co",
+      "pe_trailing": 15.71,
+      "sector": "Industrials",
+      "ticker": "BA"
+    },
+    {
+      "change_1m_pct": 2.208,
+      "change_1q_pct": -30.054,
+      "change_1w_pct": 7.757,
+      "dividend_yield": 1.14,
+      "last_close": 571.11,
+      "market_cap": 261336596480,
+      "name": "Caterpillar Inc",
+      "pe_trailing": 22.35,
+      "sector": "Industrials",
+      "ticker": "CAT"
+    },
+    {
+      "change_1m_pct": -17.195,
+      "change_1q_pct": -33.314,
+      "change_1w_pct": -4.187,
+      "dividend_yield": 1.11,
+      "last_close": 157.66,
+      "market_cap": 125497360384,
+      "name": "Salesforce Inc",
+      "pe_trailing": 14.05,
+      "sector": "Information Technology",
+      "ticker": "CRM"
+    },
+    {
+      "change_1m_pct": 34.771,
+      "change_1q_pct": 17.504,
+      "change_1w_pct": 11.388,
+      "dividend_yield": 1.34,
+      "last_close": 130.97,
+      "market_cap": 516342448128,
+      "name": "Cisco Systems Inc",
+      "pe_trailing": 34.83,
+      "sector": "Information Technology",
+      "ticker": "CSCO"
+    },
+    {
+      "change_1m_pct": -2.579,
+      "change_1q_pct": -1.522,
+      "change_1w_pct": 1.058,
+      "dividend_yield": 3.62,
+      "last_close": 200.57,
+      "market_cap": 391362969600,
+      "name": "Chevron Corp",
+      "pe_trailing": 14.73,
+      "sector": "Energy",
+      "ticker": "CVX"
+    },
+    {
+      "change_1m_pct": 5.525,
+      "change_1q_pct": 23.88,
+      "change_1w_pct": -1.959,
+      "dividend_yield": 1.58,
+      "last_close": 129.12,
+      "market_cap": 220540780544,
+      "name": "Walt Disney Co",
+      "pe_trailing": 22.46,
+      "sector": "Communication Services",
+      "ticker": "DIS"
+    },
+    {
+      "change_1m_pct": 0.018,
+      "change_1q_pct": -20.419,
+      "change_1w_pct": 5.073,
+      "dividend_yield": 0.31,
+      "last_close": 282.49,
+      "market_cap": 3472931946496,
+      "name": "Alphabet Inc (Class A)",
+      "pe_trailing": 14.75,
+      "sector": "Communication Services",
+      "ticker": "GOOGL"
+    },
+    {
+      "change_1m_pct": -5.756,
+      "change_1q_pct": -14.225,
+      "change_1w_pct": 3.835,
+      "dividend_yield": 2.46,
+      "last_close": 822.92,
+      "market_cap": 237358596096,
+      "name": "Goldman Sachs Group Inc",
+      "pe_trailing": 11.83,
+      "sector": "Financials",
+      "ticker": "GS"
+    },
+    {
+      "change_1m_pct": -1.611,
+      "change_1q_pct": 11.777,
+      "change_1w_pct": -3.994,
+      "dividend_yield": 2.82,
+      "last_close": 332.2,
+      "market_cap": 331486527488,
+      "name": "Home Depot Inc",
+      "pe_trailing": 23.31,
+      "sector": "Consumer Discretionary",
+      "ticker": "HD"
+    },
+    {
+      "change_1m_pct": 2.155,
+      "change_1q_pct": 10.18,
+      "change_1w_pct": -0.114,
+      "dividend_yield": 1.27,
+      "last_close": 227.5,
+      "market_cap": null,
+      "name": "Honeywell International Inc",
+      "pe_trailing": null,
+      "sector": "Industrials",
+      "ticker": "HON"
+    },
+    {
+      "change_1m_pct": 21.026,
+      "change_1q_pct": 19.251,
+      "change_1w_pct": 0.465,
+      "dividend_yield": 2.5,
+      "last_close": 276.58,
+      "market_cap": 261401509888,
+      "name": "International Business Machines Corp",
+      "pe_trailing": 23.6,
+      "sector": "Information Technology",
+      "ticker": "IBM"
+    },
+    {
+      "change_1m_pct": -6.817,
+      "change_1q_pct": -5.7,
+      "change_1w_pct": -1.691,
+      "dividend_yield": 2.12,
+      "last_close": 254.11,
+      "market_cap": 611721609216,
+      "name": "Johnson & Johnson",
+      "pe_trailing": 38.39,
+      "sector": "Health Care",
+      "ticker": "JNJ"
+    },
+    {
+      "change_1m_pct": -6.134,
+      "change_1q_pct": -13.581,
+      "change_1w_pct": 0.439,
+      "dividend_yield": 2.19,
+      "last_close": 304.23,
+      "market_cap": 807916142592,
+      "name": "JPMorgan Chase & Co",
+      "pe_trailing": 12.62,
+      "sector": "Financials",
+      "ticker": "JPM"
+    },
+    {
+      "change_1m_pct": -4.802,
+      "change_1q_pct": 7.185,
+      "change_1w_pct": -0.849,
+      "dividend_yield": 2.28,
+      "last_close": 93.38,
+      "market_cap": 401711628288,
+      "name": "Coca-Cola Co",
+      "pe_trailing": 27.38,
+      "sector": "Consumer Staples",
+      "ticker": "KO"
+    },
+    {
+      "change_1m_pct": 3.127,
+      "change_1q_pct": 14.007,
+      "change_1w_pct": -0.416,
+      "dividend_yield": 2.76,
+      "last_close": 282.6,
+      "market_cap": 199454785536,
+      "name": "McDonald's Corp",
+      "pe_trailing": 22.13,
+      "sector": "Consumer Discretionary",
+      "ticker": "MCD"
+    },
+    {
+      "change_1m_pct": 2.419,
+      "change_1q_pct": 12.402,
+      "change_1w_pct": -0.6,
+      "dividend_yield": 1.72,
+      "last_close": 185.43,
+      "market_cap": 95817162752,
+      "name": "3M Co",
+      "pe_trailing": 27.11,
+      "sector": "Industrials",
+      "ticker": "MMM"
+    },
+    {
+      "change_1m_pct": -1.277,
+      "change_1q_pct": -9.017,
+      "change_1w_pct": -2.263,
+      "dividend_yield": 2.55,
+      "last_close": 136.02,
+      "market_cap": 335322742784,
+      "name": "Merck & Co Inc",
+      "pe_trailing": null,
+      "sector": "Health Care",
+      "ticker": "MRK"
+    },
+    {
+      "change_1m_pct": -11.045,
+      "change_1q_pct": -9.86,
+      "change_1w_pct": 2.782,
+      "dividend_yield": 0.89,
+      "last_close": 452.15,
+      "market_cap": 3357753737216,
+      "name": "Microsoft Corp",
+      "pe_trailing": 23.6,
+      "sector": "Information Technology",
+      "ticker": "MSFT"
+    },
+    {
+      "change_1m_pct": -12.559,
+      "change_1q_pct": -12.05,
+      "change_1w_pct": -7.055,
+      "dividend_yield": 4.82,
+      "last_close": 31.75,
+      "market_cap": 47158554624,
+      "name": "Nike Inc (Class B)",
+      "pe_trailing": 15.26,
+      "sector": "Consumer Discretionary",
+      "ticker": "NKE"
+    },
+    {
+      "change_1m_pct": -6.452,
+      "change_1q_pct": -37.893,
+      "change_1w_pct": 10.735,
+      "dividend_yield": 0.73,
+      "last_close": 141.22,
+      "market_cap": 3389279961088,
+      "name": "NVIDIA Corp",
+      "pe_trailing": 14.8,
+      "sector": "Information Technology",
+      "ticker": "NVDA"
+    },
+    {
+      "change_1m_pct": 2.343,
+      "change_1q_pct": 19.304,
+      "change_1w_pct": 0.705,
+      "dividend_yield": 2.53,
+      "last_close": 174.28,
+      "market_cap": 403943227392,
+      "name": "Procter & Gamble Co",
+      "pe_trailing": 25.9,
+      "sector": "Consumer Staples",
+      "ticker": "PG"
+    },
+    {
+      "change_1m_pct": -1.682,
+      "change_1q_pct": 6.056,
+      "change_1w_pct": -3.179,
+      "dividend_yield": 0.95,
+      "last_close": 340.77,
+      "market_cap": 82325962752,
+      "name": "Sherwin-Williams Co",
+      "pe_trailing": 31.35,
+      "sector": "Materials",
+      "ticker": "SHW"
+    },
+    {
+      "change_1m_pct": -2.888,
+      "change_1q_pct": 2.463,
+      "change_1w_pct": 0.155,
+      "dividend_yield": 1.32,
+      "last_close": 380.27,
+      "market_cap": 77934944256,
+      "name": "Travelers Companies Inc",
+      "pe_trailing": 10.06,
+      "sector": "Financials",
+      "ticker": "TRV"
+    },
+    {
+      "change_1m_pct": -0.752,
+      "change_1q_pct": -8.02,
+      "change_1w_pct": 1.636,
+      "dividend_yield": 2.66,
+      "last_close": 347.28,
+      "market_cap": 311170727936,
+      "name": "UnitedHealth Group Inc",
+      "pe_trailing": 19.92,
+      "sector": "Health Care",
+      "ticker": "UNH"
+    },
+    {
+      "change_1m_pct": 3.128,
+      "change_1q_pct": 15.748,
+      "change_1w_pct": -0.277,
+      "dividend_yield": 0.74,
+      "last_close": 428.21,
+      "market_cap": 798311514112,
+      "name": "Visa Inc (Class A)",
+      "pe_trailing": 34.39,
+      "sector": "Financials",
+      "ticker": "V"
+    },
+    {
+      "change_1m_pct": -4.381,
+      "change_1q_pct": 13.347,
+      "change_1w_pct": -1.925,
+      "dividend_yield": 0.82,
+      "last_close": 121.78,
+      "market_cap": 964311252992,
+      "name": "Walmart Inc",
+      "pe_trailing": 44.12,
+      "sector": "Consumer Staples",
+      "ticker": "WMT"
+    }
+  ]
+}
