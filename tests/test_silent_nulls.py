@@ -1,6 +1,7 @@
 """Macro / earnings / fundamentals fetch failures must be surfaced into
-package data_notes and into summary.warnings. If fundamentals fail for
-25 or more tickers out of 30, the package build must abort.
+package data_notes and into package_meta.sanity_alerts (which becomes
+summary.warnings). If fundamentals fail for 25 or more tickers out of
+30, the package build must abort.
 """
 
 from __future__ import annotations
@@ -105,7 +106,8 @@ def test_macro_failure_surfaces_to_data_notes(monkeypatch, tmp_path):
     pkg = json.loads(pkg_path.read_text())
     meta = json.loads((pkg_path.parent / "package_meta.json").read_text())
 
-    assert any("CPIAUCSL" in w for w in meta["sanity_warnings"]), meta["sanity_warnings"]
+    # Fetch failures land in sanity_alerts (an alert, not a note).
+    assert any("CPIAUCSL" in a for a in meta["sanity_alerts"]), meta["sanity_alerts"]
     assert any("CPIAUCSL" in n for n in pkg["data_notes"]), pkg["data_notes"]
 
 
@@ -118,10 +120,8 @@ def test_earnings_failure_changes_note(monkeypatch, tmp_path):
 
     # Note changed to explicit "unavailable"
     assert "unavailable" in pkg["earnings"]["note"].lower(), pkg["earnings"]["note"]
-    # sanity_warnings contains the count
-    assert any("fetch failed for 30" in w.lower() or "unavailable" in w.lower()
-               or "fetch failed for" in w.lower()
-               for w in meta["sanity_warnings"])
+    # Fetch failures surface as alerts, not notes.
+    assert any("fetch failed for" in a.lower() for a in meta["sanity_alerts"])
 
 
 def test_fundamentals_partial_failure_is_a_warning(monkeypatch, tmp_path):

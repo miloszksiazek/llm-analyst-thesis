@@ -6,6 +6,9 @@ Output (under <out_dir>/<run_date>/):
                          No retrieval timestamps. No date later than as_of.
     package.sha256     – hex digest of package.json.
     package_meta.json  – retrieval timestamps, source URLs, HON-style notes.
+                         `sanity_notes` lists fields the build nulled
+                         (informational); `sanity_alerts` lists real data
+                         failures the operator must look at.
                          Not part of the hashed package.
 
 verify_package(path) re-reads package.json and checks the hash.
@@ -408,33 +411,40 @@ def build_package(
             )
     macro_failed = [m["id"] for m in macro_entries if m.get("error")]
 
-    # ── Sanity checks (non-blocking: null + note + warning) ──────────────
-    sanity_warnings: list[str] = []
-    sanity_warnings.extend(_check_dividend_yield(stocks))
-    sanity_warnings.extend(_check_pe(stocks))
-    sanity_warnings.extend(_check_implied_shares_drift(stocks, prev_package))
+    # ── Sanity checks ────────────────────────────────────────────────────
+    # Two severities surfaced to the pipeline:
+    #   sanity_notes    – a single field was nulled with a data_note
+    #                     (e.g. P/E that rounds to the price, dividend
+    #                     yield outside plausible range, implied-shares
+    #                     drift). The rest of the package is intact;
+    #                     informational, not an alert.
+    #   sanity_alerts   – real data failures (macro/earnings/fundamentals
+    #                     fetch failed). The agent is missing input; the
+    #                     operator must look.
+    sanity_notes: list[str] = []
+    sanity_notes.extend(_check_dividend_yield(stocks))
+    sanity_notes.extend(_check_pe(stocks))
+    sanity_notes.extend(_check_implied_shares_drift(stocks, prev_package))
 
-    # ── Upstream fetch failures (silent-null surfacing) ──────────────────
-    # Macro/earnings/fundamentals handle per-item exceptions internally and
-    # continue with null values. Surface those failures explicitly: the agent
-    # needs to know data is missing (not just absent), and summary.json
-    # readers need to see a warning.
+    sanity_alerts: list[str] = []
     if macro_failed:
-        sanity_warnings.append(
+        sanity_alerts.append(
             f"Macro series fetch failed for: {', '.join(sorted(macro_failed))}."
         )
     if earnings_failed:
-        sanity_warnings.append(
+        sanity_alerts.append(
             f"Earnings calendar fetch failed for {len(earnings_failed)} ticker(s): "
             f"{', '.join(sorted(earnings_failed))}."
         )
     if fund_failed:
-        sanity_warnings.append(
+        sanity_alerts.append(
             f"Fundamentals fetch failed for {len(fund_failed)} ticker(s): "
             f"{', '.join(sorted(fund_failed))}."
         )
 
-    data_notes.extend(sanity_warnings)
+    # The agent still sees both — missing or nulled data matters at decision time.
+    data_notes.extend(sanity_notes)
+    data_notes.extend(sanity_alerts)
 
     # ── Agent-visible package ─────────────────────────────────────────────
     package = {
@@ -457,7 +467,8 @@ def build_package(
         "as_of":           str(as_of),
         "retrieved_at":    retrieved_at,
         "price_source":    price_source,
-        "sanity_warnings": sanity_warnings,
+        "sanity_notes":    sanity_notes,
+        "sanity_alerts":   sanity_alerts,
         "sources":         [
             f"{price_source} (prices)",
             "Yahoo Finance (fundamentals, earnings)",

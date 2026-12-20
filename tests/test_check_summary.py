@@ -93,3 +93,65 @@ def test_no_warnings_field_ok(tmp_path: Path) -> None:
         },
     }))
     assert _run(path).returncode == 0
+
+
+def test_notes_do_not_alert(tmp_path: Path) -> None:
+    """Informational notes are printed, not alerted."""
+    path = tmp_path / "summary.json"
+    path.write_text(json.dumps({
+        "notes": [
+            "MRK: pe_trailing 136.02 equals last_close 136.02 (Yahoo trailingEps ≈ 1) – value nulled.",
+        ],
+        "warnings": [],
+        "strategies": {
+            "claude_web":   {"status": "ok", "picks": ["A","B","C","D"]},
+            "claude_noweb": {"status": "ok", "picks": ["E","F","G","H"]},
+            "xgb":          {"status": "ok", "picks": ["I","J","K","L"]},
+        },
+    }))
+    result = _run(path)
+    assert result.returncode == 0
+    assert "MRK" in (result.stdout + result.stderr)
+
+
+def test_legacy_null_in_warnings_reclassified(tmp_path: Path) -> None:
+    """Pre-split summaries (2026-12-20) put null-and-note items in
+    `warnings`. The script reclassifies them so the watchdog stays green."""
+    path = tmp_path / "summary.json"
+    path.write_text(json.dumps({
+        "warnings": [
+            "MRK: pe_trailing 136.02 equals last_close 136.02 (Yahoo trailingEps ≈ 1) – value nulled.",
+        ],
+        "strategies": {
+            "claude_web":   {"status": "ok", "picks": ["A","B","C","D"]},
+            "claude_noweb": {"status": "ok", "picks": ["E","F","G","H"]},
+            "xgb":          {"status": "ok", "picks": ["I","J","K","L"]},
+        },
+    }))
+    result = _run(path)
+    assert result.returncode == 0
+    assert "MRK" in (result.stdout + result.stderr)
+
+
+def test_mixed_warnings_alert_only_on_real_failures(tmp_path: Path) -> None:
+    """A null-and-note sits next to a real fetch failure: still alerts,
+    but only on the failure."""
+    path = tmp_path / "summary.json"
+    path.write_text(json.dumps({
+        "warnings": [
+            "MRK: pe_trailing 136.02 equals last_close 136.02 – value nulled.",
+            "Macro series fetch failed for: CPIAUCSL.",
+        ],
+        "strategies": {
+            "claude_web":   {"status": "ok", "picks": ["A","B","C","D"]},
+            "claude_noweb": {"status": "ok", "picks": ["E","F","G","H"]},
+            "xgb":          {"status": "ok", "picks": ["I","J","K","L"]},
+        },
+    }))
+    result = _run(path)
+    assert result.returncode != 0
+    combined = result.stdout + result.stderr
+    assert "Macro series" in combined
+    # The null-and-note line should be surfaced as a note, not counted
+    # among the alerts.
+    assert "1 package alert" in combined

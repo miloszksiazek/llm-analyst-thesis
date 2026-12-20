@@ -86,10 +86,11 @@ def test_last_test_sunday_is_full_run(tmp_path, monkeypatch):
         pkg.write_text("{}", encoding="utf-8")
         (pkg_dir / "package.sha256").write_text("deadbeef", encoding="utf-8")
         (pkg_dir / "package_meta.json").write_text(
-            json.dumps({"sanity_warnings": [], "price_source": "yahoo"}),
+            json.dumps({"sanity_notes": [], "sanity_alerts": [],
+                        "price_source": "yahoo"}),
             encoding="utf-8",
         )
-        return pkg, [], "deadbeef", "yahoo"
+        return pkg, [], [], "deadbeef", "yahoo"
     def ok_agent(variant, pkg, run_date, out_dir):
         called["agent"] += 1
         return {"picks": ["A", "B", "C", "D"], "n_valid_runs": 3,

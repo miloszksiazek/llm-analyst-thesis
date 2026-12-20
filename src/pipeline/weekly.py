@@ -11,7 +11,8 @@ For a given `run_date`:
        config/settings.yaml, default 3; effort=high).
     3. Produce the XGBoost ranking from the saved provisional/frozen model.
     4. Write summary.json: picks per strategy, costs, validation status,
-       package SHA-256, data warnings.
+       package SHA-256, data notes (informational) and data warnings
+       (alerts that must make the run red).
 
 Atomicity
 ---------
@@ -192,21 +193,30 @@ def _existing_summary(run_date: date, root: Path) -> dict | None:
 
 # ── Steps ────────────────────────────────────────────────────────────────────
 
-def _step_package(run_date: date, pkg_root: Path) -> tuple[Path, list[str], str | None, str | None]:
-    """Build package into pkg_root/<run_date>/. Returns path, warnings, sha, source."""
+def _step_package(
+    run_date: date, pkg_root: Path
+) -> tuple[Path, list[str], list[str], str | None, str | None]:
+    """Build package into pkg_root/<run_date>/.
+
+    Returns (path, notes, alerts, sha, source). `notes` are informational
+    (single field nulled); `alerts` are real data failures that must make
+    the weekly run red.
+    """
     prev_dirs = sorted((_ROOT / "data" / "weekly").glob("*/package.json"))
     prev = prev_dirs[-1] if prev_dirs else None
     pkg = build_package(run_date=run_date, out_dir=pkg_root, prev_package=prev)
     verify_package(pkg)
     sha = (pkg.parent / "package.sha256").read_text(encoding="utf-8").strip()
     meta_file = pkg.parent / "package_meta.json"
-    warnings: list[str] = []
+    notes: list[str]  = []
+    alerts: list[str] = []
     source: str | None = None
     if meta_file.exists():
         mf = json.loads(meta_file.read_text(encoding="utf-8"))
-        warnings = list(mf.get("sanity_warnings") or [])
+        notes  = list(mf.get("sanity_notes")  or [])
+        alerts = list(mf.get("sanity_alerts") or [])
         source = mf.get("price_source")
-    return pkg, warnings, sha, source
+    return pkg, notes, alerts, sha, source
 
 
 def _step_agent(variant: str, package_path: Path, run_date: date, out_dir: Path) -> dict:
@@ -346,6 +356,7 @@ def run_week(
     out_dir   = tmp_root / str(run_date)
     out_dir.mkdir(parents=True, exist_ok=True)
     errors:   list[dict] = []
+    notes:    list[str]  = []
     warnings: list[str]  = []
     stamp = _utc_stamp()
 
@@ -355,10 +366,10 @@ def run_week(
     package_source: str | None = None
     if not snapshot_only:
         try:
-            package_path, warnings, package_sha256, package_source = _step_package(run_date, tmp_root)
-            logger.info("Package built: sha=%s source=%s warnings=%d",
+            package_path, notes, warnings, package_sha256, package_source = _step_package(run_date, tmp_root)
+            logger.info("Package built: sha=%s source=%s notes=%d alerts=%d",
                         package_sha256[:12] if package_sha256 else "?",
-                        package_source, len(warnings))
+                        package_source, len(notes), len(warnings))
         except Exception as exc:
             logger.exception("Package step failed")
             errors.append({"step": "package", "error": str(exc),
@@ -369,7 +380,7 @@ def run_week(
     # 1b) OHLCV snapshot (last 15 sessions up to as_of + dividends + splits).
     # Written on every run — reproducibility log for the July 2027 analysis.
     # Failing the snapshot does NOT fail the pipeline: the agent/XGB can still
-    # make decisions off the package. We surface a warning.
+    # make decisions off the package. A missing snapshot is an alert, not a note.
     try:
         write_snapshot(run_date, tmp_root)
     except Exception as exc:
@@ -420,6 +431,7 @@ def run_week(
         "finished_at":   datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "git_commit":    _git_commit(),
         "late_run":      bool(late and allow_late),
+        "notes":         notes,
         "warnings":      warnings,
         "package": {
             "path":         f"data/weekly/{run_date}/package.json",
